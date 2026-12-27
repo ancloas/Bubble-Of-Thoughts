@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Icon from '../../components/Icon.astro';
-import { INTENZONE, INTENZONE_SCREENS } from '../../data/intenzone';
+import { INTENZONE, INTENZONE_FEATURED_SCREEN } from '../../data/intenzone';
 import { SITE, canonicalUrl, withBase } from '../../lib/site';
 
-const featured = INTENZONE_SCREENS[0];
+const featured = INTENZONE_FEATURED_SCREEN;
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 
 const pageTitle = 'Solutions — the Bubble of Thoughts catalogue';

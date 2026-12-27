@@ -1,12 +1,16 @@
 import type { ImageMetadata } from 'astro';
 
-import focusHud from '../assets/intenzone/focus-hud.webp';
-import intention from '../assets/intenzone/intention.webp';
-import zones from '../assets/intenzone/zones.webp';
-import leisure from '../assets/intenzone/leisure.webp';
-import intentions from '../assets/intenzone/intentions.webp';
-import analysis from '../assets/intenzone/analysis.webp';
-import analysisTime from '../assets/intenzone/analysis-time.webp';
+import s01Closed from '../assets/intenzone/01-closed.webp';
+import s02Guarding from '../assets/intenzone/02-guarding.webp';
+import s03Leisure from '../assets/intenzone/03-leisure.webp';
+import s04Unlocked from '../assets/intenzone/04-youtube-unlocked.webp';
+import s05StudyHome from '../assets/intenzone/05-study-home.webp';
+import s06StudyConfirm from '../assets/intenzone/06-study-confirm.webp';
+import s07InFocus from '../assets/intenzone/07-in-focus.webp';
+import s08Reward from '../assets/intenzone/08-reward.webp';
+import s09Zones from '../assets/intenzone/09-zones-final.webp';
+import s10Profile from '../assets/intenzone/10-profile-dark.webp';
+import s11EndCard from '../assets/intenzone/11-end-card.webp';
 
 export interface IntenzoneScreen {
   id: string;
@@ -43,12 +47,12 @@ export const INTENZONE = {
     'You open your laptop to work — and an hour later you are still scrolling. IntenZone blocks the sites and apps that pull you away, so you can do what you intent to. Your focus earns the focus coins that pay for your entertainment: work on what matters, and enjoy the break as if you earned it — because you did.',
   shortDescription:
     'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks the distracting sites and apps you choose, so you can do what you intent to — and enjoy your entertainment as if you have earned it. Because you did.',
-  tourGifPath: '/demos/intenzone-tour.gif',
-  tourGifAlt:
-    'Animated tour of IntenZone with a student profile: typing a revision intention, a 27-minute Exam Prep focus session, zones with photo covers, leisure mode and the analysis dashboard.',
-  beforeAfterGifPath: '/demos/intenzone-before-after.gif',
-  beforeAfterGifAlt:
-    'Before and after IntenZone: youtube.com loads a never-ending video feed before IntenZone; during a focus session the same site shows IntenZone Focus Mode; after the session an earned leisure break unlocks the site.',
+  storyGifPath: '/demos/intenzone-story-v3.gif',
+  storyGifAlt:
+    'IntenZone story demo with demo profile Alex: exam tomorrow at 9 AM, a YouTube tab pulls Alex away for two hours and forty-seven minutes; with IntenZone guarding, youtube.com is blocked with no free pause; a 25-minute study session earns 25 credits; leisure costs 30 credits for 15 minutes; YouTube opens deliberately and re-blocks when the timer ends.',
+  storyGifWidth: 1200,
+  storyGifHeight: 675,
+  storyGifSeconds: 68,
   markPath: '/brand/intenzone-mark.svg',
   markPngPath: '/brand/intenzone-mark.png',
   wordmarkPath: '/brand/intenzone-wordmark.png',
@@ -56,71 +60,107 @@ export const INTENZONE = {
 
 export const INTENZONE_SCREENS: IntenzoneScreen[] = [
   {
-    id: 'focus',
-    label: 'Focus HUD',
-    caption: 'See where your attention goes.',
+    id: 'before',
+    label: 'Before IntenZone',
+    caption: 'One hour later, still scrolling.',
     description:
-      'A calm ring timer shows focused time, off-zone time, your next focus coin and the rules for the session — 8 allowed sites, 7 blocked targets and 20 global blocks in plain sight.',
-    alt: 'IntenZone Focus HUD for a 27 minute Exam Prep session revising Chapter 6: Cell Biology, with focused and off-zone stats, 8 allowed sites, 7 blocked targets and 20 global blocks.',
-    image: focusHud,
+      'Before IntenZone, the old habit opens youtube.com and the feed does the rest. An hour disappears - and nothing pulls you back.',
+    alt: 'Before IntenZone: a YouTube-style feed at 8:00 PM with the caption "One hour later, still scrolling."',
+    image: s01Closed,
+  },
+  {
+    id: 'guarding',
+    label: 'Guarding',
+    caption: 'You did not come here on purpose.',
+    description:
+      'With IntenZone guarding, autopilot hits a wall you built yourself. The calm block page reads: "youtube.com is blocked. You did not come here on purpose." No free pause.',
+    alt: 'IntenZone blocked page reading "youtube.com is blocked. You did not come here on purpose." with "The wall holds - no free pause" beside it.',
+    image: s02Guarding,
+  },
+  {
+    id: 'leisure',
+    label: 'Leisure screen',
+    caption: 'Spend what you earned.',
+    description:
+      'Leisure: 15 minutes for 30 credits, bought with focused minutes. Earned by focusing, not by reaching for a card.',
+    alt: 'IntenZone Leisure screen offering 15 minutes for 30 credits with balance and receipt details.',
+    image: s03Leisure,
+    heroOrder: 3,
+  },
+  {
+    id: 'leisure-open',
+    label: 'Leisure active',
+    caption: 'Open on purpose.',
+    description:
+      'Leisure starts: blocking is off for 15 minutes while the countdown runs. youtube.com opens deliberately with a "Leisure active - 14:12 left" pill; when the timer ends, the wall returns.',
+    alt: 'YouTube-style feed open with a teal "Leisure active - 14:12 left" pill during a deliberate IntenZone leisure break.',
+    image: s04Unlocked,
+  },
+  {
+    id: 'study-home',
+    label: 'Study home',
+    caption: 'Name the intention.',
+    description:
+      'Home: type "Study for the biology exam", pick 25 minutes and start. Exam tomorrow, 9:00 PM - one tab, one clear intention.',
+    alt: 'IntenZone Home with "Study for the biology exam" typed, 25 minutes selected, and the option to see previous sessions.',
+    image: s05StudyHome,
     heroOrder: 1,
   },
   {
-    id: 'intention',
-    label: 'Intention',
-    caption: 'Start with one clear intention.',
+    id: 'study-confirm',
+    label: 'Set the session',
+    caption: 'Set the session.',
     description:
-      'Type what you are working on — like “Revise Chapter 6: Cell Biology” — and pick a focus length. IntenZone blocks the distractions and counts every focused minute toward your next focus coin.',
-    alt: 'IntenZone home screen asking “What are you working on, Ananya?” with “Revise Chapter 6: Cell Biology” typed and 25 minute, 45 minute, 1 hour, 90 minute and open-ended focus options.',
-    image: intention,
+      'Confirm the 25-minute session with the Morning study policy: 25 minutes with Morning study, Start focus turns the wall on.',
+    alt: 'IntenZone confirm sheet with 25 minutes, Morning study policy, time block, intended sites and the Start focus button.',
+    image: s06StudyConfirm,
+  },
+  {
+    id: 'in-focus',
+    label: 'In focus',
+    caption: '25 focused minutes.',
+    description:
+      'The HUD counts 00:00 to 25:00. The wall holds, the timer runs, and credits accrue - one coin for every focused minute.',
+    alt: 'IntenZone Focus HUD showing 25:08 remaining, 27 minutes focused and 25 coins, with the study intention and policy wall listed below.',
+    image: s07InFocus,
+    heroOrder: 2,
+  },
+  {
+    id: 'reward',
+    label: 'Reward',
+    caption: 'Rewarded for the work.',
+    description:
+      'Session complete: 25 focused minutes, 25 credits earned. Preparation done - now you deserve a break.',
+    alt: 'Session complete celebration showing 25 minutes, 25 credits earned and the intention "Study for the biology exam".',
+    image: s08Reward,
   },
   {
     id: 'zones',
     label: 'Zones',
-    caption: 'Your study zones, brought to life.',
+    caption: 'Set the rules once.',
     description:
-      'Each zone is a playbook with its own cover photo: the sites and apps that count as intentional work and the ones that stay blocked while you focus. Exam Prep, Assignments, Coding Lab, Maths, Reading and Writing.',
-    alt: 'IntenZone Zones screen with six student zones — Assignments, Coding Lab, Exam Prep, Maths, Reading and Writing — each with a photo cover and rewarded and blocked counts.',
-    image: zones,
-    heroOrder: 3,
-  },
-  {
-    id: 'leisure',
-    label: 'Leisure',
-    caption: 'Spend focus coins on a real break.',
-    description:
-      'When the session ends, pay with focus coins to unlock a block of entertainment time. Two coins buy a minute, and when the block ends the distractions lock again.',
-    alt: 'IntenZone Leisure screen showing 7 minutes 42 seconds left in a 15 minute block and a balance of 92 credits.',
-    image: leisure,
-    heroOrder: 2,
-  },
-  {
-    id: 'intentions',
-    label: 'Intentions shelf',
-    caption: 'Pick up where you left off.',
-    description:
-      'Saved intentions keep their own policy. Restart “Revise Chapter 6: Cell Biology” or “Build the coding club website” in one click, review the rules, or tidy the shelf.',
-    alt: 'IntenZone Intentions shelf listing saved student intentions: Build the coding club website, Revise Chapter 6: Cell Biology, Read two chapters of Deep Work, Make a revision timetable for finals and Make flashcards for organic chemistry.',
-    image: intentions,
+      'Set the rules once. Start any session. Zones put Deep work, Morning study, Exams and Gaming on their own playbooks - rewarded and blocked sites, cover shots and policies that apply automatically.',
+    alt: 'IntenZone Zones screen with Deep work, Morning study, Exams and Gaming cards, each with rewarded and blocked counts and quick-start controls.',
+    image: s09Zones,
     heroOrder: 4,
   },
   {
-    id: 'analysis',
-    label: 'Analysis',
-    caption: 'See where your term went.',
+    id: 'profile',
+    label: 'Profile',
+    caption: 'Your machine, your rules.',
     description:
-      'Focus trends, focus-coin balance, strongest hours and a year-long scorecard turn a messy term into something you can read. Time on plan sits at 41% in this sample month.',
-    alt: 'IntenZone Analysis dashboard for a student month: 11 hours 36 minutes of focus, 92 credits, 41% time on plan, 94 credit best day, focus-over-time and credit-balance charts.',
-    image: analysis,
+      'Theme, app rules, global blocks and startup live under your profile. Dark or light, your rules follow you.',
+    alt: 'IntenZone Profile screen in dark theme with Appearance Light/Dark options, Global Blocks and other app controls.',
+    image: s10Profile,
   },
   {
-    id: 'analysis-time',
-    label: 'Time well spent?',
-    caption: 'Know what pulled you away.',
+    id: 'end-card',
+    label: 'Why IntenZone',
+    caption: 'Your evening, on purpose.',
     description:
-      'A plain list of where your time went, how much of it was intentional, paid leisure or everyday life — plus one button to clear it whenever you like.',
-    alt: 'IntenZone Analysis screen showing a yearly habit scorecard and a ranked list of where time went, including instagram.com, khanacademy.org, youtube.com, chatgpt.com and docs.google.com.',
-    image: analysisTime,
+      'The IntenZone open-ring mark and wordmark: Focus, Earn, Unlock. The story ends with work done and a break that was actually earned.',
+    alt: 'IntenZone end card with the open-ring mark, wordmark and the lines "Focus. Earn. Unlock." and "Hold the line while you do it. By Bubble of Thoughts."',
+    image: s11EndCard,
   },
 ];
 
@@ -128,11 +168,15 @@ export const HERO_SCREENS = [...INTENZONE_SCREENS]
   .filter((screen) => typeof screen.heroOrder === 'number')
   .sort((a, b) => (a.heroOrder ?? 0) - (b.heroOrder ?? 0));
 
+/** The still used for the home/catalogue feature card and the product hero. */
+export const INTENZONE_FEATURED_SCREEN =
+  INTENZONE_SCREENS.find((screen) => screen.id === 'in-focus') ?? INTENZONE_SCREENS[0];
+
 export const INTENZONE_STEPS = [
   {
     number: '01',
     title: 'Name your intention.',
-    text: 'Tell IntenZone what you are working on — “Revise Chapter 6: Cell Biology” — and choose a zone and focus length. It keeps that intention in front of you for the whole session.',
+    text: 'Tell IntenZone what you are working on — “Study for the biology exam” — and choose a zone and focus length. It keeps that intention in front of you for the whole session.',
   },
   {
     number: '02',
@@ -155,20 +199,20 @@ export const INTENZONE_BEFORE_AFTER = [
   {
     label: 'Before IntenZone',
     icon: 'play',
-    title: 'One quick video. Forty minutes gone.',
-    text: 'A distracting site opens and the feed keeps pulling you in. These products are engineered to tug at your reward pathway — one more video, one more short, one more autoplay.',
+    title: 'One tab. Two hours forty-seven minutes gone.',
+    text: 'At 9:00 PM, Alex opens youtube.com to study biology. The old habit takes the next click; by 11:47 PM the night is gone, biology notes opened: 0 pages.',
   },
   {
-    label: 'After IntenZone · focus session',
+    label: 'After IntenZone · guarding',
     icon: 'shield',
-    title: 'The same click, met by Focus Mode.',
-    text: 'While a session runs, youtube.com and the other blocked sites hit a simple Focus Mode page instead. Your intention and countdown stay in front of you, and your impulse has nowhere to go.',
+    title: 'The old habit hits a wall you built.',
+    text: 'With IntenZone guarding, the same autopilot click lands on a calm block page: youtube.com is blocked. You didn’t come here on purpose. No free pause.',
   },
   {
-    label: 'After the session',
+    label: 'After the work · earned leisure',
     icon: 'coins',
     title: 'A break you earned, not one you fell into.',
-    text: 'Spend focus coins on an unblocked leisure block. When the timer ends, blocking returns automatically — no willpower required.',
+    text: 'Twenty-five focused minutes earn 25 focus coins. Spend 30 on 15 minutes of deliberate leisure; when the timer ends, the wall returns. Your evening, on purpose.',
   },
 ];
 
@@ -176,12 +220,12 @@ export const INTENZONE_FEATURES = [
   {
     icon: 'target',
     title: 'Intention-first sessions',
-    text: 'Start from a sentence, not a stopwatch. “Revise Chapter 6: Cell Biology”, 25 minutes, and you are in. Saved intentions remember their rules.',
+    text: 'Start from a sentence, not a stopwatch. “Study for the biology exam”, 25 minutes, and you are in. Saved intentions remember their rules.',
   },
   {
     icon: 'layers',
     title: 'Zones with their own covers',
-    text: 'Shape zones around the way you actually work — Exam Prep, Assignments, Coding Lab, Maths, Reading, Writing. Add a cover photo, the sites and apps that count as your work, and those that stay blocked.',
+    text: 'Shape zones around the way you actually work — Deep work, Morning study, Exams, Gaming. Add a cover photo, the sites and apps that count as your work, and those that stay blocked.',
   },
   {
     icon: 'timer',

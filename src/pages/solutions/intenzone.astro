@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import DemoGallery from '../../components/DemoGallery.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
@@ -6,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import {
   INTENZONE,
   INTENZONE_SCREENS,
+  INTENZONE_FEATURED_SCREEN,
   INTENZONE_STEPS,
   INTENZONE_FEATURES,
   INTENZONE_TRUST_POINTS,
@@ -22,6 +24,7 @@ const pageTitle = 'IntenZone 1.0.1 — Work on what matters';
 const pageDescription =
   'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks distracting sites and apps so you can do what you intent to — and enjoy your entertainment as if you have earned it. Free for personal use.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
+const heroStill = INTENZONE_FEATURED_SCREEN;
 
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 const softwareJsonLd = {
@@ -40,8 +43,8 @@ const softwareJsonLd = {
   dateModified: INTENZONE.releaseUpdated,
   license: canonicalUrl(withBase(LEGAL_LINKS.intenzoneEula.href), site),
   privacyPolicy: canonicalUrl(withBase(LEGAL_LINKS.intenzonePrivacy.href), site),
-  image: canonicalUrl('/demos/intenzone-tour.gif', site),
-  screenshot: canonicalUrl('/demos/intenzone-tour.gif', site),
+  image: canonicalUrl(INTENZONE.storyGifPath, site),
+  screenshot: canonicalUrl(INTENZONE.storyGifPath, site),
   featureList: INTENZONE_FEATURES.map((feature) => feature.title),
   offers: {
     '@type': 'Offer',
@@ -119,23 +122,26 @@ const softwareJsonLd = {
       <div class="product-hero__visual" data-reveal style="--reveal-delay: 110ms">
         <div class="tour-frame">
           <div class="tour-frame__top">
-            <span class="tour-frame__label"><Icon name="play" size={13} /> Product tour</span>
-            <span class="tour-frame__time">14 seconds · loops</span>
+            <span class="tour-frame__label"><Icon name="sparkles" size={13} /> Inside IntenZone</span>
+            <span class="tour-frame__time">v{INTENZONE.version} · demo profile Alex</span>
           </div>
           <div class="tour-frame__media">
-            <img
-              src={withBase(INTENZONE.tourGifPath)}
-              alt={INTENZONE.tourGifAlt}
-              width="960"
-              height="600"
+            <Image
+              src={heroStill.image}
+              alt={heroStill.alt}
+              widths={[640, 960, 1200]}
+              sizes="(max-width: 980px) 92vw, 620px"
               loading="eager"
               fetchpriority="high"
-              class="tour-frame__gif"
+              class="tour-frame__still"
             />
           </div>
           <div class="tour-frame__bottom">
-            <span>Intention → Focus → Zones → Leisure → Analysis</span>
-            <span class="tour-frame__tag">Sample data</span>
+            <span>A 25-minute study session, from intention to earned break.</span>
+            <a class="tour-frame__link" href="#before-after">
+              <Icon name="play" size={12} />
+              Watch the 68s story
+            </a>
           </div>
         </div>
       </div>
@@ -169,7 +175,7 @@ const softwareJsonLd = {
       <SectionHeading
         eyebrow="Demo"
         id="demo-title"
-        lead="Real screens from IntenZone 1.0.1 with a student’s sample profile: a 27-minute Exam Prep session, six photo-backed zones, and the analysis that follows."
+        lead="Official promo stills from IntenZone 1.0.1 with demo profile Alex: a 25-minute study session, guarding, leisure, zones and profile — every app screen is the real thing."
       >
         See it <em>in action.</em>
       </SectionHeading>
@@ -178,7 +184,7 @@ const softwareJsonLd = {
 
       <p class="demo__note">
         <Icon name="info" size={16} />
-        Screens show a sample student profile with demo data. Your own zones, focus coins and history stay on your device.
+        Stills show demo profile Alex with sample data. Your own zones, focus coins and history stay on your device.
       </p>
     </div>
   </section>
@@ -192,8 +198,8 @@ const softwareJsonLd = {
         <p class="eyebrow">Before &amp; after IntenZone</p>
         <h2 id="before-after-title">The same distracting tab. <em>A very different outcome.</em></h2>
         <p class="lead">
-          Watch what happens when a student tries <strong>youtube.com</strong> before IntenZone, during a focus session, and after
-          an earned break.
+          Exam tomorrow. 9:00 PM. Watch what happens when Alex opens <strong>youtube.com</strong> the night before a biology
+          exam — before IntenZone, while IntenZone is guarding, and after a focused session earns a real break.
         </p>
 
         <ol class="before-after__steps">
@@ -226,29 +232,29 @@ const softwareJsonLd = {
       <div class="before-after__visual" data-reveal style="--reveal-delay: 100ms">
         <div class="ba-frame">
           <div class="ba-frame__top">
-            <span class="ba-frame__label"><Icon name="play" size={13} /> Before &amp; after</span>
-            <span class="ba-frame__time">9 seconds · loops</span>
+            <span class="ba-frame__label"><Icon name="play" size={13} /> Story demo</span>
+            <span class="ba-frame__time">{INTENZONE.storyGifSeconds} seconds · loops</span>
           </div>
           <div class="ba-frame__media">
             <img
-              src={withBase(INTENZONE.beforeAfterGifPath)}
-              alt={INTENZONE.beforeAfterGifAlt}
-              width="960"
-              height="600"
+              src={withBase(INTENZONE.storyGifPath)}
+              alt={INTENZONE.storyGifAlt}
+              width={INTENZONE.storyGifWidth}
+              height={INTENZONE.storyGifHeight}
               loading="lazy"
               decoding="async"
               class="ba-frame__gif"
             />
           </div>
           <div class="ba-frame__bottom">
-            <span>Before → Focus Mode → Earned break</span>
-            <span class="ba-frame__tag">Illustration</span>
+            <span>Before → Guarding → Focus → Earned break</span>
+            <span class="ba-frame__tag">Official promo</span>
           </div>
         </div>
         <p class="before-after__note">
           <Icon name="info" size={15} />
-          Illustrative browser demo. The Focus Mode message comes from IntenZone’s real block page; the distracting site is a
-          stand-in feed.
+          Official story demo with demo profile Alex. IntenZone’s screens and block page are real; the distracting feeds and
+          mock browser are illustrative, and the numbers are sample data.
         </p>
       </div>
     </div>
@@ -806,17 +812,42 @@ const softwareJsonLd = {
     background: var(--evergreen-900);
   }
 
-  .tour-frame__gif {
+  .tour-frame__still {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
   .tour-frame__bottom {
+    flex-wrap: wrap;
     padding-top: 0.7rem;
     padding-bottom: 0.25rem;
     font-size: 0.7rem;
+  }
+
+  .tour-frame__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--teal-200);
+    border-radius: 999px;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .tour-frame__link:hover {
+    border-color: var(--teal-400);
+    background: var(--teal-100);
+    transform: translateY(-1px);
   }
 
   .tour-frame__tag {
@@ -1083,7 +1114,7 @@ const softwareJsonLd = {
   .ba-frame__gif {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
@@ -2097,7 +2128,16 @@ const softwareJsonLd = {
     }
 
     .tour-frame__bottom {
+      padding-top: 0.55rem;
+      font-size: 0.66rem;
+    }
+
+    .tour-frame__bottom > span:first-child {
       display: none;
+    }
+
+    .tour-frame__link {
+      margin-left: auto;
     }
 
     .tour-frame__time {

@@ -70,7 +70,7 @@ test.describe('Pages, metadata and resilience', () => {
                 img.addEventListener('error', () => resolve(), { once: true });
               }),
         );
-        await Promise.race([Promise.all(loaded), new Promise((resolve) => setTimeout(resolve, 4000))]);
+        await Promise.race([Promise.all(loaded), new Promise((resolve) => setTimeout(resolve, 8000))]);
         await new Promise((resolve) => setTimeout(resolve, 250));
       });
       const brokenImages = await page.evaluate(() =>
@@ -169,20 +169,20 @@ test.describe('Navigation and catalogue', () => {
     await expect(toggle).toHaveAttribute('data-playing', 'false');
     await expect(toggle).toHaveAttribute('aria-label', 'Play automatic slideshow');
 
-    await showcase.getByRole('button', { name: 'Show Focus HUD' }).click();
-    await expect(label).toHaveText('Focus HUD');
-    await showcase.getByRole('button', { name: 'Show Leisure' }).click();
-    await expect(label).toHaveText('Leisure');
-    await expect(showcase.locator('[data-hero-caption]')).toHaveText('Spend focus coins on a real break.');
+    await showcase.getByRole('button', { name: 'Show Study home' }).click();
+    await expect(label).toHaveText('Study home');
+    await showcase.getByRole('button', { name: 'Show In focus' }).click();
+    await expect(label).toHaveText('In focus');
+    await expect(showcase.locator('[data-hero-caption]')).toHaveText('25 focused minutes.');
 
     // While paused, the caption stays put.
     await page.waitForTimeout(5200);
-    await expect(label).toHaveText('Leisure');
+    await expect(label).toHaveText('In focus');
 
-    // Playing again advances from Leisure to the next slide.
+    // Playing again advances from In focus to the next slide.
     await toggle.click();
     await expect(toggle).toHaveAttribute('data-playing', 'true');
-    await expect(label).toHaveText('Zones', { timeout: 9000 });
+    await expect(label).toHaveText('Leisure screen', { timeout: 9000 });
   });
 
   test('uses the Bubble of Thoughts brand mark and icon links', async ({ page }) => {
@@ -256,8 +256,10 @@ test.describe('IntenZone product page', () => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { level: 1, name: 'IntenZone' })).toBeVisible();
-    await expect(page.getByRole('img', { name: /Animated tour of IntenZone/ })).toBeVisible();
-    await expect(page.locator('img[src*="intenzone-tour.gif"]')).toHaveAttribute('src', /intenzone-tour\.gif$/);
+    await expect(page.getByRole('img', { name: /IntenZone Focus HUD showing 25:08/ })).toBeVisible();
+    await expect(page.locator('.tour-frame__still')).toHaveCount(1);
+    await expect(page.locator('.tour-frame__still')).toHaveAttribute('src', /07-in-focus/);
+    await expect(page.getByRole('link', { name: /Watch the 68s story/ })).toHaveAttribute('href', '#before-after');
 
     const downloadLinks = page.locator('a[href*="Intenzone_v1.0.1.exe"]');
     expect(await downloadLinks.count()).toBeGreaterThanOrEqual(3);
@@ -275,76 +277,87 @@ test.describe('IntenZone product page', () => {
     expect(downloadHref).toBe(DOWNLOAD_URL);
   });
 
-  test('before & after section shows the distraction GIF with real Focus Mode copy', async ({ page }) => {
+  test('before & after section shows the official IntenZone story GIF', async ({ page }) => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
     const section = page.locator('#before-after');
     await section.scrollIntoViewIfNeeded();
 
     await expect(section.getByRole('heading', { level: 2 })).toContainText('The same distracting tab.');
     await expect(section).toContainText('Before IntenZone');
-    await expect(section).toContainText('After IntenZone · focus session');
-    await expect(section).toContainText('After the session');
-    await expect(section).toContainText('Focus Mode');
+    await expect(section).toContainText('After IntenZone · guarding');
+    await expect(section).toContainText('After the work · earned leisure');
+    await expect(section).toContainText('youtube.com is blocked');
+    await expect(section).toContainText('Exam tomorrow. 9:00 PM.');
 
-    const gif = section.locator('img[src*="intenzone-before-after.gif"]');
+    const gif = section.locator('img[src*="intenzone-story-v3.gif"]');
     await expect(gif).toHaveCount(1);
-    await expect(gif).toHaveAttribute('src', /\/demos\/intenzone-before-after\.gif$/);
-    await expect(gif).toHaveAttribute('alt', /Before and after IntenZone/);
+    await expect(gif).toHaveAttribute('src', /\/demos\/intenzone-story-v3\.gif$/);
+    await expect(gif).toHaveAttribute('alt', /IntenZone story demo/);
+    await expect(gif).toHaveAttribute('width', '1200');
+    await expect(gif).toHaveAttribute('height', '675');
     await expect
-      .poll(async () => gif.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0))
+      .poll(async () => gif.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
+        timeout: 15000,
+      })
       .toBe(true);
 
-    // The section is honest about being an illustration built around the real block-page message.
-    await expect(section).toContainText('Illustrative browser demo');
+    // The section identifies the supplied promo asset and its demo profile.
+    await expect(section).toContainText('Official story demo with demo profile Alex');
   });
 
-  test('demo gallery browses with buttons, thumbnails and keyboard', async ({ page }) => {
+  test('demo gallery browses the 11 official stills with buttons, thumbnails and keyboard', async ({ page }) => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
     const gallery = page.locator('[data-demo-gallery]');
     await gallery.scrollIntoViewIfNeeded();
 
     const stage = gallery.locator('.gallery__caption');
+    const stageNext = gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' });
+    const stagePrev = gallery.locator('.gallery__stage').getByRole('button', { name: 'Previous screen' });
+
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('01');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('See where your attention goes.');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('One hour later, still scrolling.');
+    await expect(gallery.locator('.gallery__slide img')).toHaveCount(11);
 
-    await gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' }).click();
+    // Previous from the first slide wraps to the end card, Next wraps back.
+    await stagePrev.click();
+    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('11');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Your evening, on purpose.');
+    await stageNext.click();
+    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('01');
+
+    await stageNext.click();
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('02');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Start with one clear intention.');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('You did not come here on purpose.');
 
-    // Switching to a photo-backed zone slide must keep the image in the stage
-    // (caption copy must never overwrite the slide contents).
-    await gallery.getByRole('tab', { name: /Zones:/ }).click();
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('03');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Your study zones, brought to life.');
-    await expect(gallery.locator('.gallery__slide img')).toHaveCount(7);
+    // Jumping to the Zones still via its thumbnail must keep the slide image in
+    // the stage (caption copy must never overwrite the slide contents).
+    const zonesTab = gallery.getByRole('tab', { name: /^Zones:/ });
+    await zonesTab.click();
+    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('09');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Set the rules once.');
     const activeImage = gallery.locator('.gallery__slide.is-active img');
     await expect(activeImage).toHaveCount(1);
     await expect
       .poll(async () => activeImage.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0))
       .toBe(true);
-    await expect(stage.locator('[data-gallery-description]').first()).toContainText('cover photo');
+    await expect(stage.locator('[data-gallery-description]').first()).toContainText('playbooks');
 
-    await gallery.getByRole('tab', { name: /Leisure:/ }).click();
+    const leisureTab = gallery.getByRole('tab', { name: /^Leisure screen:/ });
+    await leisureTab.click();
+    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('03');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Spend what you earned.');
+    await expect(leisureTab).toHaveAttribute('aria-selected', 'true');
+
+    // Arrow keys move from the focused thumbnail to the next still.
+    await leisureTab.press('ArrowRight');
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('04');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Spend focus coins on a real break.');
-    await expect(gallery.getByRole('tab', { name: /Leisure:/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Open on purpose.');
 
-    await gallery.getByRole('tab', { name: /Leisure:/ }).press('ArrowRight');
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('05');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Pick up where you left off.');
-
-    // Arrow keys work anywhere in the gallery (not only on the thumbnails).
-    await gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' }).click();
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('06');
-    await gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' }).click();
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('07');
-    await gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' }).click();
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('01');
-
+    // Arrow keys also work from other controls inside the gallery.
     await gallery.getByRole('button', { name: 'Open larger view' }).focus();
     await page.keyboard.press('ArrowLeft');
-    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('07');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Know what pulled you away.');
+    await expect(stage.locator('[data-gallery-current]').first()).toHaveText('03');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Spend what you earned.');
   });
 
   test('demo gallery lightbox opens, navigates, and closes cleanly', async ({ page }) => {
@@ -354,14 +367,14 @@ test.describe('IntenZone product page', () => {
 
     await gallery.getByRole('button', { name: 'Open larger view' }).click();
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-gallery-title]')).toHaveText('See where your attention goes.');
+    await expect(dialog.locator('[data-gallery-title]')).toHaveText('One hour later, still scrolling.');
     await expect(dialog.locator('.gallery-dialog__image.is-active')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
 
     await dialog.getByRole('button', { name: 'Next screen' }).click();
-    await expect(dialog.locator('[data-gallery-title]')).toHaveText('Start with one clear intention.');
+    await expect(dialog.locator('[data-gallery-title]')).toHaveText('You did not come here on purpose.');
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.locator('[data-gallery-title]')).toHaveText('Your study zones, brought to life.');
+    await expect(dialog.locator('[data-gallery-title]')).toHaveText('Spend what you earned.');
     await expect(dialog.locator('.gallery-dialog__image.is-active')).toHaveAttribute('data-index', '2');
 
     await page.keyboard.press('Escape');
@@ -369,7 +382,7 @@ test.describe('IntenZone product page', () => {
     await expect
       .poll(async () => page.evaluate(() => document.documentElement.style.overflow))
       .toBe('');
-    await expect(gallery.locator('.gallery__caption [data-gallery-title]').first()).toHaveText('Your study zones, brought to life.');
+    await expect(gallery.locator('.gallery__caption [data-gallery-title]').first()).toHaveText('Spend what you earned.');
   });
 
   test('SHA-256 fingerprint can be copied', async ({ page, context }) => {
