@@ -1,6 +1,4 @@
 ---
-import { withBase } from '../lib/site';
-
 interface Props {
   size?: number;
   class?: string;
@@ -9,26 +7,34 @@ interface Props {
 }
 
 const { size = 40, class: className = '', light = false, title } = Astro.props;
-// The hand-drawn BOT logo is 855 x 755 (aspect 1.132).
-const height = Math.round((size * 755) / 855);
-const src = withBase(light ? '/brand/bot-logo-light.png' : '/brand/bot-logo.png');
 ---
 
-<img
-  src={src}
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
   width={size}
-  height={height}
-  class:list={['brand-mark', className]}
-  alt={title ?? ''}
+  height={size}
+  class:list={['brand-mark', { 'brand-mark--light': light }, className]}
+  role={title ? 'img' : undefined}
+  aria-label={title}
   aria-hidden={title ? undefined : 'true'}
-  loading="eager"
-  decoding="async"
-/>
+  focusable="false"
+>
+  <circle cx="36.5" cy="27.75" r="18.75" fill="none" stroke="var(--mark-ring)" stroke-width="8.5" />
+  <circle cx="36.5" cy="27.75" r="6.25" fill="#E8A81C" />
+  <circle cx="17.5" cy="48.5" r="5.4" fill="#2A918B" />
+  <circle cx="8.75" cy="56.75" r="2.4" fill="var(--mark-trail)" />
+</svg>
 
 <style>
   .brand-mark {
+    --mark-ring: var(--evergreen-900);
+    --mark-trail: var(--evergreen-900);
     display: block;
     flex: none;
-    object-fit: contain;
+  }
+  .brand-mark--light {
+    --mark-ring: #eaf1ef;
+    --mark-trail: #eaf1ef;
   }
 </style>

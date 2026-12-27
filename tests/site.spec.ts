@@ -182,19 +182,22 @@ test.describe('Navigation and catalogue', () => {
     await expect(label).toHaveText('Zones', { timeout: 7000 });
   });
 
-  test('uses the supplied BOT logo and generated icon links', async ({ page }) => {
+  test('uses the Bubble of Thoughts brand mark and icon links', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const logo = page.locator('.site-header .brand__mark');
-    await expect(logo).toHaveAttribute('src', /\/brand\/bot-logo\.png$/);
-    await expect
-      .poll(async () => logo.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0))
-      .toBe(true);
-    await expect(page.locator('link[rel="icon"][href$="favicon.ico"]')).toHaveCount(1);
-    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-touch-icon\.png$/);
 
-    // The footer switches to the cream logo variant on the dark surface.
-    const footerLogo = page.locator('.site-footer .brand__mark');
-    await expect(footerLogo).toHaveAttribute('src', /\/brand\/bot-logo-light\.png$/);
+    // The header mark is the inline open-ring bubble SVG, not a raster image.
+    const headerMark = page.locator('.site-header svg.brand__mark');
+    await expect(headerMark).toHaveCount(1);
+    await expect(headerMark.locator('circle')).toHaveCount(4);
+
+    // The footer uses the light variant on the dark evergreen surface.
+    await expect(page.locator('.site-footer .brand--light svg.brand__mark')).toHaveCount(1);
+    await expect(page.locator('.site-footer .brand--light svg.brand__mark')).toHaveClass(/brand-mark--light/);
+
+    await expect(page.locator('link[rel="icon"][href$="favicon.ico"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="icon"][href$="favicon.svg"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-touch-icon\.png$/);
+    await expect(page.locator('img[src*="bot-logo"]')).toHaveCount(0);
   });
 
   test('catalogue links through to IntenZone and the suggestion form', async ({ page }) => {

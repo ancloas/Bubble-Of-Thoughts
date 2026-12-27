@@ -57,11 +57,10 @@ The `test:e2e` script uses the locally installed Google Chrome. If you do not ha
 
 ```text
 public/
-  brand/            bot-logo.png + bot-logo-light.png (supplied BOT logo, transparent),
-                    IntenZone mark + wordmark (PNG/SVG)
+  brand/            IntenZone mark + wordmark (PNG/SVG)
   demos/            intenzone-tour.gif (five-scene student tour),
                     intenzone-before-after.gif (distraction before / blocked during / earned leisure after)
-  favicon.ico, favicon-16.png, favicon-32.png, icon-*.png, apple-touch-icon.png, og-image.png
+  favicon.ico, favicon.svg, icon-*.png, apple-touch-icon.png, og-image.png
   manifest.webmanifest
 src/
   assets/intenzone/ Optimised WebP screenshots used by the gallery and hero
@@ -161,7 +160,7 @@ DNS changes have to be made at the domain registrar (this repository cannot chan
 - **Before & after GIF** (`public/demos/intenzone-before-after.gif`) is an illustrative browser demo built as an HTML/Playwright composition: a stand-in short-video feed opens on `youtube.com` before IntenZone, the same URL shows Focus Mode (“Your goals are bigger than this page.”, taken from IntenZone's real block page) during an Exam Prep session, and an earned leisure break unlocks the site after the session. The page labels it as an illustration.
 - **IntenZone legal documents** were converted from `Intenzone/Focus-App/legal/*.md` (EULA v1.1, Terms v1.1, Privacy Notice v1.2, effective 2026-12-25) into readable Markdown. Keep them in sync with the app when the app's legal versions change.
 - **IntenZone brand assets** (`public/brand/intenzone-*`) come from the Focus-App brand asset set (open teal ring + amber intent dot).
-- **Bubble of Thoughts brand logo** is the supplied hand-drawn **BOT** thought-bubble artwork, processed into transparent `public/brand/bot-logo.png` (dark ink, for light surfaces) and `public/brand/bot-logo-light.png` (cream, for dark surfaces). The favicons/app icons are generated from the same logo on a cream tile. `BrandMark.astro` renders the logo, and `Logo.astro` pairs it with the “Bubble of Thoughts · Solutions” wordmark.
+- **Bubble of Thoughts brand mark** is the open-ring thought-bubble mark defined in `src/components/BrandMark.astro`: an evergreen ring with an amber centre, a teal trailing bubble and a small ring-coloured trailing dot. `Logo.astro` pairs it with the “Bubble of Thoughts · Solutions” wordmark. The mark has a light variant for dark surfaces, and is mirrored in `public/favicon.svg` and the generated favicons/app icons.
 
 ## Editorial notes
 
