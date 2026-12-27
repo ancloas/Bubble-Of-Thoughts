@@ -17,7 +17,7 @@ const PAGE_PATHS = [
 
 const DOWNLOAD_URL =
   'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe';
-const SHA256 = 'f62da6e9f006587af745fafdacad29cfcf86a9b6f0f001fc00d3c10cd5515198';
+const SHA256 = '46683c4c8875f919684bfd532421dddcf843def60855039bee94ad6194ad1aa6';
 
 async function collectPageIssues(page: Page, path: string) {
   const issues: string[] = [];
