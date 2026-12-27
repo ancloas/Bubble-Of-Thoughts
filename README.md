@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build) as a fast, static site with no client-si
 | --- | --- |
 | `/` | Brand landing page: hero, why we build, the catalogue, the IntenZone focus loop, trust details, founder band and contact form. |
 | `/solutions/` | The solution catalogue: IntenZone (available now) and a plain-spoken "on the workbench" section for what comes next. |
-| `/solutions/intenzone/` | Full IntenZone 1.0.1 product page: animated product tour (GIF), seven-screen demo gallery with lightbox, how it works, features, system-change disclosure, download + SHA-256 verification, install notes, release notes and FAQ. |
+| `/solutions/intenzone/` | Full IntenZone 1.0.1 product page: animated student product tour (GIF), seven-screen demo gallery with lightbox, a **Before & after IntenZone** GIF showing a distracting site getting blocked during focus and unlocking for earned leisure, how it works, features, system-change disclosure, download + SHA-256 verification, install notes, release notes and FAQ. |
 | `/about/` | The story, founder note, principles, how we build and what we will not do. |
 | `/contact/` | Contact page and message form with topic preselection (`?topic=suggest`, `?topic=feedback`, etc.). |
 | `/legal/` | Plain-language legal hub. |
@@ -57,9 +57,11 @@ The `test:e2e` script uses the locally installed Google Chrome. If you do not ha
 
 ```text
 public/
-  brand/            IntenZone mark + wordmark (PNG/SVG)
-  demos/            intenzone-tour.gif (animated five-screen product tour)
-  favicon.*, icon-*.png, apple-touch-icon.png, og-image.png
+  brand/            bot-logo.png + bot-logo-light.png (supplied BOT logo, transparent),
+                    IntenZone mark + wordmark (PNG/SVG)
+  demos/            intenzone-tour.gif (five-scene student tour),
+                    intenzone-before-after.gif (distraction before / blocked during / earned leisure after)
+  favicon.ico, favicon-16.png, favicon-32.png, icon-*.png, apple-touch-icon.png, og-image.png
   manifest.webmanifest
 src/
   assets/intenzone/ Optimised WebP screenshots used by the gallery and hero
@@ -154,10 +156,12 @@ DNS changes have to be made at the domain registrar (this repository cannot chan
 
 ## Assets and provenance
 
-- **IntenZone screenshots and demo GIF** were rendered from the real IntenZone 1.0.1 QML screens using a sanitised demo profile (zones, intentions and top-site labels replaced with sample data; personal names removed). They are not concept art. The GIF is a 14-second, 960×600, five-scene tour with captions, assembled from those renders.
+- **IntenZone screenshots and demo GIF** were rendered from the real IntenZone 1.0.1 QML screens using a sanitised **student demo profile** (Ananya; zones Exam Prep, Assignments, Reading, Coding Lab, Maths and Writing; intention “Revise Chapter 6: Cell Biology”; session history and top-site labels replaced with sample data). They are not concept art. The tour GIF is a 960×600, five-scene, ~14-second captioned tour assembled from those renders.
+- **Zone cover photos** used inside the demo screenshots are from Unsplash (free to use under the Unsplash License): `photo-1513258496099-48168024aec0` (Exam Prep), `photo-1434030216411-0b793f4b4173` (Assignments), `photo-1507842217343-583bb7270b66` (Reading), `photo-1516321318423-f06f85e504b3` (Coding Lab), `photo-1635070041078-e363dbe005cb` (Maths) and `photo-1456324504439-367cee3b3c32` (Writing).
+- **Before & after GIF** (`public/demos/intenzone-before-after.gif`) is an illustrative browser demo built as an HTML/Playwright composition: a stand-in short-video feed opens on `youtube.com` before IntenZone, the same URL shows Focus Mode (“Your goals are bigger than this page.”, taken from IntenZone's real block page) during an Exam Prep session, and an earned leisure break unlocks the site after the session. The page labels it as an illustration.
 - **IntenZone legal documents** were converted from `Intenzone/Focus-App/legal/*.md` (EULA v1.1, Terms v1.1, Privacy Notice v1.2, effective 2026-12-25) into readable Markdown. Keep them in sync with the app when the app's legal versions change.
 - **IntenZone brand assets** (`public/brand/intenzone-*`) come from the Focus-App brand asset set (open teal ring + amber intent dot).
-- **Bubble of Thoughts brand mark** is defined in `src/components/BrandMark.astro` and mirrored in `public/favicon.svg` and the generated app icons.
+- **Bubble of Thoughts brand logo** is the supplied hand-drawn **BOT** thought-bubble artwork, processed into transparent `public/brand/bot-logo.png` (dark ink, for light surfaces) and `public/brand/bot-logo-light.png` (cream, for dark surfaces). The favicons/app icons are generated from the same logo on a cream tile. `BrandMark.astro` renders the logo, and `Logo.astro` pairs it with the “Bubble of Thoughts · Solutions” wordmark.
 
 ## Editorial notes
 

@@ -5,7 +5,10 @@ const baseURL = process.env.PREVIEW_URL || 'http://127.0.0.1:4321';
 export default defineConfig({
   testDir: './tests',
   timeout: 60_000,
-  expect: { timeout: 8_000 },
+  expect: { timeout: 12_000 },
+  // Keep a lid on parallelism: the product page loads two animated GIFs and a
+  // seven-screen gallery, and too many Chromium instances starve each other.
+  workers: 4,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

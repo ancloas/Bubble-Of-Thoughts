@@ -85,7 +85,8 @@ const manifesto = [
         <h1 id="hero-title">We turn everyday problems into <em>thoughtful software.</em></h1>
         <p class="lead hero__lead">
           Small, focused tools that respect your attention, your data and your time. Our first release is
-          <strong>IntenZone</strong> — a Windows app that helps you focus, earn credits and enjoy leisure without the guilt.
+          <strong>IntenZone</strong> — a Windows app built for students and anyone with deep work to do: focus, earn credits,
+          and enjoy leisure without the guilt.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href={withBase('/solutions/intenzone/#download')}>
@@ -161,7 +162,7 @@ const manifesto = [
 
       <article class="product-feature" data-reveal>
         <div class="product-feature__visual">
-          <span class="pill pill--teal product-feature__badge">
+          <span class="pill pill--teal pill--pulse product-feature__badge">
             <span class="pill__dot"></span>
             Available now
           </span>
@@ -283,7 +284,9 @@ const manifesto = [
           <Icon name="play" size={15} />
           See IntenZone in action
         </a>
-        <span class="loop__action-note">Product tour, screenshots and release notes on the IntenZone page.</span>
+        <a class="link-arrow" href={withBase('/solutions/intenzone/#before-after')}>
+          Watch: before &amp; after a distraction
+        </a>
       </div>
     </div>
   </section>
@@ -440,6 +443,7 @@ const manifesto = [
     border-radius: 50%;
     background: radial-gradient(circle, rgba(42, 145, 139, 0.14), rgba(42, 145, 139, 0.04) 46%, transparent 68%);
     pointer-events: none;
+    animation: hero-glow 16s ease-in-out infinite alternate;
   }
 
   .hero__dots {
@@ -454,6 +458,29 @@ const manifesto = [
     mask-image: linear-gradient(135deg, #000, transparent 88%);
     -webkit-mask-image: linear-gradient(135deg, #000, transparent 88%);
     pointer-events: none;
+    animation: hero-dots-drift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes hero-glow {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.85;
+    }
+    to {
+      transform: translate3d(-2rem, 1.25rem, 0) scale(1.06);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-dots-drift {
+    from {
+      transform: translateY(0);
+      opacity: 0.75;
+    }
+    to {
+      transform: translateY(14px);
+      opacity: 1;
+    }
   }
 
   .hero__grid {

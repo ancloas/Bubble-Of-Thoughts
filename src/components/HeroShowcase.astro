@@ -29,7 +29,7 @@ const first = HERO_SCREENS[0];
         <span class="showcase__app-name">{INTENZONE.name}</span>
         <span class="showcase__app-version">v{INTENZONE.version}</span>
       </div>
-      <span class="pill pill--teal showcase__status">
+      <span class="pill pill--teal pill--pulse showcase__status">
         <span class="pill__dot"></span>
         Available for Windows
       </span>
@@ -215,6 +215,7 @@ const first = HERO_SCREENS[0];
     aspect-ratio: 1;
     border: 1px solid rgba(42, 145, 139, 0.2);
     background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), rgba(221, 239, 240, 0.28) 58%, transparent 72%);
+    animation: showcase-breathe 12s ease-in-out infinite;
   }
 
   .showcase__bubble--two {
@@ -224,6 +225,7 @@ const first = HERO_SCREENS[0];
     aspect-ratio: 1;
     border: 1px solid rgba(232, 168, 28, 0.22);
     background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.7), rgba(252, 239, 211, 0.32) 60%, transparent 74%);
+    animation: showcase-drift 14s ease-in-out infinite;
   }
 
   .showcase__bubble--three {
@@ -244,6 +246,39 @@ const first = HERO_SCREENS[0];
     border-radius: 50%;
     background: var(--amber-500);
     box-shadow: 0 0 0 9px rgba(232, 168, 28, 0.14);
+    animation: showcase-orb 5.5s ease-in-out infinite;
+  }
+
+  @keyframes showcase-breathe {
+    0%,
+    100% {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.035) translateY(-6px);
+      opacity: 0.86;
+    }
+  }
+
+  @keyframes showcase-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(10px, -8px) scale(1.03);
+    }
+  }
+
+  @keyframes showcase-orb {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-7px) scale(1.08);
+    }
   }
 
   .showcase__frame {

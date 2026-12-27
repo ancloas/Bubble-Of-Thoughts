@@ -39,12 +39,15 @@ export const INTENZONE = {
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Focus with intention. Earn your breaks.',
   summary:
-    'IntenZone is an intent-based focus app for Windows. Name what you are working on, let IntenZone hold the line against distractions, and earn credits you can spend on guilt-free leisure time.',
+    'IntenZone is an intent-based focus app for Windows. Name what you are working on, let IntenZone hold the line against distractions, and earn credits you can spend on guilt-free leisure time. Built for students revising for finals and anyone with deep work to do.',
   shortDescription:
-    'An intent-based focus app for Windows. Name your intention, block the noise, earn credits, and unlock leisure time that ends on its own.',
+    'An intent-based focus app for Windows, made for students and anyone with deep work to do. Name your intention, block the noise, earn credits, and unlock leisure time that ends on its own.',
   tourGifPath: '/demos/intenzone-tour.gif',
   tourGifAlt:
-    'Animated tour of IntenZone: naming an intention, the focus HUD, zones, leisure mode and analysis dashboard.',
+    'Animated tour of IntenZone with a student profile: typing a revision intention, a 27-minute Exam Prep focus session, zones with photo covers, leisure mode and the analysis dashboard.',
+  beforeAfterGifPath: '/demos/intenzone-before-after.gif',
+  beforeAfterGifAlt:
+    'Before and after IntenZone: youtube.com loads a never-ending video feed before IntenZone; during a focus session the same site shows IntenZone Focus Mode; after the session an earned leisure break unlocks the site.',
   markPath: '/brand/intenzone-mark.svg',
   markPngPath: '/brand/intenzone-mark.png',
   wordmarkPath: '/brand/intenzone-wordmark.png',
@@ -56,8 +59,8 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Focus HUD',
     caption: 'Stay with the work.',
     description:
-      'A calm ring timer shows focused time, off-zone time and your next credit. The rules for the session stay one tap away.',
-    alt: 'IntenZone Focus HUD with a 27 minute focus ring, focused and off-zone stats, the current intention and policy counts.',
+      'A calm ring timer shows focused time, off-zone time and your next credit while you revise Chapter 6 — with 8 allowed sites, 7 blocked targets and 20 global blocks in plain sight.',
+    alt: 'IntenZone Focus HUD for a 27 minute Exam Prep session revising Chapter 6: Cell Biology, with focused and off-zone stats, 8 allowed sites, 7 blocked targets and 20 global blocks.',
     image: focusHud,
     heroOrder: 1,
   },
@@ -66,17 +69,17 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Intention',
     caption: 'Start with one clear intention.',
     description:
-      'Type what you are working on. IntenZone holds the line while you do it, and remembers what you have worked on before.',
-    alt: 'IntenZone home screen asking “What are you working on, Aarav?” with an intention input field.',
+      'Type what you are working on — like “Revise Chapter 6: Cell Biology” — and pick a focus length. IntenZone holds the line while you do it.',
+    alt: 'IntenZone home screen asking “What are you working on, Ananya?” with “Revise Chapter 6: Cell Biology” typed and 25 minute, 45 minute, 1 hour, 90 minute and open-ended focus options.',
     image: intention,
   },
   {
     id: 'zones',
     label: 'Zones',
-    caption: 'Your rules, your zones.',
+    caption: 'Your study zones, brought to life.',
     description:
-      'Each zone is a playbook: the sites and apps that earn credits, and the ones that stay blocked while you focus.',
-    alt: 'IntenZone Zones screen showing nine zones, including Coding, Communication, Learning and Reading, with rewarded and blocked counts.',
+      'Each zone is a playbook with its own cover photo: the sites that earn credits and the ones that stay blocked while you focus. Exam Prep, Assignments, Coding Lab, Maths, Reading and Writing.',
+    alt: 'IntenZone Zones screen with six student zones — Assignments, Coding Lab, Exam Prep, Maths, Reading and Writing — each with a photo cover and rewarded and blocked counts.',
     image: zones,
     heroOrder: 3,
   },
@@ -85,7 +88,7 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Leisure',
     caption: 'Spend credits on a real break.',
     description:
-      'Buy a block of unblocked time with credits from focused work. When the block ends, blocking returns automatically.',
+      'After the session, buy a block of unblocked time with credits from focused work. When the block ends, blocking returns automatically.',
     alt: 'IntenZone Leisure screen showing 7 minutes 42 seconds left in a 15 minute block and a balance of 92 credits.',
     image: leisure,
     heroOrder: 2,
@@ -95,18 +98,18 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Intentions shelf',
     caption: 'Pick up where you left off.',
     description:
-      'Saved intentions keep their own policy. Start one again in a single click, review its rules, or tidy the shelf.',
-    alt: 'IntenZone Intentions screen listing saved intentions with one-click Start and Review policy buttons.',
+      'Saved intentions keep their own policy. Restart “Revise Chapter 6: Cell Biology” or “Build the coding club website” in one click, review the rules, or tidy the shelf.',
+    alt: 'IntenZone Intentions shelf listing saved student intentions: Build the coding club website, Revise Chapter 6: Cell Biology, Read two chapters of Deep Work, Make a revision timetable for finals and Make flashcards for organic chemistry.',
     image: intentions,
     heroOrder: 4,
   },
   {
     id: 'analysis',
     label: 'Analysis',
-    caption: 'See where your time went.',
+    caption: 'See where your term went.',
     description:
-      'Focus trends, credit balance, your strongest hours and a habit scorecard turn scattered days into something you can read.',
-    alt: 'IntenZone Analysis dashboard with total focus, credits, time on plan, best day, focus-over-time and credit-balance charts.',
+      'Focus trends, credit balance, strongest hours and a year-long scorecard turn a messy term into something you can read. Time on plan sits at 41% in this sample month.',
+    alt: 'IntenZone Analysis dashboard for a student month: 11 hours 36 minutes of focus, 92 credits, 41% time on plan, 94 credit best day, focus-over-time and credit-balance charts.',
     image: analysis,
   },
   {
@@ -114,8 +117,8 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Time well spent?',
     caption: 'Know what pulled you away.',
     description:
-      'A plain list of where your time went, how much of it was intentional, paid leisure or everyday life. Clear it whenever you like.',
-    alt: 'IntenZone Analysis screen showing a yearly habit scorecard and a ranked list of where time went, including primevideo.com, Visual Studio Code and YouTube.',
+      'A plain list of where your time went, how much of it was intentional, paid leisure or everyday life — plus one button to clear it whenever you like.',
+    alt: 'IntenZone Analysis screen showing a yearly habit scorecard and a ranked list of where time went, including instagram.com, khanacademy.org, youtube.com, chatgpt.com and docs.google.com.',
     image: analysisTime,
   },
 ];
@@ -128,7 +131,7 @@ export const INTENZONE_STEPS = [
   {
     number: '01',
     title: 'Name it.',
-    text: 'Tell IntenZone what you are working on and choose a zone. That single sentence becomes the session’s intention.',
+    text: 'Tell IntenZone what you are working on — “Revise Chapter 6: Cell Biology” — and pick a zone and focus length. That sentence becomes the session’s intention.',
   },
   {
     number: '02',
@@ -147,16 +150,37 @@ export const INTENZONE_STEPS = [
   },
 ];
 
+export const INTENZONE_BEFORE_AFTER = [
+  {
+    label: 'Before IntenZone',
+    icon: 'play',
+    title: 'One quick video. Forty minutes gone.',
+    text: 'A distracting site opens and the feed keeps pulling you in. There is always one more video, one more short, one more autoplay.',
+  },
+  {
+    label: 'After IntenZone · focus session',
+    icon: 'shield',
+    title: 'The same click, met by Focus Mode.',
+    text: 'While a session runs, youtube.com and the other blocked sites hit a simple Focus Mode page instead. Your intention and countdown stay in front of you.',
+  },
+  {
+    label: 'After the session',
+    icon: 'coins',
+    title: 'A break you earned, not one you fell into.',
+    text: 'Spend credits on an unblocked leisure block. When the timer ends, blocking returns automatically — no willpower required.',
+  },
+];
+
 export const INTENZONE_FEATURES = [
   {
     icon: 'target',
     title: 'Intention-first sessions',
-    text: 'Start from a sentence, not a stopwatch. Saved intentions remember their own rules and can be restarted in one click.',
+    text: 'Start from a sentence, not a stopwatch. “Revise Chapter 6: Cell Biology”, 25 minutes, and you are in. Saved intentions remember their own rules.',
   },
   {
     icon: 'layers',
-    title: 'Zones and policies',
-    text: 'Build zones around the way you actually work. Each one records what earns credits and what stays blocked.',
+    title: 'Zones with their own covers',
+    text: 'Build study zones around the way you actually work — Exam Prep, Assignments, Coding Lab, Maths, Reading, Writing. Add a cover photo and the rules that earn or block each site.',
   },
   {
     icon: 'timer',
@@ -171,7 +195,7 @@ export const INTENZONE_FEATURES = [
   {
     icon: 'chart',
     title: 'Analysis, not guesswork',
-    text: 'See focus over time, credit balance, your strongest hours, a year-long scorecard and where your time actually went.',
+    text: 'See focus over time, credit balance, your strongest hours, a year-long scorecard and where your term actually went.',
   },
   {
     icon: 'shield',
@@ -292,7 +316,7 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'How do credits and leisure work?',
-    a: 'Each focused minute earns one credit. Leisure blocks cost two credits per minute. When a leisure block ends, there is a two-minute grace period before blocking returns automatically. Ending leisure early does not refund credits already spent.',
+    a: 'Each focused minute earns one credit. Leisure blocks cost two credits per minute — so a 15-minute break costs 30 credits. When a leisure block ends, there is a two-minute grace period before blocking returns automatically. Ending leisure early does not refund credits already spent.',
   },
   {
     q: 'Can IntenZone stop me from visiting a site if I really want to?',

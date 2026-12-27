@@ -24,8 +24,8 @@ const total = String(screens.length).padStart(2, '0');
           <figure
             class:list={['gallery__slide', { 'is-active': index === 0 }]}
             data-gallery-slide
-            data-gallery-title={screen.caption}
-            data-gallery-description={screen.description}
+            data-slide-title={screen.caption}
+            data-slide-description={screen.description}
             aria-hidden={index === 0 ? 'false' : 'true'}
           >
             <Image
@@ -33,7 +33,7 @@ const total = String(screens.length).padStart(2, '0');
               alt={screen.alt}
               widths={[640, 960, 1280]}
               sizes="(max-width: 900px) 94vw, 1060px"
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               class="gallery__image"
             />
           </figure>
@@ -190,8 +190,8 @@ const total = String(screens.length).padStart(2, '0');
 
       const activeSlide = slides[index];
       currentEls.forEach((el) => (el.textContent = String(index + 1).padStart(2, '0')));
-      titleEls.forEach((el) => (el.textContent = activeSlide.dataset.galleryTitle ?? ''));
-      descriptionEls.forEach((el) => (el.textContent = activeSlide.dataset.galleryDescription ?? ''));
+      titleEls.forEach((el) => (el.textContent = activeSlide.dataset.slideTitle ?? ''));
+      descriptionEls.forEach((el) => (el.textContent = activeSlide.dataset.slideDescription ?? ''));
     };
 
     thumbs.forEach((thumb, i) => {

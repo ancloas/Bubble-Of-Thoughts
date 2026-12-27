@@ -3,7 +3,7 @@ export const SITE = {
   legalName: 'Bubble of Thoughts Solutions',
   tagline: 'Thoughtful software for everyday problems.',
   description:
-    'Bubble of Thoughts Solutions builds calm, focused software for everyday problems. Meet IntenZone, a local-first focus app that rewards you for paying attention.',
+    'Bubble of Thoughts Solutions builds calm, focused software for everyday problems. Meet IntenZone, a local-first focus app for students and anyone with deep work to do.',
   defaultUrl: 'https://bubbleofthoughts.com',
   email: 'bubbleofthoughts@outlook.com',
   locale: 'en_IN',

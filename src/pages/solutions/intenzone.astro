@@ -13,6 +13,7 @@ import {
   INTENZONE_INSTALL_NOTES,
   INTENZONE_FAQS,
   INTENZONE_SYSTEM_CHANGES,
+  INTENZONE_BEFORE_AFTER,
 } from '../../data/intenzone';
 import { LEGAL_LINKS } from '../../data/legal-links';
 import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
@@ -166,7 +167,7 @@ const softwareJsonLd = {
       <SectionHeading
         eyebrow="Demo"
         id="demo-title"
-        lead="Real screens from IntenZone 1.0.1, not concept art. Browse the thumbnails below or expand any screen for a closer look."
+        lead="Real screens from IntenZone 1.0.1 with a student’s sample profile: a 27-minute Exam Prep session, six photo-backed zones, and the analysis that follows."
       >
         See it <em>in action.</em>
       </SectionHeading>
@@ -175,8 +176,79 @@ const softwareJsonLd = {
 
       <p class="demo__note">
         <Icon name="info" size={16} />
-        Screens show a sample profile with demo data. Your own zones, credits and history stay on your device.
+        Screens show a sample student profile with demo data. Your own zones, credits and history stay on your device.
       </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Before & after
+       ====================================================================== -->
+  <section class="section before-after" id="before-after" aria-labelledby="before-after-title">
+    <div class="container before-after__grid">
+      <div class="before-after__copy" data-reveal>
+        <p class="eyebrow">Before &amp; after IntenZone</p>
+        <h2 id="before-after-title">The same distracting tab. <em>A very different outcome.</em></h2>
+        <p class="lead">
+          Watch what happens when a student tries <strong>youtube.com</strong> before IntenZone, during a focus session, and after
+          an earned break.
+        </p>
+
+        <ol class="before-after__steps">
+          {
+            INTENZONE_BEFORE_AFTER.map((step) => (
+              <li>
+                <span class="before-after__step-icon"><Icon name={step.icon} size={18} /></span>
+                <div>
+                  <span class="before-after__step-label">{step.label}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="before-after__actions">
+          <a class="btn btn--primary" href="#download">
+            <Icon name="download" size={17} />
+            Block the next distraction
+          </a>
+          <a class="btn btn--ghost" href="#demo">
+            <Icon name="play" size={14} />
+            Browse real screens
+          </a>
+        </div>
+      </div>
+
+      <div class="before-after__visual" data-reveal style="--reveal-delay: 100ms">
+        <div class="ba-frame">
+          <div class="ba-frame__top">
+            <span class="ba-frame__label"><Icon name="play" size={13} /> Before &amp; after</span>
+            <span class="ba-frame__time">9 seconds · loops</span>
+          </div>
+          <div class="ba-frame__media">
+            <img
+              src={withBase(INTENZONE.beforeAfterGifPath)}
+              alt={INTENZONE.beforeAfterGifAlt}
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="ba-frame__gif"
+            />
+          </div>
+          <div class="ba-frame__bottom">
+            <span>Before → Focus Mode → Earned break</span>
+            <span class="ba-frame__tag">Illustration</span>
+          </div>
+        </div>
+        <p class="before-after__note">
+          <Icon name="info" size={15} />
+          Illustrative browser demo. The Focus Mode message comes from IntenZone’s real block page; the distracting site is a
+          stand-in feed.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -328,7 +400,7 @@ const softwareJsonLd = {
               aria-hidden="true"
             />
             <div>
-              <span class="pill pill--teal"><span class="pill__dot"></span> Current release</span>
+              <span class="pill pill--teal pill--pulse"><span class="pill__dot"></span> Current release</span>
               <h3>{INTENZONE.name} v{INTENZONE.version}</h3>
               <p>{INTENZONE.taglineLong}</p>
             </div>
@@ -387,7 +459,7 @@ const softwareJsonLd = {
           </div>
 
           <p class="verify-card__hint">
-            The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows
+            The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows{' '}
             <code>sha256:f62da6…5515198</code>.
           </p>
 
@@ -845,6 +917,214 @@ const softwareJsonLd = {
   .demo__note :global(svg) {
     flex: none;
     margin-top: 0.1rem;
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     Before & after
+     ------------------------------------------------------------------------ */
+  .before-after {
+    position: relative;
+    overflow: clip;
+    background:
+      radial-gradient(42rem 26rem at 96% 4%, rgba(42, 145, 139, 0.12), transparent 64%),
+      radial-gradient(26rem 20rem at 2% 96%, rgba(232, 168, 28, 0.09), transparent 64%),
+      var(--chalk);
+  }
+
+  .before-after__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .before-after__copy h2 {
+    margin: 0.9rem 0 1.05rem;
+    font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+    line-height: 1.04;
+    letter-spacing: -0.033em;
+  }
+
+  .before-after__copy h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .before-after__copy .lead {
+    max-width: 56ch;
+  }
+
+  .before-after__copy .lead strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .before-after__steps {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.55rem 0 1.65rem;
+  }
+
+  .before-after__steps li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+  }
+
+  .before-after__step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+    box-shadow: inset 0 0 0 1px var(--teal-200);
+  }
+
+  .before-after__steps li:nth-child(2) .before-after__step-icon {
+    background: var(--evergreen-900);
+    color: var(--amber-400);
+    box-shadow: none;
+  }
+
+  .before-after__steps li:nth-child(3) .before-after__step-icon {
+    background: var(--amber-50);
+    color: #966512;
+    box-shadow: inset 0 0 0 1px var(--amber-200);
+  }
+
+  .before-after__step-label {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--teal-700);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .before-after__steps li:nth-child(3) .before-after__step-label {
+    color: #8a5e12;
+  }
+
+  .before-after__steps h3 {
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+  }
+
+  .before-after__steps p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  .before-after__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .before-after__visual {
+    min-width: 0;
+  }
+
+  .ba-frame {
+    position: relative;
+    padding: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .ba-frame__top,
+  .ba-frame__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: 0.45rem;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 700;
+  }
+
+  .ba-frame__top {
+    padding-top: 0.3rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .ba-frame__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .ba-frame__label :global(svg) {
+    color: var(--amber-500);
+  }
+
+  .ba-frame__time {
+    color: var(--muted-soft);
+  }
+
+  .ba-frame__media {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius-lg) - 10px);
+    background: var(--evergreen-900);
+  }
+
+  .ba-frame__gif {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .ba-frame__bottom {
+    padding-top: 0.7rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .ba-frame__tag {
+    flex: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--chalk-2);
+    color: var(--muted);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .before-after__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .before-after__note :global(svg) {
+    flex: none;
+    margin-top: 0.12rem;
     color: var(--teal-600);
   }
 
@@ -1780,13 +2060,20 @@ const softwareJsonLd = {
     .product-hero__grid,
     .system__grid,
     .download__grid,
-    .faq__grid {
+    .faq__grid,
+    .before-after__grid {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .product-hero__visual {
       max-width: 640px;
       width: 100%;
+      margin-inline: auto;
+    }
+
+    .before-after__visual {
+      width: 100%;
+      max-width: 680px;
       margin-inline: auto;
     }
 
@@ -1854,6 +2141,14 @@ const softwareJsonLd = {
 
     .product-cta__actions {
       width: 100%;
+    }
+
+    .before-after__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .ba-frame__bottom {
+      display: none;
     }
   }
 
