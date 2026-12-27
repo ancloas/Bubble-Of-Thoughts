@@ -83,7 +83,7 @@ This notice is versioned alongside the EULA and Terms. A material change will re
 
 ## 8. Contact
 
-Bubble Of Thoughts Email: privacy@bubbleofthoughts.com
+Bubble Of Thoughts Email: bubbleofthoughts@proton.me
 
 ## Version history
 
