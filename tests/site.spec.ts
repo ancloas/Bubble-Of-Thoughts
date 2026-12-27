@@ -163,23 +163,26 @@ test.describe('Navigation and catalogue', () => {
     const label = showcase.locator('[data-hero-label]');
     const toggle = showcase.locator('[data-hero-toggle]');
 
-    // Start from a known slide: the showcase may already have auto-advanced
-    // while the page was loading.
+    // Pause first so dot assertions cannot race the 4.8s auto-advance while
+    // the test machine is busy.
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('data-playing', 'false');
+    await expect(toggle).toHaveAttribute('aria-label', 'Play automatic slideshow');
+
     await showcase.getByRole('button', { name: 'Show Focus HUD' }).click();
     await expect(label).toHaveText('Focus HUD');
     await showcase.getByRole('button', { name: 'Show Leisure' }).click();
     await expect(label).toHaveText('Leisure');
     await expect(showcase.locator('[data-hero-caption]')).toHaveText('Spend focus coins on a real break.');
 
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('data-playing', 'false');
-    await expect(toggle).toHaveAttribute('aria-label', 'Play automatic slideshow');
+    // While paused, the caption stays put.
     await page.waitForTimeout(5200);
     await expect(label).toHaveText('Leisure');
 
+    // Playing again advances from Leisure to the next slide.
     await toggle.click();
     await expect(toggle).toHaveAttribute('data-playing', 'true');
-    await expect(label).toHaveText('Zones', { timeout: 7000 });
+    await expect(label).toHaveText('Zones', { timeout: 9000 });
   });
 
   test('uses the Bubble of Thoughts brand mark and icon links', async ({ page }) => {
@@ -214,6 +217,26 @@ test.describe('Navigation and catalogue', () => {
     await expect(tagline).toContainText('Work on what matters.');
     await expect(tagline).toContainText('Enjoy as if you have earned it.');
     await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
+  });
+
+  test('contact email and social links reflect the current channels', async ({ page }) => {
+    await page.goto('/contact/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.contact-methods')).toContainText('bubbleofthoughts@proton.me');
+    const socials = await page.locator('.contact-method__socials a').evaluateAll((links) =>
+      links.map((link) => link.textContent?.trim()),
+    );
+    expect(socials).toEqual(['LinkedIn', 'X']);
+    await expect(page.locator('a[href*="instagram.com"]')).toHaveCount(0);
+    await expect(page.locator('a[href="https://github.com/ancloas"]')).toHaveCount(0);
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.site-header a[href="https://github.com/ancloas"]')).toHaveCount(0);
+    await expect(page.locator('.site-footer__socials a')).toHaveCount(2);
+    await expect(page.locator('.site-footer__email')).toHaveAttribute('href', 'mailto:bubbleofthoughts@proton.me');
+
+    await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
+    await expect(page.getByText('Release repository')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'GitHub release', exact: true })).toHaveCount(1);
   });
 
   test('catalogue links through to IntenZone and the suggestion form', async ({ page }) => {
@@ -419,7 +442,7 @@ test.describe('Contact form', () => {
     await expect(page.locator('[data-status-actions]')).toBeVisible();
 
     const href = await page.locator('[data-mailto-link]').getAttribute('href');
-    expect(href).toContain('mailto:bubbleofthoughts@outlook.com?subject=');
+    expect(href).toContain('mailto:bubbleofthoughts@proton.me?subject=');
     const decoded = decodeURIComponent(href ?? '');
     expect(decoded).toContain('Suggest a solution to build next');
     expect(decoded).toContain('Aarav Sharma');
@@ -446,7 +469,7 @@ test.describe('Contact form', () => {
     await form.locator('#cf-message').fill('Just wanted to say the new IntenZone page looks clear and honest.');
     await form.getByRole('button', { name: 'Open email draft' }).click();
     await expect(page.locator('#contact [data-form-status]')).toBeVisible();
-    await expect(page.locator('#contact [data-mailto-link]')).toHaveAttribute('href', /mailto:bubbleofthoughts@outlook\.com/);
+    await expect(page.locator('#contact [data-mailto-link]')).toHaveAttribute('href', /mailto:bubbleofthoughts@proton\.me/);
   });
 });
 

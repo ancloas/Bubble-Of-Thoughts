@@ -3,8 +3,8 @@ title: "Website Privacy Policy"
 shortTitle: "Website Privacy"
 description: "How bubbleofthoughts.com handles the limited information you choose to send us."
 product: "Website"
-version: "1.0"
-effective: "2026-12-27"
+version: "1.1"
+effective: "2026-12-28"
 order: 4
 ---
 
@@ -16,7 +16,7 @@ This website is a static site. It does not set advertising cookies, run analytic
 
 The contact form on this site prepares an email in your own email app; it does not send your message to a server we control. When you email us, we receive your email address, your name if you include it, and whatever you write in your message. We use that information only to reply to you and to understand feedback or product ideas. We do not sell it or use it for advertising.
 
-Our email is handled by Microsoft Outlook. Messages stay in our mailbox for as long as we need them to deal with your query, and you can ask us to delete them at any time.
+Our email is handled by Proton Mail. Messages stay in our mailbox for as long as we need them to deal with your query, and you can ask us to delete them at any time.
 
 ## Product downloads
 
@@ -28,7 +28,7 @@ This website is hosted on GitHub Pages. GitHub may process standard technical lo
 
 ## Your choices
 
-You can ask us what personal information you have sent us, ask for a correction, or ask us to delete it by emailing [bubbleofthoughts@outlook.com](mailto:bubbleofthoughts@outlook.com). Please do not send sensitive personal information through the contact form.
+You can ask us what personal information you have sent us, ask for a correction, or ask us to delete it by emailing [bubbleofthoughts@proton.me](mailto:bubbleofthoughts@proton.me). Please do not send sensitive personal information through the contact form.
 
 ## Changes
 
@@ -37,4 +37,4 @@ If this policy changes, we will update the effective date on this page.
 ## Contact
 
 Bubble of Thoughts Solutions
-Email: [bubbleofthoughts@outlook.com](mailto:bubbleofthoughts@outlook.com)
+Email: [bubbleofthoughts@proton.me](mailto:bubbleofthoughts@proton.me)

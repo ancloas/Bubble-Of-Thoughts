@@ -26,15 +26,6 @@ const pathname = Astro.url.pathname;
     </nav>
 
     <div class="site-header__actions">
-      <a
-        class="site-header__icon"
-        href="https://github.com/ancloas"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Bubble of Thoughts on GitHub (opens in a new tab)"
-      >
-        <Icon name="github" size={19} />
-      </a>
       <a class="btn btn--primary btn--sm site-header__cta" href={withBase('/solutions/intenzone/#download')}>
         <Icon name="download" size={16} />
         <span class="site-header__cta-long">Download IntenZone</span>
@@ -206,25 +197,6 @@ const pathname = Astro.url.pathname;
     flex: none;
   }
 
-  .site-header__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid transparent;
-    border-radius: 50%;
-    color: var(--ink-2);
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .site-header__icon:hover {
-    border-color: var(--line-strong);
-    background: var(--paper);
-    color: var(--ink);
-  }
-
   .site-header__cta-short {
     display: none;
   }
@@ -319,10 +291,6 @@ const pathname = Astro.url.pathname;
 
     :global(.js) .site-header__toggle {
       display: inline-flex;
-    }
-
-    .site-header__icon {
-      display: none;
     }
   }
 

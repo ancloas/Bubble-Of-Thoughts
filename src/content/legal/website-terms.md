@@ -3,8 +3,8 @@ title: "Website Terms of Use"
 shortTitle: "Website Terms"
 description: "The terms that apply when you use bubbleofthoughts.com and download our solutions."
 product: "Website"
-version: "1.0"
-effective: "2026-12-27"
+version: "1.1"
+effective: "2026-12-28"
 order: 5
 ---
 
@@ -24,7 +24,7 @@ You agree not to misuse this website, attempt to disrupt it, scrape it in a way 
 
 ## Third-party links
 
-We link to services such as GitHub, LinkedIn, X and Instagram. Those services are not under our control and have their own terms and privacy policies.
+We link to services such as GitHub, LinkedIn and X. Those services are not under our control and have their own terms and privacy policies.
 
 ## No warranty
 
@@ -40,4 +40,4 @@ These terms are governed by the laws of India, with exclusive jurisdiction in th
 
 ## Contact
 
-Questions about these terms can be sent to [bubbleofthoughts@outlook.com](mailto:bubbleofthoughts@outlook.com).
+Questions about these terms can be sent to [bubbleofthoughts@proton.me](mailto:bubbleofthoughts@proton.me).

@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Bubble of Thoughts builds tools for the problems that hurt most. Meet IntenZone, a Windows-native focus app that blocks the distractions so you can do what you intent to — and enjoy your entertainment as if you have earned it.',
   defaultUrl: 'https://bubbleofthoughts.com',
-  email: 'bubbleofthoughts@outlook.com',
+  email: 'bubbleofthoughts@proton.me',
   locale: 'en_IN',
   socials: [
     {
@@ -19,18 +19,6 @@ export const SITE = {
       href: 'https://x.com/AnugrahGup430',
       handle: '@AnugrahGup430',
       icon: 'x',
-    },
-    {
-      label: 'Instagram',
-      href: 'https://www.instagram.com/bubbleofthoughts_official/',
-      handle: '@bubbleofthoughts_official',
-      icon: 'instagram',
-    },
-    {
-      label: 'GitHub',
-      href: 'https://github.com/ancloas',
-      handle: 'ancloas',
-      icon: 'github',
     },
   ],
 } as const;

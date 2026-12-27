@@ -36,7 +36,6 @@ export const INTENZONE = {
     'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
-  repositoryUrl: 'https://github.com/ancloas/IntenZone-Release',
   sha256: 'f62da6e9f006587af745fafdacad29cfcf86a9b6f0f001fc00d3c10cd5515198',
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',

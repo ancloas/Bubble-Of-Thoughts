@@ -116,7 +116,7 @@ The catalogue is deliberately ready for more than one product:
 
 ## Contact form
 
-The form is functional with **no backend by default**. On submit it validates the fields, builds a complete email and opens the visitor's email app with a `mailto:` draft addressed to `bubbleofthoughts@outlook.com`. A status panel then offers "Open email app again" and "Copy message" fallbacks. Nothing is sent until the visitor presses Send in their own mail app.
+The form is functional with **no backend by default**. On submit it validates the fields, builds a complete email and opens the visitor's email app with a `mailto:` draft addressed to `bubbleofthoughts@proton.me`. A status panel then offers "Open email app again" and "Copy message" fallbacks. Nothing is sent until the visitor presses Send in their own mail app.
 
 If you prefer a form backend (for example Formspree, Basin or your own endpoint) set a build-time environment variable:
 
