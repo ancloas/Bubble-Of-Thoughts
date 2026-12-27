@@ -135,36 +135,32 @@ For visitors who prefer GitHub, the repository also has issue forms for **Sugges
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and deploys to GitHub Pages on every push to `main`.
 
-### Preview URL (default)
+### Preview URL (used only when `CUSTOM_DOMAIN` is unset)
 
-With no extra configuration the workflow builds for the GitHub Pages **project site**:
+If the `CUSTOM_DOMAIN` variable is missing, the workflow builds for the GitHub Pages **project site**:
 
 ```text
 https://ancloas.github.io/Bubble-Of-Thoughts/
 ```
 
-It sets `SITE_URL=https://ancloas.github.io` and `BASE_PATH=/Bubble-Of-Thoughts` so every link, image, font and canonical URL includes the sub-path. Open **Settings → Pages** in the repository and set **Source** to **GitHub Actions** once, then push to `main` (or run the workflow manually).
+It sets `SITE_URL=https://ancloas.github.io` and `BASE_PATH=/Bubble-Of-Thoughts` so every link, image, font and canonical URL includes the sub-path. This mode is useful for a fork or a preview deployment; it is not the current production configuration (see below).
 
-### Custom domain: bubbleofthoughts.com
+### Custom domain: bubbleofthoughts.com (current production)
 
-The design target and default local build use `https://bubbleofthoughts.com` at the root. To move the GitHub Pages deployment onto the domain:
+The site is live at **https://bubbleofthoughts.com** (and `www.bubbleofthoughts.com` redirects there). Current GitHub configuration:
 
-1. In the repository, go to **Settings → Secrets and variables → Actions → Variables** and add `CUSTOM_DOMAIN` = `bubbleofthoughts.com`.
-2. In **Settings → Pages → Custom domain**, enter `bubbleofthoughts.com` and save. The workflow will now build with `SITE_URL=https://bubbleofthoughts.com`, `BASE_PATH=/` and write `CNAME` into the deployed artifact.
-3. At the DNS provider, replace the existing Render records with GitHub Pages records:
+- **Repository visibility:** Public. GitHub Pages on the free plan requires a public repository; switching the repository to private takes the site down.
+- **Actions variable:** `CUSTOM_DOMAIN` = `bubbleofthoughts.com` (Settings → Secrets and variables → Actions → Variables).
+- **Pages source:** **GitHub Actions** (Settings → Pages → Build and deployment → Source). Do not use “Deploy from a branch”: this repository is an Astro source tree, not a pre-built Jekyll site, so the branch/Jekyll build fails.
+- **Custom domain:** `bubbleofthoughts.com`, with **Enforce HTTPS** on.
+- **CNAME file:** the repository root contains `CNAME` with `bubbleofthoughts.com` (GitHub adds this when the custom domain is saved). The workflow also writes `CNAME` into the deployed artifact.
+- **DNS:** apex `A` records point to `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`; `www` is a `CNAME` to `ancloas.github.io`.
 
-   | Type | Host | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | CNAME | `www` | `ancloas.github.io` |
+With `CUSTOM_DOMAIN` set, the workflow builds with `SITE_URL=https://bubbleofthoughts.com` and `BASE_PATH=/`, so every link, image, font, canonical URL and sitemap entry points at the root domain. If the workflow is ever run without that variable, it builds the `/Bubble-Of-Thoughts` preview instead, which will look unstyled on the custom domain because the assets sit under the sub-path.
 
-   The current records point at Render (`A 216.24.57.1` and `CNAME www -> bubbleofthoughts.onrender.com`). Remove them once the GitHub Pages DNS check passes so the old site stops answering for the apex/`www`.
-4. Wait for GitHub to verify the domain, then enable **Enforce HTTPS** in **Settings → Pages**.
+**To redeploy manually:** open **Actions → Deploy to GitHub Pages → Run workflow** on `main`, or push any commit to `main`.
 
-DNS changes have to be made at the domain registrar (this repository cannot change them). If you keep the old Render site instead, the same static `dist/` output can be deployed there — just build with `SITE_URL=https://bubbleofthoughts.com` and `BASE_PATH=/`.
+> Note: the domain is `bubbleofthoughts.com` (with an **s**). `bubbleofthought.com` does not resolve in DNS.
 
 ## Assets and provenance
 
