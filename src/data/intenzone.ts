@@ -21,7 +21,9 @@ export interface IntenzoneScreen {
 export const INTENZONE = {
   name: 'IntenZone',
   slug: 'intenzone',
-  tagline: 'Focus. Earn. Unlock.',
+  tagline: 'Do what you intent to.',
+  taglineSecond: 'Work on what matters.',
+  taglineThird: 'Enjoy as if you have earned it.',
   status: 'Available now',
   version: '1.0.1',
   releaseUpdated: '2026-12-26',
@@ -37,11 +39,11 @@ export const INTENZONE = {
   repositoryUrl: 'https://github.com/ancloas/IntenZone-Release',
   sha256: 'f62da6e9f006587af745fafdacad29cfcf86a9b6f0f001fc00d3c10cd5515198',
   fileName: 'Intenzone_v1.0.1.exe',
-  taglineLong: 'Focus on what matters. Earn your entertainment.',
+  taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:
-    'IntenZone is a Windows-native focus app that puts your own reward pathway to work for your intentions. Start a focus session and the distracting sites and apps you choose are blocked on your PC. Entertainment stays locked until you pay for it with focus coins — coins you earn only by staying on the apps and websites that belong to your work, one coin for every focused minute. When your leisure block ends, the block returns.',
+    'You open your laptop to work — and an hour later you are still scrolling. IntenZone blocks the sites and apps that pull you away, so you can do what you intent to. Your focus earns the focus coins that pay for your entertainment: work on what matters, and enjoy the break as if you earned it — because you did.',
   shortDescription:
-    'A Windows-native focus app that turns your reward pathway into an ally. Distracting sites and apps are blocked during focus sessions, and entertainment unlocks only when you pay for it with focus coins earned from real focus work — one coin per focused minute.',
+    'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks the distracting sites and apps you choose, so you can do what you intent to — and enjoy your entertainment as if you have earned it. Because you did.',
   tourGifPath: '/demos/intenzone-tour.gif',
   tourGifAlt:
     'Animated tour of IntenZone with a student profile: typing a revision intention, a 27-minute Exam Prep focus session, zones with photo covers, leisure mode and the analysis dashboard.',
@@ -131,7 +133,7 @@ export const INTENZONE_STEPS = [
   {
     number: '01',
     title: 'Name your intention.',
-    text: 'Tell IntenZone what you are working on — “Revise Chapter 6: Cell Biology” — and choose a zone and focus length. The app keeps that intention in front of you for the whole session.',
+    text: 'Tell IntenZone what you are working on — “Revise Chapter 6: Cell Biology” — and choose a zone and focus length. It keeps that intention in front of you for the whole session.',
   },
   {
     number: '02',
@@ -141,12 +143,12 @@ export const INTENZONE_STEPS = [
   {
     number: '03',
     title: 'Every focused minute earns a coin.',
-    text: 'Stay on the apps and websites that belong to your work and you earn one focus coin per focused minute. Coins live on your PC, have no cash value, and exist to be spent inside IntenZone.',
+    text: 'Stay on the apps and sites that belong to your work and you earn one focus coin per focused minute. Coins live only inside IntenZone and cannot be bought.',
   },
   {
     number: '04',
     title: 'Pay for your entertainment.',
-    text: 'Want a break? Spend focus coins on an unblocked leisure block: two coins per minute. When it ends, blocking returns on its own after a short grace period.',
+    text: 'When you want a break, spend focus coins to unlock leisure time: two coins per minute. When it ends, blocking returns on its own after a short grace period.',
   },
 ];
 

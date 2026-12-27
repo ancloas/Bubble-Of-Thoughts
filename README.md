@@ -27,15 +27,16 @@ The IntenZone download links point at the official GitHub release asset:
 
 ## Messaging
 
-The copy is built around one belief, stated in the owner's words: **the machine should serve your intention, not take you away from it.**
+The copy is built around the owner's underlying ideology: **Bubble of Thoughts is where solutions to the most painful problems in our lives come from. We think. Then we build.**
 
 - **Brand line:** “Your machine, on your side.”
-- **The problem:** apps and websites are engineered to tug at our reward pathways. People open a laptop to work and lose the next hour to a feed; their systems are scattered piles of programs and files that do not remember what they were trying to do.
-- **The bigger vision:** a system that proactively serves the user — remembering projects, priorities and state, helping them continue where they left off, and keeping them focused so they can use their machine to enhance their capabilities.
-- **IntenZone one-liner:** a Windows-native focus app that blocks distracting websites and apps during a focus session, rewards intentional work with **focus coins** (one coin per focused minute), and lets you access entertainment only by paying for it with those coins (two coins per minute), after which blocking returns.
+- **The belief:** the machine should serve your intention, not take you away from it. Apps and websites are engineered to tug at our reward pathways; people open a laptop to work and lose the next hour to a feed.
+- **The bigger vision:** a system that proactively serves the user — remembering projects, priorities and state, helping them continue where they left off, and keeping them focused so they can use their machine to enhance their capabilities tenfold.
+- **IntenZone tagline:** “Do what you intent to. Work on what matters. Enjoy as if you have earned it.”
+- **IntenZone pitch (lead with the pain, not the mechanics):** you sit down to work and an hour later you are still scrolling. IntenZone blocks the distracting sites and apps you choose, so you can do what you intent to — and enjoy your entertainment as if you have earned it, because you did. The mechanics (focus coins, one coin per focused minute, two coins per minute of leisure, automatic re-blocking) are explained further down the product page, not dumped in the hero.
 - **Naming note:** the app's UI and legal documents call the currency “credits”; marketing copy calls them **focus coins** and notes once that the app shows them as credits.
 
-When editing copy, avoid “hold the line” / “holding the line” phrasing and avoid promising that IntenZone is a parental control or security boundary.
+When editing copy, avoid “hold the line” / “holding the line” phrasing, avoid leading with the full coin rules, and avoid promising that IntenZone is a parental control or security boundary.
 
 ## Tech stack
 

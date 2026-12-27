@@ -18,9 +18,9 @@ import {
 import { LEGAL_LINKS } from '../../data/legal-links';
 import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
 
-const pageTitle = 'IntenZone 1.0.1 — Focus, earn, unlock';
+const pageTitle = 'IntenZone 1.0.1 — Work on what matters';
 const pageDescription =
-  'Download IntenZone 1.0.1 for Windows 10 and 11. A Windows-native focus app that blocks distracting sites and apps, rewards intentional work with focus coins, and lets you pay for entertainment with them. Free for personal use.';
+  'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks distracting sites and apps so you can do what you intent to — and enjoy your entertainment as if you have earned it. Free for personal use.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
 
 const site = Astro.site ?? new URL(SITE.defaultUrl);
@@ -91,7 +91,9 @@ const softwareJsonLd = {
           </div>
         </div>
 
-        <p class="product-hero__tagline">Focus on what matters. <em>Earn your entertainment.</em></p>
+        <p class="product-hero__tagline">
+          {INTENZONE.tagline} <em>{INTENZONE.taglineSecond} {INTENZONE.taglineThird}</em>
+        </p>
         <p class="lead product-hero__lead">{INTENZONE.shortDescription}</p>
 
         <div class="product-hero__actions">
@@ -107,9 +109,9 @@ const softwareJsonLd = {
         </div>
 
         <p class="product-hero__fine">
-          Free for personal use <span aria-hidden="true">·</span>
-          {INTENZONE.size} <span aria-hidden="true">·</span>
-          64-bit Windows 10 &amp; 11 <span aria-hidden="true">·</span>
+          Free for personal use <span aria-hidden="true">·</span>{' '}
+          {INTENZONE.size} <span aria-hidden="true">·</span>{' '}
+          64-bit Windows 10 &amp; 11 <span aria-hidden="true">·</span>{' '}
           <a href="#download">Checksum &amp; install notes</a>
         </p>
       </div>

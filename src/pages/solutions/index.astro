@@ -11,7 +11,7 @@ const site = Astro.site ?? new URL(SITE.defaultUrl);
 
 const pageTitle = 'Solutions — the Bubble of Thoughts catalogue';
 const pageDescription =
-  'Explore the Bubble of Thoughts Solutions catalogue. IntenZone 1.0.1 is available now: a Windows-native focus app that blocks distractions and rewards intentional work with focus coins — with more tools on the way.';
+  'Explore the Bubble of Thoughts catalogue — where solutions to our most painful problems begin. IntenZone 1.0.1 for Windows is available now: it blocks the distractions so you can do what you intent to.';
 
 const catalogueJsonLd = {
   '@context': 'https://schema.org',
@@ -59,11 +59,11 @@ const buildCriteria = [
     <div class="container cat-hero__inner">
       <div data-reveal>
         <p class="eyebrow">The catalogue</p>
-        <h1 id="cat-title">Tools that serve your intention. <em>More on the way.</em></h1>
+        <h1 id="cat-title">Where solutions to our most painful problems begin. <em>We think. Then we build.</em></h1>
         <p class="lead">
-          We build software that helps you use your machine on purpose — to do the work you chose, not the work the feed
-          chose for you. Each solution starts with a real friction and ships only when it is calm, useful and honest about
-          its limits.
+          Bubble of Thoughts starts with the problems that genuinely hurt — the hour lost to a feed, the work that never
+          gets started — and thinks its way to tools that help. Each solution ships only when it is calm, useful and honest
+          about its limits.
         </p>
         <div class="cat-hero__meta">
           <span class="pill pill--teal"><span class="pill__dot"></span> 01 available now</span>
@@ -126,7 +126,9 @@ const buildCriteria = [
             </div>
           </div>
 
-          <p class="cat-feature__tagline">{INTENZONE.tagline} <span>{INTENZONE.taglineLong}</span></p>
+          <p class="cat-feature__tagline">
+            {INTENZONE.tagline} <span>{INTENZONE.taglineSecond} {INTENZONE.taglineThird}</span>
+          </p>
           <p class="cat-feature__desc">{INTENZONE.summary}</p>
 
           <ul class="cat-feature__points">

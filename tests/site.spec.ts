@@ -200,6 +200,22 @@ test.describe('Navigation and catalogue', () => {
     await expect(page.locator('img[src*="bot-logo"]')).toHaveCount(0);
   });
 
+  test('home and IntenZone lead with the brand belief and the new tagline', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#hero-title')).toHaveText('Your machine should serve your intention. Not steal it.');
+    await expect(page.locator('.hero__lead')).toContainText('Our first release is IntenZone');
+    await expect(page.locator('.hero__lead')).not.toContainText('isIntenZone');
+    await expect(page.locator('.manifesto__head h2')).toContainText('We think. Then we build.');
+    await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
+
+    await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
+    const tagline = page.locator('.product-hero__tagline');
+    await expect(tagline).toContainText('Do what you intent to.');
+    await expect(tagline).toContainText('Work on what matters.');
+    await expect(tagline).toContainText('Enjoy as if you have earned it.');
+    await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
+  });
+
   test('catalogue links through to IntenZone and the suggestion form', async ({ page }) => {
     await page.goto('/solutions/', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: /Explore IntenZone/ }).click();

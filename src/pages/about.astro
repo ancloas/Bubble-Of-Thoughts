@@ -7,7 +7,7 @@ import { SITE, canonicalUrl, withBase } from '../lib/site';
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 const pageTitle = 'About — the people and principles behind Bubble of Thoughts';
 const pageDescription =
-  'Bubble of Thoughts is a small independent software studio building tools that serve your intention instead of stealing it — starting with IntenZone for Windows.';
+  'Bubble of Thoughts is where solutions to the most painful problems in our lives come from. We think, then we build — starting with IntenZone, a Windows-native focus app.';
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -27,8 +27,8 @@ const aboutJsonLd = {
 const principles = [
   {
     icon: 'compass',
-    title: 'Your intention comes first',
-    text: 'A computer should remember what you are trying to do — your projects, priorities and where you left off — and help you continue. Not pull you into a feed.',
+    title: 'Serve the person, not the metric',
+    text: 'Our tools should serve your intention and then get out of your way. No infinite feeds, no dark patterns, no tricks that treat your attention as inventory.',
   },
   {
     icon: 'shield',
@@ -78,10 +78,10 @@ const buildSteps = [
     <div class="container about-hero__inner">
       <div data-reveal>
         <p class="eyebrow">About Bubble of Thoughts</p>
-        <h1 id="about-title">A small studio with a simple belief: <em>your machine should serve your intention.</em></h1>
+        <h1 id="about-title">Bubble of Thoughts is where solutions to our most painful problems come from. <em>We think. Then we build.</em></h1>
         <p class="lead">
-          We build tools that help you use your computer on purpose — and try to be unusually straightforward about how they
-          work, what they cost and where their limits are.
+          We are a small independent software studio. We start with the problems that genuinely hurt, think them through,
+          and build tools that serve your intention instead of stealing it.
         </p>
       </div>
       <div class="about-hero__facts" data-reveal style="--reveal-delay: 100ms">
