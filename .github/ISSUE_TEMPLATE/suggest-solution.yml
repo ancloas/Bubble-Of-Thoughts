@@ -1,0 +1,31 @@
+name: Suggest a solution
+description: Tell us about an everyday problem worth turning into a calm, useful tool.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape the next Bubble of Thoughts solution. Please do not include passwords, payment details or other sensitive personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you running into?
+      description: Describe the everyday friction as concretely as you can.
+      placeholder: "Example: I keep losing the reading notes I take across three different apps..."
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you handle it today?
+      description: What do you currently use, and where does it fall short?
+  - type: textarea
+    id: ideal
+    attributes:
+      label: What would a good solution feel like?
+      description: Think about calm, privacy, platform and what it should deliberately not do.
+  - type: input
+    id: contact
+    attributes:
+      label: How can we reach you? (optional)
+      description: An email address or social handle, only if you are happy to be contacted about this idea.

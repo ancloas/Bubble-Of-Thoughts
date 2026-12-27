@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, withBase } from '../../lib/site';
+
+const docs = (await getCollection('legal')).sort((a, b) => a.data.order - b.data.order);
+const intenzoneDocs = docs.filter((doc) => doc.data.product === 'IntenZone');
+const websiteDocs = docs.filter((doc) => doc.data.product === 'Website');
+---
+
+<Layout
+  title="Legal — plain-language documents for IntenZone and this website"
+  description="Read the IntenZone EULA, Terms and Conditions and Privacy Notice, plus the Bubble of Thoughts website privacy policy and terms of use. No fine print surprises."
+  path="/legal/"
+>
+  <section class="legal-index-hero">
+    <div class="container container--narrow" data-reveal>
+      <p class="eyebrow">Legal</p>
+      <h1>Plain-language legal. <em>No fine print surprises.</em></h1>
+      <p class="lead">
+        Software changes your device and websites handle your messages, so both come with clear terms. These are the
+        documents that apply when you use this site or IntenZone. They are written to be read.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight legal-index-body">
+    <div class="container container--narrow">
+      <div class="legal-group" data-reveal>
+        <div class="legal-group__head">
+          <span class="legal-group__icon"><img src={withBase('/brand/intenzone-mark.svg')} alt="" width="34" height="34" /></span>
+          <div>
+            <h2>IntenZone documents</h2>
+            <p>Applies to IntenZone 1.0.1 for Windows. Versions shown here match the documents inside the app.</p>
+          </div>
+        </div>
+        <div class="legal-cards">
+          {
+            intenzoneDocs.map((doc) => (
+              <a class="legal-card" href={withBase(`/legal/${doc.id}/`)}>
+                <span class="legal-card__icon"><Icon name="file-text" size={21} /></span>
+                <span class="legal-card__body">
+                  <span class="legal-card__meta">Version {doc.data.version} · Effective {formatDate(doc.data.effective)}</span>
+                  <strong>{doc.data.shortTitle}</strong>
+                  <span class="legal-card__desc">{doc.data.description}</span>
+                </span>
+                <Icon name="arrow-right" size={18} class="legal-card__arrow" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="legal-group" data-reveal style="--reveal-delay: 80ms">
+        <div class="legal-group__head">
+          <span class="legal-group__icon legal-group__icon--amber"><Icon name="globe" size={20} /></span>
+          <div>
+            <h2>Website documents</h2>
+            <p>Applies when you browse bubbleofthoughts.com, email us or use the contact form.</p>
+          </div>
+        </div>
+        <div class="legal-cards">
+          {
+            websiteDocs.map((doc) => (
+              <a class="legal-card" href={withBase(`/legal/${doc.id}/`)}>
+                <span class="legal-card__icon legal-card__icon--amber"><Icon name={doc.id === 'website-privacy' ? 'shield' : 'file-text'} size={21} /></span>
+                <span class="legal-card__body">
+                  <span class="legal-card__meta">Version {doc.data.version} · Effective {formatDate(doc.data.effective)}</span>
+                  <strong>{doc.data.shortTitle}</strong>
+                  <span class="legal-card__desc">{doc.data.description}</span>
+                </span>
+                <Icon name="arrow-right" size={18} class="legal-card__arrow" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="legal-help" data-reveal>
+        <span class="legal-help__icon"><Icon name="message" size={20} /></span>
+        <div>
+          <h2>Something unclear?</h2>
+          <p>Ask before you agree. Email <a class="link-inline" href="mailto:bubbleofthoughts@outlook.com">bubbleofthoughts@outlook.com</a> and a real person will explain.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href={withBase('/contact/')}>Contact us</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-index-hero {
+    padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .legal-index-hero h1 {
+    margin: 0.95rem 0 1.15rem;
+    font-size: clamp(2.5rem, 5.3vw, 4.3rem);
+    line-height: 1;
+    letter-spacing: -0.036em;
+  }
+
+  .legal-index-hero h1 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .legal-index-body {
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .legal-group + .legal-group {
+    margin-top: 2.4rem;
+  }
+
+  .legal-group__head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .legal-group__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .legal-group__icon--amber {
+    background: var(--amber-50);
+    border-color: var(--amber-200);
+    color: #966512;
+  }
+
+  .legal-group__head h2 {
+    font-size: 1.65rem;
+    letter-spacing: -0.025em;
+  }
+
+  .legal-group__head p {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .legal-cards {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .legal-card {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .legal-card:hover {
+    border-color: var(--teal-300);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .legal-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .legal-card__icon--amber {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .legal-card__body {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  .legal-card__meta {
+    color: var(--muted-soft);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .legal-card strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+  }
+
+  .legal-card__desc {
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .legal-card__arrow {
+    flex: none;
+    margin-left: auto;
+    color: var(--teal-600);
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .legal-card:hover .legal-card__arrow {
+    transform: translateX(3px);
+  }
+
+  .legal-help {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    margin-top: 2.4rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .legal-help__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .legal-help > div {
+    flex: 1 1 260px;
+  }
+
+  .legal-help h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+  }
+
+  .legal-help p {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .legal-help .btn {
+    flex: none;
+  }
+
+  @media (max-width: 560px) {
+    .legal-card {
+      align-items: flex-start;
+      padding: 1rem;
+    }
+
+    .legal-card__arrow {
+      display: none;
+    }
+
+    .legal-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+  }
+</style>

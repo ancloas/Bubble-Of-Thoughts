@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  lead?: string;
+  center?: boolean;
+  light?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { eyebrow, lead, center = false, light = false, id, class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-head', { 'is-center': center }, className]} data-reveal>
+  <p class:list={['eyebrow', { 'eyebrow--light': light }]}>{eyebrow}</p>
+  <h2 id={id}><slot /></h2>
+  {lead && <p class="lead">{lead}</p>}
+</div>

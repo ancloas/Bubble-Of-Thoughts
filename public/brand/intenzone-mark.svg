@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="IntenZone">
+  <title>IntenZone</title>
+  <desc>An open teal zone ring on evergreen with an amber intent dot in the opening.</desc>
+  <rect width="256" height="256" rx="58" fill="#12201F"/>
+  <path d="M 190.04 122.06 A 63.0 63.0 0 1 1 138.94 70.96" fill="none" stroke="#2A918B" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="172.55" cy="88.45" r="18" fill="#E8A81C"/>
+</svg>

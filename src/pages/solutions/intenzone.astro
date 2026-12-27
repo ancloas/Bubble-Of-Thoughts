@@ -1,0 +1,1904 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DemoGallery from '../../components/DemoGallery.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  INTENZONE,
+  INTENZONE_SCREENS,
+  INTENZONE_STEPS,
+  INTENZONE_FEATURES,
+  INTENZONE_TRUST_POINTS,
+  INTENZONE_WHATS_NEW,
+  INTENZONE_INSTALL_NOTES,
+  INTENZONE_FAQS,
+  INTENZONE_SYSTEM_CHANGES,
+} from '../../data/intenzone';
+import { LEGAL_LINKS } from '../../data/legal-links';
+import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
+
+const pageTitle = 'IntenZone 1.0.1 — Focus, earn, unlock';
+const pageDescription =
+  'Download IntenZone 1.0.1 for Windows 10 and 11. An intent-based focus app that blocks distractions, earns you credits for focused work, and unlocks guilt-free leisure. Free for personal use.';
+const updatedLabel = formatDate(INTENZONE.releaseUpdated);
+
+const site = Astro.site ?? new URL(SITE.defaultUrl);
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: INTENZONE.name,
+  softwareVersion: INTENZONE.version,
+  operatingSystem: 'Windows 10, Windows 11',
+  applicationCategory: 'ProductivityApplication',
+  applicationSubCategory: 'Focus and distraction blocking',
+  description: INTENZONE.summary,
+  downloadUrl: INTENZONE.downloadUrl,
+  installUrl: INTENZONE.releasePageUrl,
+  releaseNotes: INTENZONE.releasePageUrl,
+  fileSize: '76.7 MB',
+  dateModified: INTENZONE.releaseUpdated,
+  license: canonicalUrl(withBase(LEGAL_LINKS.intenzoneEula.href), site),
+  privacyPolicy: canonicalUrl(withBase(LEGAL_LINKS.intenzonePrivacy.href), site),
+  image: canonicalUrl('/demos/intenzone-tour.gif', site),
+  screenshot: canonicalUrl('/demos/intenzone-tour.gif', site),
+  featureList: INTENZONE_FEATURES.map((feature) => feature.title),
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
+    url: canonicalUrl('/solutions/intenzone/', site),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.legalName,
+    url: canonicalUrl('/', site),
+  },
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} path="/solutions/intenzone/" jsonLd={softwareJsonLd}>
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={withBase('/')}>Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={withBase('/solutions/')}>Solutions</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">IntenZone</li>
+    </ol>
+  </nav>
+
+  <!-- ======================================================================
+       Product hero
+       ====================================================================== -->
+  <section class="product-hero" aria-labelledby="product-title">
+    <div class="product-hero__decor" aria-hidden="true"></div>
+    <div class="container product-hero__grid">
+      <div class="product-hero__copy" data-reveal>
+        <div class="product-hero__identity">
+          <img
+            src={withBase(INTENZONE.markPath)}
+            alt=""
+            width="76"
+            height="76"
+            class="product-hero__mark"
+            aria-hidden="true"
+          />
+          <div>
+            <p class="eyebrow">Solution 01 · Available now</p>
+            <h1 id="product-title">{INTENZONE.name}</h1>
+          </div>
+        </div>
+
+        <p class="product-hero__tagline">Focus with intention. <em>Earn your breaks.</em></p>
+        <p class="lead product-hero__lead">{INTENZONE.shortDescription}</p>
+
+        <div class="product-hero__actions">
+          <a class="btn btn--primary btn--lg" href={INTENZONE.downloadUrl} download>
+            <Icon name="download" size={18} />
+            Download for Windows
+            <span class="btn__meta">v{INTENZONE.version}</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#demo">
+            <Icon name="play" size={15} />
+            See it in action
+          </a>
+        </div>
+
+        <p class="product-hero__fine">
+          Free for personal use <span aria-hidden="true">·</span>
+          {INTENZONE.size} <span aria-hidden="true">·</span>
+          64-bit Windows 10 &amp; 11 <span aria-hidden="true">·</span>
+          <a href="#download">Checksum &amp; install notes</a>
+        </p>
+      </div>
+
+      <div class="product-hero__visual" data-reveal style="--reveal-delay: 110ms">
+        <div class="tour-frame">
+          <div class="tour-frame__top">
+            <span class="tour-frame__label"><Icon name="play" size={13} /> Product tour</span>
+            <span class="tour-frame__time">14 seconds · loops</span>
+          </div>
+          <div class="tour-frame__media">
+            <img
+              src={withBase(INTENZONE.tourGifPath)}
+              alt={INTENZONE.tourGifAlt}
+              width="960"
+              height="600"
+              loading="eager"
+              fetchpriority="high"
+              class="tour-frame__gif"
+            />
+          </div>
+          <div class="tour-frame__bottom">
+            <span>Intention → Focus → Zones → Leisure → Analysis</span>
+            <span class="tour-frame__tag">Sample data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Trust strip
+       ====================================================================== -->
+  <section class="trust-strip" aria-label="IntenZone at a glance">
+    <div class="container trust-strip__inner">
+      {
+        INTENZONE_TRUST_POINTS.map((point) => (
+          <div class="trust-strip__item">
+            <span class="trust-strip__icon"><Icon name={point.icon} size={19} /></span>
+            <div>
+              <strong>{point.title}</strong>
+              <small>{point.text}</small>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Demo gallery
+       ====================================================================== -->
+  <section class="section section--soft demo" id="demo" aria-labelledby="demo-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Demo"
+        id="demo-title"
+        lead="Real screens from IntenZone 1.0.1, not concept art. Browse the thumbnails below or expand any screen for a closer look."
+      >
+        See it <em>in action.</em>
+      </SectionHeading>
+
+      <DemoGallery screens={INTENZONE_SCREENS} productName={INTENZONE.name} />
+
+      <p class="demo__note">
+        <Icon name="info" size={16} />
+        Screens show a sample profile with demo data. Your own zones, credits and history stay on your device.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       How it works
+       ====================================================================== -->
+  <section class="section steps" id="how-it-works" aria-labelledby="steps-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How it works"
+        id="steps-title"
+        lead="IntenZone is built around one loop. It should feel like a fair trade, not a punishment."
+      >
+        A fair bargain <em>with yourself.</em>
+      </SectionHeading>
+
+      <ol class="steps__grid">
+        {
+          INTENZONE_STEPS.map((step, index) => (
+            <li class="steps__item" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+              <span class="steps__number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="rates" data-reveal>
+        <div class="rates__item">
+          <strong>1 credit</strong>
+          <span>earned per focused minute</span>
+        </div>
+        <div class="rates__item">
+          <strong>2 credits</strong>
+          <span>per minute of leisure</span>
+        </div>
+        <div class="rates__item">
+          <strong>2 minutes</strong>
+          <span>grace before re-blocking</span>
+        </div>
+        <p class="rates__note">
+          <Icon name="info" size={16} />
+          Credits are stored locally, have no monetary value, and cannot be bought, sold or transferred.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Features
+       ====================================================================== -->
+  <section class="section section--soft features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What’s inside"
+        id="features-title"
+        center
+        lead="Everything you need to do focused work and enjoy a break without the fog — with nothing you have to fight against."
+      >
+        Small details. <em>Calm by default.</em>
+      </SectionHeading>
+
+      <div class="features__grid">
+        {
+          INTENZONE_FEATURES.map((feature, index) => (
+            <article class="features__card" data-reveal style={`--reveal-delay: ${(index % 3) * 70}ms`}>
+              <span class="features__icon"><Icon name={feature.icon} size={22} /></span>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       System changes
+       ====================================================================== -->
+  <section class="section system" aria-labelledby="system-title">
+    <div class="container system__grid">
+      <div class="system__copy" data-reveal>
+        <p class="eyebrow">Before you install</p>
+        <h2 id="system-title">What IntenZone changes <em>on your PC.</em></h2>
+        <p class="lead">
+          Blocking distractions at the DNS level is a real system change, so we put it on the box — not in a footnote.
+          Here is exactly what the app touches, and what it never does.
+        </p>
+
+        <div class="system__note">
+          <Icon name="info" size={19} />
+          <p>
+            IntenZone is a self-imposed focus tool. It is not parental control, not a monitoring product, not a security
+            boundary and not a safety product. Do not use it to block emergency, medical, financial or safety services.
+          </p>
+        </div>
+
+        <div class="system__links">
+          <a class="btn btn--ghost btn--sm" href={withBase(LEGAL_LINKS.intenzoneEula.href)}>
+            <Icon name="file-text" size={16} />
+            EULA, section 4
+          </a>
+          <a class="btn btn--ghost btn--sm" href={withBase(LEGAL_LINKS.intenzonePrivacy.href)}>
+            <Icon name="shield" size={16} />
+            Privacy Notice
+          </a>
+        </div>
+      </div>
+
+      <ol class="system__list">
+        {
+          INTENZONE_SYSTEM_CHANGES.map((change, index) => (
+            <li class="system__item" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <span class="system__icon"><Icon name={change.icon} size={20} /></span>
+              <div>
+                <h3>{change.title}</h3>
+                <p>{change.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Download
+       ====================================================================== -->
+  <section class="section section--soft download" id="download" aria-labelledby="download-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Download"
+        id="download-title"
+        lead="IntenZone 1.0.1 is free for personal, non-commercial use. Download only from this page or the official GitHub release, and check the fingerprint before you run it."
+      >
+        Get IntenZone <em>for Windows.</em>
+      </SectionHeading>
+
+      <div class="download__grid">
+        <article class="download-card" data-reveal>
+          <div class="download-card__head">
+            <img
+              src={withBase(INTENZONE.markPngPath)}
+              alt=""
+              width="64"
+              height="64"
+              class="download-card__mark"
+              aria-hidden="true"
+            />
+            <div>
+              <span class="pill pill--teal"><span class="pill__dot"></span> Current release</span>
+              <h3>{INTENZONE.name} v{INTENZONE.version}</h3>
+              <p>{INTENZONE.taglineLong}</p>
+            </div>
+          </div>
+
+          <dl class="download-card__facts">
+            <div><dt>Platform</dt><dd>{INTENZONE.platformShort}</dd></div>
+            <div><dt>File</dt><dd>{INTENZONE.fileName}</dd></div>
+            <div><dt>Size</dt><dd>{INTENZONE.size} <small>({INTENZONE.sizeBytes.toLocaleString('en-US')} bytes)</small></dd></div>
+            <div><dt>Build updated</dt><dd>{updatedLabel}</dd></div>
+            <div><dt>Price</dt><dd>{INTENZONE.price}</dd></div>
+            <div><dt>Licence</dt><dd>EULA v1.1</dd></div>
+          </dl>
+
+          <a class="btn btn--primary btn--lg btn--block download-card__button" href={INTENZONE.downloadUrl} download>
+            <Icon name="download" size={18} />
+            Download IntenZone v{INTENZONE.version}
+            <span class="btn__meta">Windows .exe</span>
+          </a>
+
+          <div class="download-card__links">
+            <a href={INTENZONE.releasePageUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={16} />
+              GitHub release
+            </a>
+            <a href={INTENZONE.repositoryUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="external" size={15} />
+              Release repository
+            </a>
+          </div>
+        </article>
+
+        <article class="verify-card" data-reveal style="--reveal-delay: 100ms">
+          <p class="eyebrow">Verify your download</p>
+          <h3>Check the SHA-256 before you run it.</h3>
+          <p class="verify-card__intro">
+            Compare the file hash with the fingerprint of the current GitHub release asset. If it does not match, do not
+            run the file.
+          </p>
+
+          <div class="hash-box">
+            <span class="hash-box__label">SHA-256</span>
+            <code data-hash={INTENZONE.sha256}>{INTENZONE.sha256}</code>
+            <button type="button" class="hash-box__copy" data-copy-hash aria-label="Copy SHA-256 fingerprint">
+              <Icon name="copy" size={15} />
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+
+          <div class="snippet">
+            <div class="snippet__head">
+              <span>PowerShell</span>
+              <small>Run in the folder you downloaded to</small>
+            </div>
+            <pre><code>Get-FileHash .\{INTENZONE.fileName} -Algorithm SHA256</code></pre>
+          </div>
+
+          <p class="verify-card__hint">
+            The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows
+            <code>sha256:f62da6…5515198</code>.
+          </p>
+
+          <div class="verify-card__notice">
+            <Icon name="info" size={18} />
+            <p>
+              <strong>Not code-signed yet.</strong> Windows SmartScreen may warn about an unknown publisher. Choose
+              <em>More info → Run anyway</em> only if you downloaded from this page and the hash matches.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="install-notes" data-reveal>
+        <h3 class="install-notes__title">Before you install</h3>
+        <div class="install-notes__grid">
+          {
+            INTENZONE_INSTALL_NOTES.map((note) => (
+              <article class="install-notes__item">
+                <span class="install-notes__icon"><Icon name={note.icon} size={19} /></span>
+                <div>
+                  <h4>{note.title}</h4>
+                  <p>{note.text}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       What's new
+       ====================================================================== -->
+  <section class="section whats-new" id="whats-new" aria-labelledby="whats-new-title">
+    <div class="container">
+      <div class="whats-new__head">
+        <SectionHeading
+          eyebrow="Release notes"
+          id="whats-new-title"
+          lead={`The current build is 1.0.1, updated ${updatedLabel}. Here is what changed.`}
+        >
+          What’s new in <em>1.0.1.</em>
+        </SectionHeading>
+        <a class="btn btn--ghost whats-new__github" href={INTENZONE.releasePageUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={17} />
+          Full release on GitHub
+        </a>
+      </div>
+
+      <div class="whats-new__grid">
+        {
+          INTENZONE_WHATS_NEW.map((group, index) => (
+            <article class="whats-new__card" data-reveal style={`--reveal-delay: ${(index % 2) * 80}ms`}>
+              <div class="whats-new__card-head">
+                <span class="whats-new__icon"><Icon name={group.icon} size={20} /></span>
+                <h3>{group.title}</h3>
+              </div>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <Icon name="check" size={15} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FAQ
+       ====================================================================== -->
+  <section class="section section--soft faq" id="faq" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <div class="faq__intro" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good questions. <em>Straight answers.</em></h2>
+        <p class="lead">
+          If something is not covered here, ask us directly — we would rather answer than have you guess.
+        </p>
+        <a class="btn btn--ghost" href={withBase('/contact/?topic=feedback')}>
+          <Icon name="mail" size={17} />
+          Ask a question
+        </a>
+      </div>
+
+      <div class="faq__list" data-reveal style="--reveal-delay: 90ms">
+        {
+          INTENZONE_FAQS.map((item, index) => (
+            <details class="faq__item" name="intenzone-faq" open={index === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <span class="faq__icon"><Icon name="chevron-down" size={18} /></span>
+              </summary>
+              <div class="faq__answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Bottom CTA
+       ====================================================================== -->
+  <section class="product-cta" aria-labelledby="product-cta-title">
+    <div class="product-cta__rings" aria-hidden="true"></div>
+    <div class="container product-cta__inner" data-reveal>
+      <div>
+        <p class="eyebrow eyebrow--light">Ready when you are</p>
+        <h2 id="product-cta-title">Give your attention <em>to what matters.</em></h2>
+        <p>Download IntenZone 1.0.1 for Windows, or send us a note if you have a question first.</p>
+      </div>
+      <div class="product-cta__actions">
+        <a class="btn btn--amber btn--lg" href={INTENZONE.downloadUrl} download>
+          <Icon name="download" size={18} />
+          Download for Windows
+        </a>
+        <a class="btn btn--on-dark btn--lg" href={withBase('/contact/?topic=feedback')}>
+          <Icon name="mail" size={17} />
+          Ask a question
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-hash]');
+  const hashEl = document.querySelector<HTMLElement>('[data-hash]');
+
+  if (copyButton && hashEl) {
+    const label = copyButton.querySelector<HTMLElement>('[data-copy-label]');
+    const hash = hashEl.textContent?.trim() ?? '';
+
+    const copyText = async (text: string) => {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand('copy');
+      helper.remove();
+    };
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await copyText(hash);
+        copyButton.dataset.copied = 'true';
+        if (label) label.textContent = 'Copied';
+        window.setTimeout(() => {
+          copyButton.dataset.copied = 'false';
+          if (label) label.textContent = 'Copy';
+        }, 2200);
+      } catch {
+        if (label) label.textContent = 'Select and copy';
+      }
+    });
+  }
+</script>
+
+<style>
+  /* ------------------------------------------------------------------------
+     Breadcrumbs
+     ------------------------------------------------------------------------ */
+  .breadcrumbs {
+    padding-top: 1.2rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-soft);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  .breadcrumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs [aria-current='page'] {
+    color: var(--ink-2);
+  }
+
+  /* ------------------------------------------------------------------------
+     Product hero
+     ------------------------------------------------------------------------ */
+  .product-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(1.6rem, 3.5vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .product-hero__decor {
+    position: absolute;
+    top: -16rem;
+    right: -12rem;
+    width: 46rem;
+    height: 46rem;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(42, 145, 139, 0.16), rgba(42, 145, 139, 0.04) 48%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .product-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.2rem);
+  }
+
+  .product-hero__identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .product-hero__mark {
+    width: 76px;
+    height: 76px;
+    flex: none;
+  }
+
+  .product-hero__identity h1 {
+    margin-top: 0.35rem;
+    font-size: clamp(3.2rem, 6vw, 5.1rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 580;
+  }
+
+  .product-hero__tagline {
+    margin: 1.25rem 0 0.9rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    font-weight: 520;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .product-hero__tagline em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 480;
+  }
+
+  .product-hero__lead {
+    max-width: 55ch;
+  }
+
+  .product-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .product-hero__fine {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .product-hero__fine a {
+    color: var(--teal-700);
+    font-weight: 750;
+    text-decoration: underline;
+    text-decoration-color: rgba(28, 107, 103, 0.35);
+  }
+
+  .product-hero__visual {
+    position: relative;
+    min-width: 0;
+  }
+
+  .tour-frame {
+    position: relative;
+    padding: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .tour-frame__top,
+  .tour-frame__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: 0.45rem;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 700;
+  }
+
+  .tour-frame__top {
+    padding-top: 0.3rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .tour-frame__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .tour-frame__label :global(svg) {
+    color: var(--amber-500);
+  }
+
+  .tour-frame__time {
+    color: var(--muted-soft);
+  }
+
+  .tour-frame__media {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius-lg) - 10px);
+    background: var(--evergreen-900);
+  }
+
+  .tour-frame__gif {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .tour-frame__bottom {
+    padding-top: 0.7rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .tour-frame__tag {
+    flex: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--chalk-2);
+    color: var(--muted);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ------------------------------------------------------------------------
+     Trust strip
+     ------------------------------------------------------------------------ */
+  .trust-strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.56);
+  }
+
+  .trust-strip__inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .trust-strip__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.15rem clamp(0.75rem, 2vw, 1.5rem);
+    border-right: 1px solid var(--line);
+  }
+
+  .trust-strip__item:first-child {
+    padding-left: 0;
+  }
+
+  .trust-strip__item:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .trust-strip__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .trust-strip__item:nth-child(2n) .trust-strip__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .trust-strip__item strong {
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  .trust-strip__item small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  /* ------------------------------------------------------------------------
+     Demo
+     ------------------------------------------------------------------------ */
+  .demo__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .demo__note :global(svg) {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     Steps and rates
+     ------------------------------------------------------------------------ */
+  .steps__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .steps__item {
+    position: relative;
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .steps__item::after {
+    content: '';
+    position: absolute;
+    top: 2.15rem;
+    right: -1.15rem;
+    width: 1.3rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .steps__item:last-child::after {
+    display: none;
+  }
+
+  .steps__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 1.15rem;
+    border-radius: 50%;
+    background: var(--evergreen-900);
+    color: var(--amber-400);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .steps__item:nth-child(2) .steps__number {
+    background: var(--teal-700);
+    color: #fff;
+  }
+
+  .steps__item:nth-child(3) .steps__number {
+    background: var(--amber-500);
+    color: var(--evergreen-950);
+  }
+
+  .steps__item:nth-child(4) .steps__number {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    box-shadow: inset 0 0 0 1px var(--teal-200);
+  }
+
+  .steps__item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    letter-spacing: -0.022em;
+  }
+
+  .steps__item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .rates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.66);
+  }
+
+  .rates__item {
+    display: grid;
+    gap: 0.1rem;
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .rates__item strong {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .rates__item span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .rates__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .rates__note :global(svg) {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     Features
+     ------------------------------------------------------------------------ */
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .features__card {
+    padding: clamp(1.4rem, 2.6vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .features__card:hover {
+    border-color: var(--teal-300);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .features__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 1.1rem;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .features__card:nth-child(2n) .features__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .features__card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.45rem;
+    letter-spacing: -0.022em;
+  }
+
+  .features__card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* ------------------------------------------------------------------------
+     System changes
+     ------------------------------------------------------------------------ */
+  .system__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .system__copy {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+
+  .system__copy h2 {
+    margin: 0.9rem 0 1.05rem;
+    font-size: clamp(2.1rem, 4.1vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .system__copy h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .system__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--amber-200);
+    border-radius: var(--radius-sm);
+    background: var(--amber-50);
+  }
+
+  .system__note :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: #8a5e12;
+  }
+
+  .system__note p {
+    color: #56421d;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.62;
+  }
+
+  .system__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+
+  .system__list {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .system__item {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 1rem;
+    padding: clamp(1.15rem, 2.2vw, 1.55rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .system__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .system__item:nth-child(2n) .system__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .system__item h3 {
+    margin: 0.1rem 0 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .system__item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  /* ------------------------------------------------------------------------
+     Download
+     ------------------------------------------------------------------------ */
+  .download__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1.1rem;
+  }
+
+  .download-card,
+  .verify-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .download-card__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .download-card__mark {
+    width: 64px;
+    height: 64px;
+    flex: none;
+  }
+
+  .download-card__head h3 {
+    margin: 0.55rem 0 0.25rem;
+    font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+    letter-spacing: -0.028em;
+  }
+
+  .download-card__head p {
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 650;
+  }
+
+  .download-card__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 0 0 1.4rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .download-card__facts div {
+    padding: 0.7rem 0.9rem 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .download-card__facts div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .download-card__facts div:nth-child(2n) {
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .download-card__facts dt {
+    margin-bottom: 0.15rem;
+    color: var(--muted-soft);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .download-card__facts dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .download-card__facts dd small {
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .download-card__button {
+    margin-top: auto;
+    white-space: normal;
+  }
+
+  .download-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.3rem;
+    margin-top: 1rem;
+  }
+
+  .download-card__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .download-card__links a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .verify-card h3 {
+    margin: 0.65rem 0 0.65rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+    letter-spacing: -0.026em;
+  }
+
+  .verify-card__intro {
+    margin-bottom: 1.1rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .hash-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--chalk);
+  }
+
+  .hash-box__label {
+    grid-column: 1 / -1;
+    color: var(--muted-soft);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hash-box code {
+    min-width: 0;
+    color: var(--evergreen-900);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .hash-box__copy {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: 0.35rem;
+    padding: 0.4rem 0.62rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 0.72rem;
+    font-weight: 750;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .hash-box__copy:hover {
+    border-color: var(--teal-500);
+    color: var(--teal-700);
+  }
+
+  .hash-box__copy[data-copied='true'] {
+    border-color: var(--teal-500);
+    background: var(--teal-50);
+    color: var(--teal-800);
+  }
+
+  .snippet {
+    margin-top: 0.8rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    background: var(--evergreen-900);
+  }
+
+  .snippet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--teal-300);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .snippet__head small {
+    color: var(--ink-on-dark-faint);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .snippet pre {
+    margin: 0;
+    padding: 0.85rem 0.9rem;
+    overflow-x: auto;
+    color: var(--ink-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  .verify-card__hint {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .verify-card__hint code {
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+  }
+
+  .verify-card__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: auto;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid #edc6c1;
+    border-radius: var(--radius-sm);
+    background: var(--negative-soft);
+  }
+
+  .verify-card__notice {
+    margin-top: 1rem;
+  }
+
+  .verify-card__notice :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--negative);
+  }
+
+  .verify-card__notice p {
+    color: #5a2b26;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .verify-card__notice strong {
+    font-weight: 800;
+  }
+
+  .install-notes {
+    margin-top: 1.1rem;
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.74);
+  }
+
+  .install-notes__title {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    letter-spacing: -0.025em;
+  }
+
+  .install-notes__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem 1.6rem;
+  }
+
+  .install-notes__item {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .install-notes__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .install-notes__item:nth-child(2n) .install-notes__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .install-notes__item h4 {
+    margin: 0.1rem 0 0.3rem;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+
+  .install-notes__item p {
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.65;
+  }
+
+  /* ------------------------------------------------------------------------
+     What's new
+     ------------------------------------------------------------------------ */
+  .whats-new__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .whats-new__head :global(.section-head) {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .whats-new__github {
+    flex: none;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .whats-new__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .whats-new__card {
+    padding: clamp(1.4rem, 2.8vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .whats-new__card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .whats-new__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 13px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .whats-new__card:nth-child(2n) .whats-new__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .whats-new__card h3 {
+    font-size: 1.5rem;
+    letter-spacing: -0.022em;
+  }
+
+  .whats-new__card ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .whats-new__card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .whats-new__card li :global(svg) {
+    flex: none;
+    margin-top: 0.25rem;
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     FAQ
+     ------------------------------------------------------------------------ */
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .faq__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+
+  .faq__intro h2 {
+    margin: 0.9rem 0 1.1rem;
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .faq__intro h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .faq__intro .lead {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .faq__item {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease;
+  }
+
+  .faq__item[open] {
+    border-color: var(--teal-300);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.2rem;
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 750;
+    line-height: 1.45;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--chalk-2);
+    color: var(--ink-2);
+    transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .faq__item[open] .faq__icon {
+    background: var(--teal-50);
+    color: var(--teal-700);
+    transform: rotate(180deg);
+  }
+
+  .faq__answer {
+    padding: 0 1.2rem 1.15rem;
+  }
+
+  .faq__answer p {
+    max-width: 74ch;
+    color: var(--muted);
+    font-size: 0.91rem;
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+  }
+
+  /* ------------------------------------------------------------------------
+     Bottom CTA
+     ------------------------------------------------------------------------ */
+  .product-cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    background:
+      radial-gradient(42rem 26rem at 92% 0%, rgba(42, 145, 139, 0.26), transparent 62%),
+      radial-gradient(28rem 22rem at 2% 100%, rgba(232, 168, 28, 0.1), transparent 64%),
+      var(--evergreen-900);
+    color: var(--ink-on-dark-soft);
+  }
+
+  .product-cta__rings {
+    position: absolute;
+    top: -8rem;
+    right: -5rem;
+    width: 28rem;
+    height: 28rem;
+    border: 1px solid rgba(143, 211, 205, 0.16);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .product-cta__rings::before {
+    content: '';
+    position: absolute;
+    inset: 3.5rem;
+    border: 1px solid rgba(143, 211, 205, 0.12);
+    border-radius: 50%;
+  }
+
+  .product-cta__inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem 2.5rem;
+  }
+
+  .product-cta__inner h2 {
+    margin: 0.8rem 0 0.7rem;
+    color: var(--paper);
+    font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .product-cta__inner h2 em {
+    color: var(--teal-300);
+    font-style: italic;
+    font-weight: 480;
+  }
+
+  .product-cta__inner p:not(.eyebrow) {
+    max-width: 56ch;
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .product-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1040px) {
+    .product-hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: 2rem;
+    }
+
+    .trust-strip__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trust-strip__item {
+      padding: 1rem 0.75rem;
+    }
+
+    .trust-strip__item:nth-child(2n) {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .trust-strip__item:nth-child(2n + 1) {
+      padding-left: 0;
+    }
+
+    .trust-strip__item:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .steps__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps__item::after {
+      display: none;
+    }
+
+    .rates {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rates__note {
+      grid-column: 1 / -1;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .features__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .install-notes__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .product-hero__grid,
+    .system__grid,
+    .download__grid,
+    .faq__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-hero__visual {
+      max-width: 640px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .system__copy,
+    .faq__intro {
+      position: static;
+    }
+
+    .whats-new__head {
+      display: block;
+    }
+
+    .whats-new__github {
+      margin-top: -1.2rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .product-hero__identity h1 {
+      font-size: clamp(2.9rem, 13vw, 3.8rem);
+    }
+
+    .product-hero__mark {
+      width: 62px;
+      height: 62px;
+    }
+
+    .tour-frame__bottom {
+      display: none;
+    }
+
+    .tour-frame__time {
+      font-size: 0.68rem;
+    }
+
+    .rates {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .rates__item {
+      padding: 0 0 0.8rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rates__note {
+      padding-top: 0.2rem;
+      border-top: 0;
+    }
+
+    .features__grid,
+    .whats-new__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .install-notes__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .whats-new__github {
+      white-space: normal;
+    }
+
+    .product-cta__actions {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .trust-strip__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .trust-strip__item,
+    .trust-strip__item:nth-child(2n),
+    .trust-strip__item:nth-child(2n + 1) {
+      padding: 0.9rem 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-strip__item:last-child {
+      border-bottom: 0;
+    }
+
+    .steps__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .download-card__facts {
+      grid-template-columns: 1fr;
+    }
+
+    .download-card__facts div,
+    .download-card__facts div:nth-child(2n) {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .download-card__facts div:last-child {
+      border-bottom: 0;
+    }
+
+    .hash-box {
+      grid-template-columns: 1fr;
+    }
+
+    .hash-box__copy {
+      justify-self: start;
+    }
+  }
+</style>

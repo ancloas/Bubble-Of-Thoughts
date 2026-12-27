@@ -1,0 +1,50 @@
+name: IntenZone feedback or problem
+description: Report a bug, share feedback or ask a question about IntenZone.
+title: "[IntenZone] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to write in. Please do not include passwords, licence keys or other sensitive personal information. For privacy questions, the Privacy Notice explains what IntenZone stores locally.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of note is this?
+      options:
+        - Bug or something not working
+        - Feedback or suggestion
+        - Question about how it works
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: IntenZone version
+      description: Shown at the bottom of the sidebar (for example, v1.0.1).
+      placeholder: v1.0.1
+  - type: input
+    id: system
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (for bugs)
+      placeholder: |
+        1. Open IntenZone
+        2. Start a session in ...
+        3. ...
+  - type: input
+    id: contact
+    attributes:
+      label: How can we reach you? (optional)
+      description: An email address or social handle, only if you are happy to be contacted about this.

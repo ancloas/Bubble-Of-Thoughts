@@ -1,0 +1,345 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: CollectionEntry<'legal'>;
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const allDocs = (await getCollection('legal')).sort((a, b) => a.data.order - b.data.order);
+const intenzoneDocs = allDocs.filter((item) => item.data.product === 'IntenZone');
+const websiteDocs = allDocs.filter((item) => item.data.product === 'Website');
+
+const pageTitle = `${doc.data.title} — Bubble of Thoughts`;
+const pageDescription = doc.data.description;
+const path = `/legal/${doc.id}/`;
+const effectiveLabel = formatDate(doc.data.effective);
+const isProduct = doc.data.product === 'IntenZone';
+---
+
+<Layout title={pageTitle} description={pageDescription} path={path}>
+  <section class="legal-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={withBase('/')}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={withBase('/legal/')}>Legal</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{doc.data.shortTitle}</li>
+        </ol>
+      </nav>
+
+      <div class="legal-hero__head" data-reveal>
+        <span class:list={['pill', isProduct ? 'pill--teal' : 'pill--amber']}>
+          <span class="pill__dot"></span>
+          {doc.data.product === 'IntenZone' ? 'IntenZone for Windows' : 'bubbleofthoughts.com'}
+        </span>
+        <h1>{doc.data.title}</h1>
+        <p class="legal-hero__desc">{doc.data.description}</p>
+        <dl class="legal-hero__meta">
+          <div><dt>Version</dt><dd>{doc.data.version}</dd></div>
+          <div><dt>Effective</dt><dd>{effectiveLabel}</dd></div>
+          <div><dt>Applies to</dt><dd>{isProduct ? 'IntenZone 1.0.1' : 'This website'}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal-body">
+    <div class="container legal-body__grid">
+      <nav class="legal-nav" aria-label="Legal documents">
+        <div class="legal-nav__group">
+          <p class="legal-nav__title">IntenZone</p>
+          <ul>
+            {
+              intenzoneDocs.map((item) => (
+                <li>
+                  {item.id === doc.id ? (
+                    <span class="is-current" aria-current="page">{item.data.shortTitle}</span>
+                  ) : (
+                    <a href={withBase(`/legal/${item.id}/`)}>{item.data.shortTitle}</a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="legal-nav__group">
+          <p class="legal-nav__title">Website</p>
+          <ul>
+            {
+              websiteDocs.map((item) => (
+                <li>
+                  {item.id === doc.id ? (
+                    <span class="is-current" aria-current="page">{item.data.shortTitle}</span>
+                  ) : (
+                    <a href={withBase(`/legal/${item.id}/`)}>{item.data.shortTitle}</a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a class="legal-nav__all" href={withBase('/legal/')}>
+          <Icon name="arrow-right" size={15} />
+          All legal documents
+        </a>
+      </nav>
+
+      <article class="legal-article">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <footer class="legal-article__foot">
+          <div>
+            <strong>{doc.data.title}</strong>
+            <span>Version {doc.data.version} · Effective {effectiveLabel} · © 2026 Bubble of Thoughts. All rights reserved.</span>
+          </div>
+          <a class="btn btn--ghost btn--sm" href={withBase(isProduct ? '/solutions/intenzone/' : '/contact/')}>
+            <Icon name={isProduct ? 'arrow-right' : 'mail'} size={15} />
+            {isProduct ? 'Back to IntenZone' : 'Contact us'}
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-hero {
+    padding-block: 1.2rem clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-soft);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  .breadcrumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs [aria-current='page'] {
+    color: var(--ink-2);
+  }
+
+  .legal-hero__head {
+    max-width: 860px;
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .legal-hero__head h1 {
+    margin: 0.9rem 0 0.85rem;
+    font-size: clamp(2.2rem, 4.6vw, 3.65rem);
+    line-height: 1.03;
+    letter-spacing: -0.034em;
+  }
+
+  .legal-hero__desc {
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .legal-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    margin: 1.4rem 0 0;
+  }
+
+  .legal-hero__meta div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .legal-hero__meta dt {
+    color: var(--muted-soft);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .legal-hero__meta dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 750;
+  }
+
+  .legal-body {
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .legal-body__grid {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.75rem, 4.5vw, 3.75rem);
+  }
+
+  .legal-nav {
+    position: sticky;
+    top: calc(var(--header-height) + 1.75rem);
+    display: grid;
+    gap: 1.3rem;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.74);
+  }
+
+  .legal-nav__title {
+    margin-bottom: 0.55rem;
+    color: var(--muted-soft);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .legal-nav ul {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .legal-nav a,
+  .legal-nav .is-current {
+    display: block;
+    padding: 0.38rem 0.55rem;
+    border-radius: 9px;
+    color: var(--ink-2);
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .legal-nav a:hover {
+    background: var(--chalk-2);
+    color: var(--teal-800);
+  }
+
+  .legal-nav .is-current {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-weight: 800;
+  }
+
+  .legal-nav__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--line);
+    color: var(--teal-700);
+    font-size: 0.8rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .legal-nav__all:hover {
+    color: var(--teal-800);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-article {
+    min-width: 0;
+    padding: clamp(1.4rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .legal-article__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-article__foot strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .legal-article__foot span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .legal-article__foot .btn {
+    flex: none;
+  }
+
+  @media (max-width: 900px) {
+    .legal-body__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-nav {
+      position: static;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .legal-nav__group {
+      min-width: 0;
+    }
+
+    .legal-nav__all {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .legal-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-article__foot .btn {
+      width: 100%;
+    }
+  }
+</style>

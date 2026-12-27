@@ -1,0 +1,749 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { IntenzoneScreen } from '../data/intenzone';
+import { withBase } from '../lib/site';
+
+interface Props {
+  screens: IntenzoneScreen[];
+  productName?: string;
+}
+
+const { screens, productName = 'IntenZone' } = Astro.props;
+const first = screens[0];
+const total = String(screens.length).padStart(2, '0');
+---
+
+<div class="gallery" data-demo-gallery>
+  <div class="gallery__stage-wrap" data-reveal>
+    <div class="gallery__stage">
+      <span class="gallery__tag">Sample data</span>
+
+      {
+        screens.map((screen, index) => (
+          <figure
+            class:list={['gallery__slide', { 'is-active': index === 0 }]}
+            data-gallery-slide
+            data-gallery-title={screen.caption}
+            data-gallery-description={screen.description}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+          >
+            <Image
+              src={screen.image}
+              alt={screen.alt}
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 900px) 94vw, 1060px"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              class="gallery__image"
+            />
+          </figure>
+        ))
+      }
+
+      <button type="button" class="gallery__expand" data-gallery-expand aria-label="Open larger view">
+        <Icon name="expand" size={16} />
+        <span>Expand</span>
+      </button>
+
+      <button type="button" class="gallery__arrow gallery__arrow--prev" data-gallery-prev aria-label="Previous screen">
+        <Icon name="chevron-left" size={22} />
+      </button>
+      <button type="button" class="gallery__arrow gallery__arrow--next" data-gallery-next aria-label="Next screen">
+        <Icon name="chevron-right" size={22} />
+      </button>
+    </div>
+
+    <div class="gallery__caption" aria-live="polite">
+      <div class="gallery__caption-copy">
+        <span class="gallery__counter">
+          <span data-gallery-current>01</span> / {total}
+        </span>
+        <h3 data-gallery-title>{first.caption}</h3>
+        <p data-gallery-description>{first.description}</p>
+      </div>
+      <p class="gallery__hint">
+        <kbd>←</kbd><kbd>→</kbd> to browse
+      </p>
+    </div>
+  </div>
+
+  <div class="gallery__thumbs" role="tablist" aria-label={`${productName} screens`}>
+    {
+      screens.map((screen, index) => (
+        <button
+          type="button"
+          class:list={['gallery__thumb', { 'is-active': index === 0 }]}
+          data-gallery-thumb
+          data-index={index}
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-label={`${screen.label}: ${screen.caption}`}
+        >
+          <span class="gallery__thumb-frame">
+            <img
+              src={screen.image.src}
+              alt=""
+              width={screen.image.width}
+              height={screen.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="gallery__thumb-label">{screen.label}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <dialog class="gallery-dialog" data-gallery-dialog aria-label={`${productName} screenshot viewer`}>
+    <div class="gallery-dialog__inner">
+      <div class="gallery-dialog__top">
+        <span class="gallery-dialog__title">
+          <img src={withBase('/brand/intenzone-mark.svg')} alt="" width="20" height="20" class="gallery-dialog__title-icon" aria-hidden="true" />
+          {productName} · sample screens
+        </span>
+        <button type="button" class="gallery-dialog__close" data-gallery-close aria-label="Close larger view">
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+
+      <div class="gallery-dialog__stage">
+        {
+          screens.map((screen, index) => (
+            <img
+              src={screen.image.src}
+              alt={screen.alt}
+              width={screen.image.width}
+              height={screen.image.height}
+              loading="lazy"
+              decoding="async"
+              class:list={['gallery-dialog__image', { 'is-active': index === 0 }]}
+              data-gallery-dialog-image
+              data-index={index}
+            />
+          ))
+        }
+        <button type="button" class="gallery-dialog__arrow gallery-dialog__arrow--prev" data-gallery-prev aria-label="Previous screen">
+          <Icon name="chevron-left" size={24} />
+        </button>
+        <button type="button" class="gallery-dialog__arrow gallery-dialog__arrow--next" data-gallery-next aria-label="Next screen">
+          <Icon name="chevron-right" size={24} />
+        </button>
+      </div>
+
+      <div class="gallery-dialog__bar" aria-live="polite">
+        <span class="gallery-dialog__counter"><span data-gallery-current>01</span> / {total}</span>
+        <div class="gallery-dialog__copy">
+          <strong data-gallery-title>{first.caption}</strong>
+          <span data-gallery-description>{first.description}</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-demo-gallery]');
+
+  if (gallery) {
+    const slides = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-slide]'));
+    const dialogImages = Array.from(gallery.querySelectorAll<HTMLImageElement>('[data-gallery-dialog-image]'));
+    const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]'));
+    const currentEls = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-current]'));
+    const titleEls = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-title]'));
+    const descriptionEls = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-description]'));
+    const dialog = gallery.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    const expandButton = gallery.querySelector<HTMLButtonElement>('[data-gallery-expand]');
+    const closeButton = gallery.querySelector<HTMLButtonElement>('[data-gallery-close]');
+    const prevButtons = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-prev]'));
+    const nextButtons = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-next]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+
+    const show = (next: number, options: { scrollThumb?: boolean } = {}) => {
+      index = (next + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        const on = i === index;
+        slide.classList.toggle('is-active', on);
+        slide.setAttribute('aria-hidden', String(!on));
+      });
+
+      dialogImages.forEach((image, i) => {
+        image.classList.toggle('is-active', i === index);
+      });
+
+      thumbs.forEach((thumb, i) => {
+        const on = i === index;
+        thumb.classList.toggle('is-active', on);
+        thumb.setAttribute('aria-selected', String(on));
+        thumb.tabIndex = on ? 0 : -1;
+        if (on && options.scrollThumb) {
+          thumb.scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'nearest',
+            inline: 'center',
+          });
+        }
+      });
+
+      const activeSlide = slides[index];
+      currentEls.forEach((el) => (el.textContent = String(index + 1).padStart(2, '0')));
+      titleEls.forEach((el) => (el.textContent = activeSlide.dataset.galleryTitle ?? ''));
+      descriptionEls.forEach((el) => (el.textContent = activeSlide.dataset.galleryDescription ?? ''));
+    };
+
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => show(i, { scrollThumb: true }));
+      thumb.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const dir = event.key === 'ArrowRight' ? 1 : -1;
+        show(index + dir, { scrollThumb: true });
+        thumbs[index]?.focus();
+      });
+    });
+
+    prevButtons.forEach((button) => button.addEventListener('click', () => show(index - 1, { scrollThumb: true })));
+    nextButtons.forEach((button) => button.addEventListener('click', () => show(index + 1, { scrollThumb: true })));
+
+    gallery.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const target = event.target as HTMLElement;
+      // Let the thumbnail tablist handle its own arrow keys.
+      if (target.closest('[data-gallery-thumb]')) return;
+      event.preventDefault();
+      show(index + (event.key === 'ArrowRight' ? 1 : -1), { scrollThumb: true });
+    });
+
+    const openDialog = () => {
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      show(index);
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    };
+
+    const closeDialog = () => {
+      dialog?.close();
+    };
+
+    expandButton?.addEventListener('click', openDialog);
+    closeButton?.addEventListener('click', closeDialog);
+
+    dialog?.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      expandButton?.focus();
+    });
+
+    dialog?.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+
+    // Clicking the empty space beside an image inside the stage also closes.
+    dialog?.querySelector('.gallery-dialog__stage')?.addEventListener('click', (event) => {
+      if (event.target === event.currentTarget) closeDialog();
+    });
+  }
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  .gallery__stage-wrap {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .gallery__stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+      #edf3f1;
+  }
+
+  .gallery__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: clamp(0.5rem, 1.4vw, 1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(1.01);
+    transition: opacity 0.45s ease, transform 0.8s var(--ease-out);
+  }
+
+  .gallery__slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .gallery__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 18px 26px rgba(18, 32, 31, 0.1));
+  }
+
+  .gallery__tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    z-index: 3;
+    padding: 0.3rem 0.62rem;
+    border: 1px solid rgba(197, 212, 208, 0.8);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--muted);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+
+  .gallery__expand {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid rgba(197, 212, 208, 0.85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 750;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .gallery__expand:hover {
+    border-color: var(--teal-500);
+    background: #fff;
+    color: var(--teal-700);
+  }
+
+  .gallery__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(197, 212, 208, 0.85);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-50%);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .gallery__arrow:hover {
+    border-color: var(--teal-500);
+    background: #fff;
+    color: var(--teal-700);
+  }
+
+  .gallery__arrow--prev {
+    left: 0.85rem;
+  }
+
+  .gallery__arrow--next {
+    right: 0.85rem;
+  }
+
+  .gallery__caption {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.4rem 1.35rem;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .gallery__caption-copy {
+    min-width: 0;
+  }
+
+  .gallery__counter {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+    color: var(--teal-700);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .gallery__caption h3 {
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+    letter-spacing: -0.025em;
+  }
+
+  .gallery__caption p {
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .gallery__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex: none;
+    color: var(--muted-soft);
+    font-size: 0.75rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .gallery__hint kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--chalk);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+  }
+
+  .gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.65rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gallery__thumb {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.35rem 0.35rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.68);
+    color: var(--ink-2);
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .gallery__thumb:hover {
+    border-color: var(--teal-300);
+    background: #fff;
+    transform: translateY(-1px);
+  }
+
+  .gallery__thumb.is-active {
+    border-color: var(--teal-600);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(42, 145, 139, 0.12);
+  }
+
+  .gallery__thumb-frame {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: calc(var(--radius-sm) - 5px);
+    background: #edf3f1;
+  }
+
+  .gallery__thumb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .gallery__thumb-label {
+    overflow: hidden;
+    padding-inline: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 750;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gallery__thumb.is-active .gallery__thumb-label {
+    color: var(--teal-800);
+  }
+
+  /* ------------------------------------------------------------------------
+     Lightbox
+     ------------------------------------------------------------------------ */
+
+  .gallery-dialog {
+    width: min(1220px, 95vw);
+    max-width: none;
+    height: min(900px, 93vh);
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    background: #0d1a19;
+    color: var(--ink-on-dark);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .gallery-dialog::backdrop {
+    background: rgba(6, 14, 13, 0.76);
+    backdrop-filter: blur(7px);
+  }
+
+  .gallery-dialog__inner {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100%;
+  }
+
+  .gallery-dialog__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.9rem 0.75rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .gallery-dialog__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-on-dark-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .gallery-dialog__title-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+  }
+
+  .gallery-dialog__close,
+  .gallery-dialog__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ink-on-dark);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .gallery-dialog__close:hover,
+  .gallery-dialog__arrow:hover {
+    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .gallery-dialog__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 1rem 4rem;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(42, 145, 139, 0.16), transparent 62%),
+      #0d1a19;
+  }
+
+  .gallery-dialog__image {
+    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .gallery-dialog__image.is-active {
+    display: block;
+  }
+
+  .gallery-dialog__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .gallery-dialog__arrow--prev {
+    left: 1rem;
+  }
+
+  .gallery-dialog__arrow--next {
+    right: 1rem;
+  }
+
+  .gallery-dialog__bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .gallery-dialog__counter {
+    flex: none;
+    padding-top: 0.2rem;
+    color: var(--teal-300);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .gallery-dialog__copy {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .gallery-dialog__copy strong {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .gallery-dialog__copy span {
+    color: var(--ink-on-dark-soft);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1020px) {
+    .gallery__thumbs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .gallery__stage {
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery__caption {
+      padding: 1.05rem 1rem 1.15rem;
+    }
+
+    .gallery__hint {
+      display: none;
+    }
+
+    .gallery__arrow {
+      width: 36px;
+      height: 36px;
+    }
+
+    .gallery__arrow--prev {
+      left: 0.5rem;
+    }
+
+    .gallery__arrow--next {
+      right: 0.5rem;
+    }
+
+    .gallery__expand span {
+      display: none;
+    }
+
+    .gallery__expand {
+      padding: 0.42rem;
+      width: 36px;
+      justify-content: center;
+    }
+
+    .gallery__thumbs {
+      display: flex;
+      width: 100%;
+      gap: 0.6rem;
+      margin-inline: 0;
+      padding: 0.15rem 0 0.55rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+
+    .gallery__thumb {
+      flex: 0 0 138px;
+      scroll-snap-align: start;
+    }
+
+    .gallery-dialog {
+      width: 96vw;
+      height: 92vh;
+      border-radius: var(--radius-md);
+    }
+
+    .gallery-dialog__stage {
+      padding: 0.75rem 0.5rem;
+    }
+
+    .gallery-dialog__arrow {
+      top: auto;
+      bottom: 0.75rem;
+      transform: none;
+      width: 36px;
+      height: 36px;
+      background: rgba(13, 26, 25, 0.82);
+    }
+
+    .gallery-dialog__arrow--prev {
+      left: 0.75rem;
+    }
+
+    .gallery-dialog__arrow--next {
+      right: 0.75rem;
+    }
+
+    .gallery-dialog__bar {
+      padding: 0.85rem 1rem 1rem;
+    }
+  }
+</style>

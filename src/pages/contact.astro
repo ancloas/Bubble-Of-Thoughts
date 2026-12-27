@@ -1,0 +1,430 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, withBase } from '../lib/site';
+import { LEGAL_LINKS } from '../data/legal-links';
+
+const pageTitle = 'Contact — tell us what you think, or what to build next';
+const pageDescription =
+  'Get in touch with Bubble of Thoughts Solutions. Share feedback on IntenZone, report a problem, suggest a solution to build next, or just say hello.';
+
+const steps = [
+  {
+    number: '01',
+    title: 'You write',
+    text: 'Use the form — it prepares an email in your own app — or email us directly. Nothing is sent until you press Send.',
+  },
+  {
+    number: '02',
+    title: 'A real person reads it',
+    text: 'Your note lands with the maker, not a ticket queue. We aim to reply within a few working days.',
+  },
+  {
+    number: '03',
+    title: 'We act on it',
+    text: 'Bugs get fixed and noted in release notes. Suggestions get read, weighed against our principles, and maybe built next.',
+  },
+];
+
+const quickLinks = [
+  { label: 'IntenZone FAQ', href: withBase('/solutions/intenzone/#faq'), icon: 'message' },
+  { label: 'IntenZone Privacy Notice', href: withBase(LEGAL_LINKS.intenzonePrivacy.href), icon: 'shield' },
+  { label: 'Release notes', href: withBase('/solutions/intenzone/#whats-new'), icon: 'file-text' },
+  { label: 'Website Privacy Policy', href: withBase(LEGAL_LINKS.websitePrivacy.href), icon: 'lock' },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} path="/contact/">
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div class="contact-hero__decor" aria-hidden="true"></div>
+    <div class="container contact-hero__grid">
+      <div class="contact-hero__copy" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-title">Tell us what you think. <em>Or what to build next.</em></h1>
+        <p class="lead">
+          Feedback on IntenZone, a bug you found, a problem you wish software solved better, or just a hello — it all
+          reaches a real person. We read everything.
+        </p>
+
+        <div class="contact-methods">
+          <a class="contact-method" href={`mailto:${SITE.email}`}>
+            <span class="contact-method__icon"><Icon name="mail" size={21} /></span>
+            <span>
+              <small>Email us directly</small>
+              <strong>{SITE.email}</strong>
+            </span>
+            <Icon name="arrow-up-right" size={18} class="contact-method__arrow" />
+          </a>
+
+          <div class="contact-method contact-method--static">
+            <span class="contact-method__icon"><Icon name="message" size={21} /></span>
+            <span>
+              <small>Find us elsewhere</small>
+              <span class="contact-method__socials">
+                {
+                  SITE.socials.map((social) => (
+                    <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label}: ${social.handle} (opens in a new tab)`}>
+                      <Icon name={social.icon} size={17} />
+                      {social.label}
+                    </a>
+                  ))
+                }
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="contact-quick">
+          <p class="contact-quick__title">Looking for something quick?</p>
+          <ul>
+            {
+              quickLinks.map((link) => (
+                <li>
+                  <a href={link.href}>
+                    <Icon name={link.icon} size={16} />
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 100ms">
+        <ContactForm heading="Send us a message" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight contact-steps-section" aria-labelledby="contact-steps-title">
+    <div class="container">
+      <div class="contact-steps" data-reveal>
+        <div class="contact-steps__head">
+          <p class="eyebrow">What happens next</p>
+          <h2 id="contact-steps-title">From your message <em>to a real reply.</em></h2>
+        </div>
+        <ol class="contact-steps__grid">
+          {
+            steps.map((step) => (
+              <li>
+                <span class="contact-steps__number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="contact-steps__note">
+          <Icon name="info" size={16} />
+          <span>
+            Please do not send passwords, payment details or other sensitive personal information through the form or by
+            email. For how we handle messages, see our <a class="link-inline" href={withBase(LEGAL_LINKS.websitePrivacy.href)}>Website Privacy Policy</a>.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.75rem, 5.5vw, 5rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .contact-hero__decor {
+    position: absolute;
+    top: -22rem;
+    right: -14rem;
+    width: 54rem;
+    height: 54rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42, 145, 139, 0.15), rgba(42, 145, 139, 0.04) 46%, transparent 68%);
+  }
+
+  .contact-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .contact-hero__copy h1 {
+    margin: 0.95rem 0 1.25rem;
+    font-size: clamp(2.6rem, 5.1vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.036em;
+  }
+
+  .contact-hero__copy h1 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .contact-hero__copy .lead {
+    max-width: 54ch;
+  }
+
+  .contact-methods {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .contact-method {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+  }
+
+  a.contact-method:hover {
+    border-color: var(--teal-300);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .contact-method--static {
+    align-items: flex-start;
+  }
+
+  .contact-method__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .contact-method small {
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--muted-soft);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-method strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-method__arrow {
+    margin-left: auto;
+    flex: none;
+    color: var(--muted-soft);
+  }
+
+  .contact-method__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.95rem;
+    margin-top: 0.2rem;
+  }
+
+  .contact-method__socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-method__socials a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact-method__socials :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .contact-quick {
+    margin-top: 1.8rem;
+  }
+
+  .contact-quick__title {
+    margin-bottom: 0.65rem;
+    color: var(--muted-soft);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contact-quick ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .contact-quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink-2);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .contact-quick a:hover {
+    border-color: var(--teal-400);
+    background: #fff;
+    color: var(--teal-800);
+  }
+
+  .contact-quick :global(svg) {
+    color: var(--teal-600);
+  }
+
+  /* Steps */
+  .contact-steps-section {
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .contact-steps {
+    padding: clamp(1.6rem, 4vw, 2.8rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-steps__head {
+    margin-bottom: 1.7rem;
+  }
+
+  .contact-steps__head h2 {
+    margin-top: 0.65rem;
+    font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+
+  .contact-steps__head h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .contact-steps__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-steps__grid li {
+    padding: 1.25rem 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--chalk);
+  }
+
+  .contact-steps__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    background: var(--evergreen-900);
+    color: var(--amber-400);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .contact-steps__grid li:nth-child(2) .contact-steps__number {
+    background: var(--teal-700);
+    color: #fff;
+  }
+
+  .contact-steps__grid li:nth-child(3) .contact-steps__number {
+    background: var(--amber-500);
+    color: var(--evergreen-950);
+  }
+
+  .contact-steps__grid h3 {
+    margin-bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .contact-steps__grid p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .contact-steps__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .contact-steps__note :global(svg) {
+    flex: none;
+    margin-top: 0.12rem;
+    color: var(--teal-600);
+  }
+
+  @media (max-width: 960px) {
+    .contact-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-hero__copy {
+      max-width: 660px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact-hero__copy h1 {
+      font-size: clamp(2.4rem, 10.5vw, 3.4rem);
+    }
+
+    .contact-steps__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

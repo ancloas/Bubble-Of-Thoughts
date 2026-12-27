@@ -1,0 +1,732 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/Icon.astro';
+import { INTENZONE, INTENZONE_SCREENS } from '../../data/intenzone';
+import { SITE, canonicalUrl, withBase } from '../../lib/site';
+
+const featured = INTENZONE_SCREENS[0];
+const site = Astro.site ?? new URL(SITE.defaultUrl);
+
+const pageTitle = 'Solutions — the Bubble of Thoughts catalogue';
+const pageDescription =
+  'Explore the Bubble of Thoughts Solutions catalogue. IntenZone 1.0.1 for Windows is available now — with more calm, local-first tools on the way.';
+
+const catalogueJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Bubble of Thoughts Solutions catalogue',
+  url: canonicalUrl('/solutions/', site),
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      item: {
+        '@type': 'SoftwareApplication',
+        name: INTENZONE.name,
+        softwareVersion: INTENZONE.version,
+        operatingSystem: 'Windows 10, Windows 11',
+        applicationCategory: 'ProductivityApplication',
+        url: canonicalUrl('/solutions/intenzone/', site),
+        downloadUrl: INTENZONE.downloadUrl,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      },
+    },
+  ],
+};
+
+const sharedTraits = [
+  { icon: 'leaf', label: 'Calm by default' },
+  { icon: 'shield', label: 'Local-first when possible' },
+  { icon: 'file-text', label: 'Plain-language legal' },
+  { icon: 'heart', label: 'No dark patterns' },
+];
+
+const buildCriteria = [
+  'Does it solve a problem we have actually lived with?',
+  'Can it be calm, private and genuinely useful?',
+  'Can we explain how it works — and where it stops — in plain language?',
+];
+---
+
+<Layout title={pageTitle} description={pageDescription} path="/solutions/" jsonLd={catalogueJsonLd}>
+  <!-- ======================================================================
+       Hero
+       ====================================================================== -->
+  <section class="cat-hero" aria-labelledby="cat-title">
+    <div class="cat-hero__decor" aria-hidden="true"></div>
+    <div class="container cat-hero__inner">
+      <div data-reveal>
+        <p class="eyebrow">The catalogue</p>
+        <h1 id="cat-title">Solutions built with purpose. <em>More on the way.</em></h1>
+        <p class="lead">
+          We build small, focused tools for everyday problems — the kind we keep running into ourselves. Each one starts
+          with a real friction and ships only when it is calm, useful and honest about its limits.
+        </p>
+        <div class="cat-hero__meta">
+          <span class="pill pill--teal"><span class="pill__dot"></span> 01 available now</span>
+          <span class="pill pill--amber"><span class="pill__dot"></span> More in the workshop</span>
+        </div>
+      </div>
+
+      <div class="cat-traits" data-reveal style="--reveal-delay: 100ms">
+        <p class="cat-traits__label">What every solution shares</p>
+        <ul>
+          {
+            sharedTraits.map((trait) => (
+              <li>
+                <span><Icon name={trait.icon} size={18} /></span>
+                {trait.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Featured — IntenZone
+       ====================================================================== -->
+  <section class="section cat-feature-section" aria-labelledby="featured-title">
+    <div class="container">
+      <article class="cat-feature" data-reveal>
+        <div class="cat-feature__visual">
+          <span class="pill pill--teal cat-feature__status"><span class="pill__dot"></span> Available now</span>
+          <div class="cat-feature__frame">
+            <Image
+              src={featured.image}
+              alt={featured.alt}
+              widths={[480, 720, 960, 1280]}
+              sizes="(max-width: 960px) 92vw, 560px"
+              class="cat-feature__img"
+            />
+          </div>
+          <div class="cat-feature__caption">
+            <span class="cat-feature__caption-dot"></span>
+            IntenZone Focus HUD · sample profile
+          </div>
+        </div>
+
+        <div class="cat-feature__body">
+          <div class="cat-feature__title-row">
+            <img
+              src={withBase(INTENZONE.markPath)}
+              alt=""
+              width="70"
+              height="70"
+              class="cat-feature__mark"
+              aria-hidden="true"
+            />
+            <div>
+              <p class="cat-feature__index">Solution 01 · Windows</p>
+              <h2 id="featured-title">{INTENZONE.name}</h2>
+            </div>
+          </div>
+
+          <p class="cat-feature__tagline">{INTENZONE.tagline} <span>{INTENZONE.taglineLong}</span></p>
+          <p class="cat-feature__desc">{INTENZONE.summary}</p>
+
+          <ul class="cat-feature__points">
+            <li><Icon name="check" size={17} /> Intention-first sessions, zones and clear policies</li>
+            <li><Icon name="check" size={17} /> Earn credits for focused work and spend them on leisure</li>
+            <li><Icon name="check" size={17} /> Local-first analysis with no account and no telemetry</li>
+          </ul>
+
+          <div class="cat-feature__meta">
+            <span><Icon name="windows" size={16} /> Windows 10 &amp; 11</span>
+            <span><Icon name="sparkles" size={16} /> v{INTENZONE.version}</span>
+            <span><Icon name="download" size={16} /> {INTENZONE.size}</span>
+            <span><Icon name="heart" size={16} /> Free for personal use</span>
+          </div>
+
+          <div class="cat-feature__actions">
+            <a class="btn btn--primary btn--lg" href={withBase('/solutions/intenzone/')}>
+              Explore IntenZone
+              <Icon name="arrow-right" size={17} />
+            </a>
+            <a class="btn btn--ghost btn--lg" href={withBase('/solutions/intenzone/#download')}>
+              <Icon name="download" size={17} />
+              Download v{INTENZONE.version}
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       On the workbench
+       ====================================================================== -->
+  <section class="section section--soft workbench" aria-labelledby="workbench-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="On the workbench"
+        center
+        id="workbench-title"
+        lead="We would rather ship one tool that earns its place than announce five that never arrive. When the next solution is ready, it will show up here."
+      >
+        More solutions are <em>taking shape.</em>
+      </SectionHeading>
+
+      <div class="workbench__grid">
+        <article class="workbench__card" data-reveal>
+          <span class="workbench__icon"><Icon name="sparkles" size={22} /></span>
+          <p class="workbench__status"><span class="workbench__pulse"></span> In the workshop</p>
+          <h3>The next Bubble of Thoughts tool</h3>
+          <p>
+            We are shaping the next solution now. It will join the catalogue only when it is ready to be used — not
+            before. No countdown timers, no hype.
+          </p>
+        </article>
+
+        <article class="workbench__card" data-reveal style="--reveal-delay: 80ms">
+          <span class="workbench__icon workbench__icon--teal"><Icon name="compass" size={22} /></span>
+          <p class="workbench__status">How we choose</p>
+          <h3>Three questions before we build</h3>
+          <ul class="workbench__criteria">
+            {
+              buildCriteria.map((criterion) => (
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>{criterion}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="workbench__card workbench__card--amber" data-reveal style="--reveal-delay: 160ms">
+          <span class="workbench__icon workbench__icon--amber"><Icon name="lightbulb" size={22} /></span>
+          <p class="workbench__status">Your idea could be next</p>
+          <h3>What should we solve?</h3>
+          <p>
+            Tell us about a daily friction you wish software handled better. The best suggestions are specific, small and
+            annoyingly persistent.
+          </p>
+          <a class="link-arrow" href={withBase('/contact/?topic=suggest')}>Suggest a solution</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Suggest CTA
+       ====================================================================== -->
+  <section class="section--tight cat-cta-section" aria-labelledby="cat-cta-title">
+    <div class="container">
+      <div class="cat-cta" data-reveal>
+        <div class="cat-cta__copy">
+          <p class="eyebrow">Build the next one with us</p>
+          <h2 id="cat-cta-title">Have a problem worth solving? <em>Tell us about it.</em></h2>
+          <p>
+            Feedback on IntenZone, a bug to report, or an idea for the next solution — every message reaches a real person.
+          </p>
+        </div>
+        <div class="cat-cta__actions">
+          <a class="btn btn--primary btn--lg" href={withBase('/contact/?topic=suggest')}>
+            <Icon name="lightbulb" size={18} />
+            Suggest a solution
+          </a>
+          <a class="btn btn--ghost btn--lg" href={withBase('/contact/?topic=feedback')}>
+            <Icon name="message" size={17} />
+            Share feedback
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cat-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .cat-hero__decor {
+    position: absolute;
+    top: -20rem;
+    right: -12rem;
+    width: 52rem;
+    height: 52rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42, 145, 139, 0.15), rgba(42, 145, 139, 0.04) 46%, transparent 68%);
+  }
+
+  .cat-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .cat-hero h1 {
+    margin: 0.95rem 0 1.25rem;
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 5.6vw, 4.9rem);
+    line-height: 0.99;
+    letter-spacing: -0.038em;
+  }
+
+  .cat-hero h1 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .cat-hero .lead {
+    max-width: 62ch;
+  }
+
+  .cat-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.6rem;
+  }
+
+  .cat-traits {
+    padding: 1.35rem 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cat-traits__label {
+    margin-bottom: 1rem;
+    color: var(--muted-soft);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .cat-traits ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 1rem;
+  }
+
+  .cat-traits li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .cat-traits li span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 11px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .cat-traits li:nth-child(2n) span {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  /* ------------------------------------------------------------------------
+     Featured
+     ------------------------------------------------------------------------ */
+  .cat-feature-section {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .cat-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cat-feature__visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3.2rem);
+    overflow: hidden;
+    background:
+      radial-gradient(28rem 22rem at 86% 8%, rgba(232, 168, 28, 0.16), transparent 62%),
+      radial-gradient(30rem 28rem at 6% 94%, rgba(42, 145, 139, 0.2), transparent 66%),
+      linear-gradient(150deg, #e9f4f2 0%, #f4f8f6 52%, #f8f4e9 100%);
+  }
+
+  .cat-feature__status {
+    position: absolute;
+    top: clamp(1.1rem, 2.4vw, 1.75rem);
+    left: clamp(1.1rem, 2.4vw, 1.75rem);
+    z-index: 2;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cat-feature__frame {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-md);
+    background: #f1f6f4;
+    box-shadow: 0 34px 64px -34px rgba(18, 32, 31, 0.55);
+  }
+
+  .cat-feature__img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cat-feature__caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    align-self: flex-start;
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .cat-feature__caption-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber-500);
+  }
+
+  .cat-feature__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 4vw, 3.3rem);
+  }
+
+  .cat-feature__title-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .cat-feature__mark {
+    width: 70px;
+    height: 70px;
+    flex: none;
+  }
+
+  .cat-feature__index {
+    margin-bottom: 0.2rem;
+    color: var(--teal-700);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .cat-feature__title-row h2 {
+    font-size: clamp(2.2rem, 3.4vw, 2.8rem);
+    letter-spacing: -0.032em;
+  }
+
+  .cat-feature__tagline {
+    margin-bottom: 1rem;
+    color: var(--teal-700);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .cat-feature__tagline span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .cat-feature__desc {
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-size: 0.97rem;
+    line-height: 1.72;
+  }
+
+  .cat-feature__points {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .cat-feature__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .cat-feature__points :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--teal-600);
+  }
+
+  .cat-feature__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-bottom: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  .cat-feature__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .cat-feature__meta :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .cat-feature__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Workbench
+     ------------------------------------------------------------------------ */
+  .workbench__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .workbench__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.45rem, 2.8vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .workbench__card--amber {
+    border-color: #eddfc0;
+    background:
+      radial-gradient(20rem 14rem at 100% 0%, rgba(232, 168, 28, 0.16), transparent 66%),
+      #fffbf2;
+  }
+
+  .workbench__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.1rem;
+    border-radius: 15px;
+    background: var(--evergreen-900);
+    color: var(--amber-400);
+  }
+
+  .workbench__icon--teal {
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .workbench__icon--amber {
+    background: var(--amber-500);
+    color: var(--evergreen-950);
+  }
+
+  .workbench__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+    color: var(--teal-700);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .workbench__card--amber .workbench__status {
+    color: #8a5e12;
+  }
+
+  .workbench__pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-500);
+    box-shadow: 0 0 0 4px rgba(42, 145, 139, 0.16);
+  }
+
+  .workbench__card h3 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+    letter-spacing: -0.024em;
+  }
+
+  .workbench__card > p {
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .workbench__card .link-arrow {
+    margin-top: auto;
+  }
+
+  .workbench__criteria {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .workbench__criteria li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .workbench__criteria :global(svg) {
+    flex: none;
+    margin-top: 0.22rem;
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     CTA
+     ------------------------------------------------------------------------ */
+  .cat-cta-section {
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .cat-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem 2.5rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(26rem 18rem at 96% 8%, rgba(42, 145, 139, 0.16), transparent 64%),
+      radial-gradient(24rem 18rem at 4% 96%, rgba(232, 168, 28, 0.16), transparent 64%),
+      var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cat-cta__copy {
+    max-width: 640px;
+  }
+
+  .cat-cta h2 {
+    margin: 0.75rem 0 0.7rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+
+  .cat-cta h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .cat-cta__copy > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .cat-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive
+     ------------------------------------------------------------------------ */
+  @media (max-width: 960px) {
+    .cat-hero__inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .cat-traits {
+      max-width: 560px;
+    }
+
+    .cat-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .cat-feature__visual {
+      padding-top: clamp(3.4rem, 8vw, 4.2rem);
+    }
+
+    .workbench__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .cat-hero h1 {
+      font-size: clamp(2.5rem, 11vw, 3.5rem);
+      max-width: none;
+    }
+
+    .cat-traits ul {
+      grid-template-columns: 1fr;
+    }
+
+    .cat-feature__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .cat-cta__actions {
+      width: 100%;
+    }
+  }
+</style>

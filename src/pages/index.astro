@@ -1,0 +1,1554 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactForm from '../components/ContactForm.astro';
+import BrandMark from '../components/BrandMark.astro';
+import Icon from '../components/Icon.astro';
+import { INTENZONE, INTENZONE_SCREENS, INTENZONE_STEPS } from '../data/intenzone';
+import { LEGAL_LINKS } from '../data/legal-links';
+import { SITE, withBase } from '../lib/site';
+
+const featured = INTENZONE_SCREENS[0];
+
+const trustRows = [
+  {
+    icon: 'shield',
+    title: 'Your data stays on your device',
+    text: 'IntenZone keeps your zones, intentions, credits and history in one folder on your PC. No account and no cloud sync.',
+    linkLabel: 'Read the Privacy Notice',
+    href: withBase(LEGAL_LINKS.intenzonePrivacy.href),
+  },
+  {
+    icon: 'eye-off',
+    title: 'No telemetry. Ever.',
+    text: 'No analytics, no crash reports and no advertising IDs. The update check sends only the app version.',
+    linkLabel: 'What leaves your device',
+    href: withBase(LEGAL_LINKS.intenzonePrivacy.href),
+  },
+  {
+    icon: 'lock',
+    title: 'Updates you can verify',
+    text: 'Version 1.0.1 validates a signed release manifest and SHA-256 fingerprint before installing an update.',
+    linkLabel: 'Release notes and checksum',
+    href: withBase('/solutions/intenzone/#download'),
+  },
+  {
+    icon: 'file-text',
+    title: 'Limits stated plainly',
+    text: 'IntenZone is a self-imposed focus tool — not parental control or a security boundary. We say so in the Terms, not just the footnotes.',
+    linkLabel: 'Read the Terms',
+    href: withBase(LEGAL_LINKS.intenzoneTerms.href),
+  },
+  {
+    icon: 'mail',
+    title: 'A real person answers',
+    text: 'Questions, bugs and ideas go to the maker, not a ticket queue. We usually reply within a few working days.',
+    linkLabel: 'Email us',
+    href: `mailto:${SITE.email}`,
+  },
+];
+
+const manifesto = [
+  {
+    icon: 'leaf',
+    title: 'Calm by default',
+    text: 'No infinite feeds and no dark patterns. We design for the moment you close the app and get on with your day.',
+  },
+  {
+    icon: 'eye-off',
+    title: 'Private by architecture',
+    text: 'We prefer local storage, no accounts and no telemetry. When something has to leave your device, we say so in plain words.',
+  },
+  {
+    icon: 'compass',
+    title: 'Honest about limits',
+    text: 'We tell you what a tool can and cannot do — including when it is not a parental control, a security boundary or a cure-all.',
+  },
+];
+---
+
+<Layout
+  title="Bubble of Thoughts Solutions — Thoughtful software for everyday problems"
+  description={SITE.description}
+  path="/"
+>
+  <!-- ======================================================================
+       Hero
+       ====================================================================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__dots" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy" data-reveal>
+        <p class="eyebrow">Bubble of Thoughts Solutions</p>
+        <h1 id="hero-title">We turn everyday problems into <em>thoughtful software.</em></h1>
+        <p class="lead hero__lead">
+          Small, focused tools that respect your attention, your data and your time. Our first release is
+          <strong>IntenZone</strong> — a Windows app that helps you focus, earn credits and enjoy leisure without the guilt.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href={withBase('/solutions/intenzone/#download')}>
+            <Icon name="download" size={18} />
+            Download IntenZone
+            <span class="btn__meta">v{INTENZONE.version}</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#solutions">
+            Explore the catalogue
+            <Icon name="arrow-down" size={17} />
+          </a>
+        </div>
+        <ul class="hero__trust" aria-label="IntenZone at a glance">
+          <li><Icon name="check-circle" size={17} /> Free for Windows 10 &amp; 11</li>
+          <li><Icon name="check-circle" size={17} /> Local-first, no account</li>
+          <li><Icon name="check-circle" size={17} /> Signed, verified updates</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" data-reveal style="--reveal-delay: 120ms">
+        <HeroShowcase />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Manifesto
+       ====================================================================== -->
+  <section class="manifesto section--dark section--tight" aria-labelledby="manifesto-title">
+    <div class="manifesto__rings" aria-hidden="true"></div>
+    <div class="container">
+      <div class="manifesto__head" data-reveal>
+        <p class="eyebrow eyebrow--light">Why we build</p>
+        <h2 id="manifesto-title">
+          Most software wants more of your attention.
+          <em>We’d rather give yours back.</em>
+        </h2>
+      </div>
+
+      <div class="manifesto__grid">
+        {
+          manifesto.map((item, index) => (
+            <article class="manifesto__item" data-reveal style={`--reveal-delay: ${index * 90}ms`}>
+              <span class="manifesto__icon"><Icon name={item.icon} size={21} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Catalogue
+       ====================================================================== -->
+  <section class="section solutions" id="solutions" aria-labelledby="solutions-title">
+    <div class="container">
+      <div class="solutions__head">
+        <SectionHeading
+          eyebrow="The catalogue"
+          id="solutions-title"
+          lead="Every solution starts with a problem we have lived with. We design it calmly, ship it carefully, and keep it honest. Here is what is available today."
+        >
+          Built to solve something real. <em>One careful release at a time.</em>
+        </SectionHeading>
+        <p class="solutions__count" data-reveal>
+          <strong>01</strong> available now
+          <span class="solutions__count-sep" aria-hidden="true"></span>
+          more on the way
+        </p>
+      </div>
+
+      <article class="product-feature" data-reveal>
+        <div class="product-feature__visual">
+          <span class="pill pill--teal product-feature__badge">
+            <span class="pill__dot"></span>
+            Available now
+          </span>
+          <div class="product-feature__frame">
+            <Image
+              src={featured.image}
+              alt={featured.alt}
+              widths={[480, 720, 960]}
+              sizes="(max-width: 980px) 92vw, 520px"
+              class="product-feature__img"
+            />
+          </div>
+          <div class="product-feature__float product-feature__float--one" aria-hidden="true">
+            <span class="product-feature__float-icon"><Icon name="coins" size={18} /></span>
+            <span><strong>+1 credit</strong><small>per focused minute</small></span>
+          </div>
+          <div class="product-feature__float product-feature__float--two" aria-hidden="true">
+            <span class="product-feature__float-icon product-feature__float-icon--amber"><Icon name="eye-off" size={18} /></span>
+            <span><strong>No telemetry</strong><small>local-first by design</small></span>
+          </div>
+        </div>
+
+        <div class="product-feature__body">
+          <div class="product-feature__title-row">
+            <img
+              src={withBase(INTENZONE.markPath)}
+              alt=""
+              width="68"
+              height="68"
+              class="product-feature__mark"
+              aria-hidden="true"
+            />
+            <div>
+              <h3>{INTENZONE.name}</h3>
+              <p class="product-feature__tagline">{INTENZONE.tagline}</p>
+            </div>
+          </div>
+
+          <p class="product-feature__desc">{INTENZONE.summary}</p>
+
+          <ul class="product-feature__points">
+            <li><Icon name="check" size={17} /> Intention-first sessions with zones and clear policies</li>
+            <li><Icon name="check" size={17} /> A calm HUD with live focus and credit progress</li>
+            <li><Icon name="check" size={17} /> Guilt-free leisure paid for with credits you earned</li>
+            <li><Icon name="check" size={17} /> Local-first insights — no account, no telemetry</li>
+          </ul>
+
+          <div class="product-feature__meta">
+            <span><Icon name="windows" size={16} /> Windows 10 &amp; 11</span>
+            <span><Icon name="sparkles" size={16} /> v{INTENZONE.version}</span>
+            <span><Icon name="download" size={16} /> {INTENZONE.size}</span>
+            <span><Icon name="heart" size={16} /> Free for personal use</span>
+          </div>
+
+          <div class="product-feature__actions">
+            <a class="btn btn--primary" href={withBase('/solutions/intenzone/#download')}>
+              <Icon name="download" size={17} />
+              Download free
+            </a>
+            <a class="btn btn--ghost" href={withBase('/solutions/intenzone/')}>
+              Explore IntenZone
+              <Icon name="arrow-right" size={17} />
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="next-row">
+        <article class="next-card" data-reveal>
+          <p class="next-card__badge"><span class="next-card__pulse"></span> On the workbench</p>
+          <h3>More solutions are taking shape.</h3>
+          <p>
+            The catalogue is built to grow. New tools will appear here as they are ready — with the same care and the same
+            plain-spoken privacy.
+          </p>
+          <a class="link-arrow" href={withBase('/solutions/')}>See what’s in the catalogue</a>
+        </article>
+
+        <article class="next-card next-card--amber" data-reveal style="--reveal-delay: 90ms">
+          <p class="next-card__badge"><Icon name="lightbulb" size={15} /> Your idea could be next</p>
+          <h3>What everyday problem should we solve?</h3>
+          <p>
+            Tell us what keeps getting in your way. The best tools usually start with one small, annoying friction.
+          </p>
+          <a class="link-arrow" href={withBase('/contact/?topic=suggest')}>Suggest a solution</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Focus loop
+       ====================================================================== -->
+  <section class="section section--soft loop" aria-labelledby="loop-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Inside IntenZone"
+        center
+        id="loop-title"
+        lead="No surveillance. No shame spirals. Just a simple bargain with yourself: name the work, hold the line, earn the break."
+      >
+        A fair bargain <em>with yourself.</em>
+      </SectionHeading>
+
+      <ol class="loop__grid">
+        {
+          INTENZONE_STEPS.map((step, index) => (
+            <li class="loop__step" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+              <span class="loop__number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="loop__action" data-reveal>
+        <a class="btn btn--primary" href={withBase('/solutions/intenzone/#demo')}>
+          <Icon name="play" size={15} />
+          See IntenZone in action
+        </a>
+        <span class="loop__action-note">Product tour, screenshots and release notes on the IntenZone page.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Trust
+       ====================================================================== -->
+  <section class="section trust" id="trust" aria-labelledby="trust-title">
+    <div class="container trust__grid">
+      <div class="trust__copy" data-reveal>
+        <p class="eyebrow">Why trust us</p>
+        <h2 id="trust-title">Trust isn’t a badge. <em>It’s in the details.</em></h2>
+        <p class="lead">
+          We’re a small independent studio, so we can’t hide behind a big brand. Instead we show our work: what the app
+          does, where your data lives and how to remove it.
+        </p>
+
+        <div class="trust__docs" aria-label="IntenZone legal documents">
+          <a href={withBase(LEGAL_LINKS.intenzonePrivacy.href)}>
+            <Icon name="file-text" size={17} />
+            <span>Privacy Notice</span>
+            <small>v1.2</small>
+          </a>
+          <a href={withBase(LEGAL_LINKS.intenzoneEula.href)}>
+            <Icon name="file-text" size={17} />
+            <span>EULA</span>
+            <small>v1.1</small>
+          </a>
+          <a href={withBase(LEGAL_LINKS.intenzoneTerms.href)}>
+            <Icon name="file-text" size={17} />
+            <span>Terms</span>
+            <small>v1.1</small>
+          </a>
+        </div>
+      </div>
+
+      <ol class="trust-ledger" data-reveal style="--reveal-delay: 100ms">
+        {
+          trustRows.map((row) => (
+            <li class="trust-ledger__row">
+              <span class="trust-ledger__icon"><Icon name={row.icon} size={20} /></span>
+              <div>
+                <h3>{row.title}</h3>
+                <p>{row.text}</p>
+                <a class="trust-ledger__link" href={row.href}>{row.linkLabel}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       About band
+       ====================================================================== -->
+  <section class="section--tight about-band" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-band__inner" data-reveal>
+        <div class="about-band__art" aria-hidden="true">
+          <span class="about-band__bubble about-band__bubble--a"></span>
+          <span class="about-band__bubble about-band__bubble--b"></span>
+          <BrandMark size={150} title="Bubble of Thoughts mark" />
+        </div>
+        <div class="about-band__copy">
+          <p class="eyebrow">Behind the bubbles</p>
+          <h2 id="about-title">Started as a blog. <em>Now a small software studio.</em></h2>
+          <p>
+            Bubble of Thoughts began in 2023 as a place to think in public about everyday problems. Today we turn some of
+            those problems into tools — starting with IntenZone. The belief is the same: share what we learn, build useful
+            things, and figure it out in the open.
+          </p>
+          <div class="about-band__foot">
+            <span class="about-band__sign">— Anugrah Gupta, founder</span>
+            <a class="link-arrow" href={withBase('/about/')}>More about us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Contact
+       ====================================================================== -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+      <div class="contact__copy" data-reveal>
+        <p class="eyebrow">Talk to us</p>
+        <h2 id="contact-title">A real person reads <em>every message.</em></h2>
+        <p class="lead">
+          Whether you have feedback on IntenZone, found a bug, or have a problem you wish software handled better, write
+          in. We usually reply within a few working days.
+        </p>
+
+        <ul class="contact__channels">
+          <li>
+            <span class="contact__channel-icon"><Icon name="mail" size={20} /></span>
+            <div>
+              <small>Email</small>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </div>
+          </li>
+          <li>
+            <span class="contact__channel-icon"><Icon name="message" size={20} /></span>
+            <div>
+              <small>Find us elsewhere</small>
+              <div class="contact__socials">
+                {
+                  SITE.socials.slice(0, 3).map((social) => (
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <Icon name={social.icon} size={15} />
+                      {social.label}
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="contact__channel-icon"><Icon name="lightbulb" size={20} /></span>
+            <div>
+              <small>Have an idea for the next solution?</small>
+              <a href={withBase('/contact/?topic=suggest')}>Tell us what to build next</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 100ms">
+        <ContactForm compact heading="Start a conversation" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ------------------------------------------------------------------------
+     Hero
+     ------------------------------------------------------------------------ */
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.75rem, 5.5vw, 5.25rem) clamp(3.25rem, 6vw, 5.5rem);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -22rem;
+    right: -14rem;
+    width: 54rem;
+    height: 54rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42, 145, 139, 0.14), rgba(42, 145, 139, 0.04) 46%, transparent 68%);
+    pointer-events: none;
+  }
+
+  .hero__dots {
+    position: absolute;
+    top: 12%;
+    left: 2.5%;
+    width: 140px;
+    height: 190px;
+    z-index: -1;
+    background-image: radial-gradient(rgba(28, 107, 103, 0.28) 1.4px, transparent 1.4px);
+    background-size: 17px 17px;
+    mask-image: linear-gradient(135deg, #000, transparent 88%);
+    -webkit-mask-image: linear-gradient(135deg, #000, transparent 88%);
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+  }
+
+  .hero h1 {
+    margin: 1.05rem 0 1.35rem;
+    font-size: clamp(2.75rem, 5.15vw, 4.75rem);
+    line-height: 0.99;
+    letter-spacing: -0.038em;
+    font-weight: 570;
+  }
+
+  .hero h1 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .hero__lead {
+    max-width: 56ch;
+  }
+
+  .hero__lead strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.9rem;
+  }
+
+  .hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.25rem;
+    margin-top: 1.7rem;
+    color: var(--ink-2);
+    font-size: 0.83rem;
+    font-weight: 650;
+  }
+
+  .hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .hero__trust :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .hero__visual {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Manifesto
+     ------------------------------------------------------------------------ */
+  .manifesto {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(46rem 28rem at 92% 4%, rgba(42, 145, 139, 0.24), transparent 62%),
+      radial-gradient(28rem 22rem at 0% 100%, rgba(232, 168, 28, 0.1), transparent 64%),
+      var(--evergreen-900);
+  }
+
+  .manifesto__rings {
+    position: absolute;
+    top: -10rem;
+    right: -8rem;
+    width: 34rem;
+    height: 34rem;
+    border: 1px solid rgba(143, 211, 205, 0.16);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .manifesto__rings::before,
+  .manifesto__rings::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(143, 211, 205, 0.12);
+  }
+
+  .manifesto__rings::before {
+    inset: 4rem;
+  }
+
+  .manifesto__rings::after {
+    inset: 8.5rem;
+  }
+
+  .manifesto__head {
+    position: relative;
+    max-width: 880px;
+    margin-bottom: clamp(2.4rem, 4.5vw, 3.6rem);
+  }
+
+  .manifesto__head h2 {
+    margin-top: 1rem;
+    font-size: clamp(2.15rem, 4.4vw, 3.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+
+  .manifesto__head h2 em {
+    display: block;
+    margin-top: 0.12em;
+    color: var(--teal-300);
+    font-style: italic;
+    font-weight: 480;
+  }
+
+  .manifesto__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .manifesto__item {
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(4px);
+  }
+
+  .manifesto__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.15rem;
+    border-radius: 14px;
+    background: rgba(42, 145, 139, 0.22);
+    color: var(--teal-300);
+  }
+
+  .manifesto__item:nth-child(2) .manifesto__icon {
+    background: rgba(232, 168, 28, 0.16);
+    color: var(--amber-400);
+  }
+
+  .manifesto__item h3 {
+    margin-bottom: 0.55rem;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .manifesto__item p {
+    color: var(--ink-on-dark-soft);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* ------------------------------------------------------------------------
+     Catalogue
+     ------------------------------------------------------------------------ */
+  .solutions__head {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .solutions__head :global(.section-head) {
+    margin-bottom: clamp(2rem, 4vw, 3.1rem);
+  }
+
+  .solutions__count {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    flex: none;
+    margin-bottom: clamp(2rem, 4vw, 3.1rem);
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .solutions__count strong {
+    color: var(--teal-700);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .solutions__count-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--amber-500);
+  }
+
+  .product-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-feature__visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3.2rem);
+    overflow: hidden;
+    background:
+      radial-gradient(28rem 22rem at 84% 12%, rgba(232, 168, 28, 0.16), transparent 62%),
+      radial-gradient(30rem 28rem at 8% 92%, rgba(42, 145, 139, 0.2), transparent 66%),
+      linear-gradient(150deg, #e9f4f2 0%, #f4f8f6 52%, #f8f4e9 100%);
+  }
+
+  .product-feature__visual::before {
+    content: '';
+    position: absolute;
+    top: -5rem;
+    left: -4rem;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgba(42, 145, 139, 0.16);
+    border-radius: 50%;
+  }
+
+  .product-feature__badge {
+    position: absolute;
+    top: clamp(1.1rem, 2.4vw, 1.75rem);
+    left: clamp(1.1rem, 2.4vw, 1.75rem);
+    z-index: 3;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-feature__frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-md);
+    background: #f1f6f4;
+    box-shadow: 0 34px 60px -32px rgba(18, 32, 31, 0.55);
+    transform: translateY(0.4rem);
+  }
+
+  .product-feature__img {
+    width: 100%;
+    height: auto;
+  }
+
+  .product-feature__float {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem 0.55rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-md);
+    animation: feature-float 7s ease-in-out infinite;
+  }
+
+  .product-feature__float--one {
+    right: clamp(0.8rem, 2vw, 1.5rem);
+    bottom: 13%;
+  }
+
+  .product-feature__float--two {
+    top: 22%;
+    left: clamp(0.8rem, 2vw, 1.3rem);
+    animation-delay: -3.5s;
+  }
+
+  .product-feature__float-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 11px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .product-feature__float-icon--amber {
+    background: var(--amber-50);
+    color: #9a6712;
+  }
+
+  .product-feature__float span:last-child {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .product-feature__float strong {
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .product-feature__float small {
+    color: var(--muted);
+    font-size: 0.67rem;
+    font-weight: 600;
+  }
+
+  @keyframes feature-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .product-feature__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 4vw, 3.3rem);
+  }
+
+  .product-feature__title-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .product-feature__mark {
+    width: 68px;
+    height: 68px;
+    flex: none;
+  }
+
+  .product-feature__title-row h3 {
+    font-size: clamp(2.1rem, 3.2vw, 2.65rem);
+    letter-spacing: -0.03em;
+  }
+
+  .product-feature__tagline {
+    margin-top: 0.3rem;
+    color: var(--teal-700);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .product-feature__desc {
+    margin-bottom: 1.3rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .product-feature__points {
+    display: grid;
+    gap: 0.58rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .product-feature__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .product-feature__points :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--teal-600);
+  }
+
+  .product-feature__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-bottom: 1.55rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  .product-feature__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .product-feature__meta :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .product-feature__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .next-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.1rem;
+  }
+
+  .next-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.68);
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
+  }
+
+  .next-card:hover {
+    border-color: var(--teal-300);
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .next-card--amber {
+    border-color: #eddfc0;
+    background:
+      radial-gradient(22rem 14rem at 100% 0%, rgba(232, 168, 28, 0.16), transparent 65%),
+      #fffbf2;
+  }
+
+  .next-card--amber:hover {
+    border-color: var(--amber-400);
+    background: #fffdf8;
+  }
+
+  .next-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+    color: var(--teal-700);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .next-card--amber .next-card__badge {
+    color: #8a5e12;
+  }
+
+  .next-card__pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-500);
+    box-shadow: 0 0 0 4px rgba(42, 145, 139, 0.16);
+  }
+
+  .next-card h3 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    letter-spacing: -0.024em;
+  }
+
+  .next-card p {
+    max-width: 56ch;
+    margin-bottom: 1.15rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  .next-card .link-arrow {
+    margin-top: auto;
+  }
+
+  /* ------------------------------------------------------------------------
+     Focus loop
+     ------------------------------------------------------------------------ */
+  .loop__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .loop__step {
+    position: relative;
+    padding: clamp(1.4rem, 2.6vw, 2rem);
+    border-right: 1px solid var(--line);
+  }
+
+  .loop__step:last-child {
+    border-right: 0;
+  }
+
+  .loop__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.15rem;
+    border-radius: 50%;
+    background: var(--evergreen-900);
+    color: var(--amber-400);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .loop__step:nth-child(2) .loop__number {
+    background: var(--teal-700);
+    color: #fff;
+  }
+
+  .loop__step:nth-child(3) .loop__number {
+    background: var(--amber-500);
+    color: var(--evergreen-950);
+  }
+
+  .loop__step:nth-child(4) .loop__number {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    box-shadow: inset 0 0 0 1px var(--teal-200);
+  }
+
+  .loop__step h3 {
+    margin-bottom: 0.55rem;
+    font-size: 1.48rem;
+    letter-spacing: -0.022em;
+  }
+
+  .loop__step p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .loop__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .loop__action-note {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------------------
+     Trust
+     ------------------------------------------------------------------------ */
+  .trust__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .trust__copy {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+
+  .trust__copy h2 {
+    margin: 0.9rem 0 1.15rem;
+    font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .trust__copy h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .trust__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.75rem;
+  }
+
+  .trust__docs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .trust__docs a:hover {
+    border-color: var(--teal-400);
+    color: var(--teal-800);
+    transform: translateY(-1px);
+  }
+
+  .trust__docs :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .trust__docs small {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .trust-ledger {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    box-shadow: var(--shadow-md);
+  }
+
+  .trust-ledger__row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 1rem;
+    padding: clamp(1.15rem, 2.2vw, 1.55rem) clamp(1.2rem, 2.6vw, 1.9rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-ledger__row:last-child {
+    border-bottom: 0;
+  }
+
+  .trust-ledger__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .trust-ledger__row:nth-child(2n) .trust-ledger__icon {
+    background: var(--amber-50);
+    color: #966512;
+  }
+
+  .trust-ledger__row h3 {
+    margin: 0.1rem 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .trust-ledger__row p {
+    margin-bottom: 0.45rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .trust-ledger__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    color: var(--teal-700);
+    font-size: 0.82rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .trust-ledger__link::after {
+    content: '→';
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .trust-ledger__link:hover {
+    color: var(--teal-800);
+  }
+
+  .trust-ledger__link:hover::after {
+    transform: translateX(3px);
+  }
+
+  /* ------------------------------------------------------------------------
+     About band
+     ------------------------------------------------------------------------ */
+  .about-band {
+    position: relative;
+  }
+
+  .about-band__inner {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 4rem);
+    padding: clamp(1.6rem, 4vw, 3.2rem);
+    overflow: hidden;
+    border: 1px solid #e6dcc3;
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(28rem 18rem at 4% 12%, rgba(42, 145, 139, 0.16), transparent 64%),
+      radial-gradient(26rem 20rem at 96% 90%, rgba(232, 168, 28, 0.16), transparent 64%),
+      linear-gradient(135deg, #f3f8f6 0%, #fbf7ec 100%);
+  }
+
+  .about-band__art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    min-width: 0;
+  }
+
+  .about-band__bubble {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .about-band__bubble--a {
+    inset: 8% 4% 10% 8%;
+    border: 1px solid rgba(42, 145, 139, 0.22);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .about-band__bubble--b {
+    right: 2%;
+    bottom: 6%;
+    width: 22%;
+    aspect-ratio: 1;
+    background: rgba(42, 145, 139, 0.18);
+  }
+
+  .about-band__art :global(.brand-mark) {
+    position: relative;
+    width: 62%;
+    height: auto;
+  }
+
+  .about-band__copy h2 {
+    margin: 0.7rem 0 0.95rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .about-band__copy h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .about-band__copy > p {
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .about-band__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.35rem;
+  }
+
+  .about-band__sign {
+    color: var(--ink-2);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ------------------------------------------------------------------------
+     Contact
+     ------------------------------------------------------------------------ */
+  .contact {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .contact__copy {
+    padding-top: 0.4rem;
+  }
+
+  .contact__copy h2 {
+    margin: 0.9rem 0 1.1rem;
+    font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .contact__copy h2 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .contact__channels {
+    display: grid;
+    gap: 0.95rem;
+    margin-top: 1.9rem;
+  }
+
+  .contact__channels li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .contact__channel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--teal-700);
+  }
+
+  .contact__channels small {
+    display: block;
+    margin-bottom: 0.14rem;
+    color: var(--muted-soft);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .contact__channels a {
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .contact__channels a:hover {
+    color: var(--teal-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.95rem;
+  }
+
+  .contact__socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+
+  .contact__socials :global(svg) {
+    color: var(--teal-600);
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1040px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: 2rem;
+    }
+
+    .product-feature__float {
+      display: none;
+    }
+
+    .loop__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .loop__step:nth-child(2) {
+      border-right: 0;
+    }
+
+    .loop__step:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero__copy {
+      max-width: 680px;
+    }
+
+    .hero__visual {
+      max-width: 640px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .solutions__head {
+      display: block;
+    }
+
+    .solutions__count {
+      margin-top: -1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .product-feature__visual {
+      padding-bottom: 2.2rem;
+    }
+
+    .product-feature__frame {
+      transform: none;
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .next-row {
+      grid-template-columns: 1fr;
+    }
+
+    .trust__grid,
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trust__copy {
+      position: static;
+    }
+
+    .manifesto__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .manifesto__item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      column-gap: 1rem;
+      align-items: start;
+    }
+
+    .manifesto__icon {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+
+    .manifesto__item h3 {
+      margin-top: 0.2rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-top: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 11vw, 3.5rem);
+    }
+
+    .hero__actions {
+      gap: 0.65rem;
+    }
+
+    .hero__trust {
+      gap: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .about-band__inner {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+
+    .about-band__art {
+      width: 150px;
+      margin-left: -0.5rem;
+    }
+
+    .loop__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .loop__step {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .loop__step:nth-child(3) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .loop__step:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .solutions__count {
+      white-space: normal;
+    }
+
+    .product-feature__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .trust-ledger__row {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+
+    .trust-ledger__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+  }
+</style>

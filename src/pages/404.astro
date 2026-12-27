@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BrandMark from '../components/BrandMark.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/site';
+---
+
+<Layout
+  title="Page not found — Bubble of Thoughts"
+  description="The page you were looking for could not be found. Head back to the Bubble of Thoughts home page or explore IntenZone."
+  path="/404/"
+  noindex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container not-found__inner">
+      <div class="not-found__art" aria-hidden="true">
+        <span class="not-found__bubble not-found__bubble--a"></span>
+        <span class="not-found__bubble not-found__bubble--b"></span>
+        <span class="not-found__bubble not-found__bubble--c"></span>
+        <BrandMark size={118} />
+      </div>
+      <p class="eyebrow">Error 404</p>
+      <h1 id="not-found-title">This bubble <em>popped.</em></h1>
+      <p class="lead">
+        The page you were looking for is not here — it may have moved, or it may never have existed. Let’s get you back to
+        something useful.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary btn--lg" href={withBase('/')}>
+          <Icon name="arrow-right" size={17} />
+          Back to home
+        </a>
+        <a class="btn btn--ghost btn--lg" href={withBase('/solutions/')}>
+          Browse solutions
+        </a>
+      </div>
+      <p class="not-found__links">
+        Looking for IntenZone? <a class="link-inline" href={withBase('/solutions/intenzone/')}>Visit the product page</a>
+        or <a class="link-inline" href={withBase('/contact/')}>tell us what went wrong</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    display: grid;
+    place-items: center;
+    min-height: 70vh;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    text-align: center;
+    overflow: clip;
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 720px;
+  }
+
+  .not-found__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 180px;
+    height: 180px;
+    margin-bottom: 1.5rem;
+  }
+
+  .not-found__art :global(.brand-mark) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .not-found__bubble {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .not-found__bubble--a {
+    inset: 4%;
+    border: 1px solid rgba(42, 145, 139, 0.28);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .not-found__bubble--b {
+    top: 2%;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    background: rgba(42, 145, 139, 0.22);
+  }
+
+  .not-found__bubble--c {
+    bottom: 10%;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    background: var(--amber-400);
+    opacity: 0.8;
+  }
+
+  .not-found h1 {
+    margin: 0.8rem 0 1rem;
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.038em;
+  }
+
+  .not-found h1 em {
+    color: var(--teal-700);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .not-found .lead {
+    max-width: 54ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 1.75rem;
+  }
+
+  .not-found__links {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+</style>

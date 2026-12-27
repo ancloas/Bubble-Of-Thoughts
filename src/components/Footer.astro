@@ -1,0 +1,233 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, withBase } from '../lib/site';
+import { LEGAL_LINKS } from '../data/legal-links';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__glow" aria-hidden="true"></div>
+  <div class="container site-footer__top">
+    <div class="site-footer__brand">
+      <Logo light />
+      <p class="site-footer__blurb">
+        Thoughtful software for everyday problems. Made by a small independent studio in India — starting with IntenZone.
+      </p>
+      <a class="site-footer__email" href={`mailto:${SITE.email}`}>
+        <Icon name="mail" size={17} />
+        {SITE.email}
+      </a>
+      <ul class="site-footer__socials" aria-label="Social links">
+        {
+          SITE.socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label}: ${social.handle} (opens in a new tab)`}
+                title={`${social.label} — ${social.handle}`}
+              >
+                <Icon name={social.icon} size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href={withBase('/solutions/')}>All solutions</a></li>
+        <li><a href={withBase('/solutions/intenzone/')}>IntenZone</a></li>
+        <li><a href={withBase('/about/')}>About us</a></li>
+        <li><a href={withBase('/contact/')}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="IntenZone">
+      <h2>IntenZone</h2>
+      <ul>
+        <li><a href={withBase('/solutions/intenzone/#download')}>Download v1.0.1</a></li>
+        <li><a href={withBase('/solutions/intenzone/#demo')}>See the demo</a></li>
+        <li><a href={withBase('/solutions/intenzone/#whats-new')}>What’s new</a></li>
+        <li><a href={withBase('/solutions/intenzone/#faq')}>FAQ</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href={withBase(LEGAL_LINKS.intenzoneEula.href)}>IntenZone EULA</a></li>
+        <li><a href={withBase(LEGAL_LINKS.intenzonePrivacy.href)}>IntenZone Privacy Notice</a></li>
+        <li><a href={withBase(LEGAL_LINKS.intenzoneTerms.href)}>IntenZone Terms</a></li>
+        <li><a href={withBase('/legal/')}>All legal documents</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {year} Bubble of Thoughts Solutions. All rights reserved.</p>
+    <p class="site-footer__bottom-meta">
+      <a href={withBase(LEGAL_LINKS.websitePrivacy.href)}>Website privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase(LEGAL_LINKS.websiteTerms.href)}>Website terms</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--evergreen-900);
+    color: var(--ink-on-dark-soft);
+  }
+
+  .site-footer__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(38rem 24rem at 92% 0%, rgba(42, 145, 139, 0.24), transparent 62%),
+      radial-gradient(26rem 20rem at 0% 100%, rgba(232, 168, 28, 0.08), transparent 65%);
+  }
+
+  .site-footer__top {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(240px, 1.55fr) repeat(3, minmax(130px, 1fr));
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .site-footer__brand {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.1rem;
+  }
+
+  .site-footer__blurb {
+    max-width: 34ch;
+    color: var(--ink-on-dark-soft);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  .site-footer__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--paper);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .site-footer__email:hover {
+    color: var(--amber-400);
+  }
+
+  .site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-footer__socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-on-dark);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .site-footer__socials a:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .site-footer__col h2 {
+    margin-bottom: 1.1rem;
+    color: var(--ink-on-dark-faint);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__col ul {
+    display: grid;
+    gap: 0.62rem;
+  }
+
+  .site-footer__col a {
+    color: var(--ink-on-dark);
+    font-size: 0.92rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .site-footer__col a:hover {
+    color: var(--amber-400);
+  }
+
+  .site-footer__bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--ink-on-dark-faint);
+    font-size: 0.8rem;
+  }
+
+  .site-footer__bottom-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .site-footer__bottom a {
+    color: var(--ink-on-dark-soft);
+    text-decoration: none;
+  }
+
+  .site-footer__bottom a:hover {
+    color: var(--paper);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer__top {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-footer__top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem 1.5rem;
+    }
+  }
+</style>

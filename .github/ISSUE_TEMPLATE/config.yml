@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Email Bubble of Thoughts
+    url: mailto:bubbleofthoughts@outlook.com
+    about: Prefer email? Write to us directly and a real person will reply.
+  - name: Download IntenZone
+    url: https://bubbleofthoughts.com/solutions/intenzone/
+    about: Get IntenZone 1.0.1 for Windows, see the demo and read the release notes.
+  - name: Read the legal documents
+    url: https://bubbleofthoughts.com/legal/
+    about: IntenZone EULA, Terms, Privacy Notice and the website policies.
