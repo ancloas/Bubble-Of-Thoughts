@@ -1,9 +1,9 @@
 export const SITE = {
   name: 'Bubble of Thoughts',
   legalName: 'Bubble of Thoughts Solutions',
-  tagline: 'Thoughtful software for everyday problems.',
+  tagline: 'Your machine, on your side.',
   description:
-    'Bubble of Thoughts Solutions builds calm, focused software for everyday problems. Meet IntenZone, a local-first focus app for students and anyone with deep work to do.',
+    'Bubble of Thoughts builds software that serves your intention instead of stealing it. Meet IntenZone, a Windows-native focus app that rewards intentional work and makes distraction cost focus coins.',
   defaultUrl: 'https://bubbleofthoughts.com',
   email: 'bubbleofthoughts@outlook.com',
   locale: 'en_IN',

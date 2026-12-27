@@ -11,7 +11,7 @@ const site = Astro.site ?? new URL(SITE.defaultUrl);
 
 const pageTitle = 'Solutions — the Bubble of Thoughts catalogue';
 const pageDescription =
-  'Explore the Bubble of Thoughts Solutions catalogue. IntenZone 1.0.1 for Windows is available now — with more calm, local-first tools on the way.';
+  'Explore the Bubble of Thoughts Solutions catalogue. IntenZone 1.0.1 is available now: a Windows-native focus app that blocks distractions and rewards intentional work with focus coins — with more tools on the way.';
 
 const catalogueJsonLd = {
   '@context': 'https://schema.org',
@@ -37,14 +37,14 @@ const catalogueJsonLd = {
 };
 
 const sharedTraits = [
-  { icon: 'leaf', label: 'Calm by default' },
+  { icon: 'compass', label: 'Serves your intention' },
   { icon: 'shield', label: 'Local-first when possible' },
   { icon: 'file-text', label: 'Plain-language legal' },
   { icon: 'heart', label: 'No dark patterns' },
 ];
 
 const buildCriteria = [
-  'Does it solve a problem we have actually lived with?',
+  'Does it help the machine serve the user’s intention?',
   'Can it be calm, private and genuinely useful?',
   'Can we explain how it works — and where it stops — in plain language?',
 ];
@@ -59,10 +59,11 @@ const buildCriteria = [
     <div class="container cat-hero__inner">
       <div data-reveal>
         <p class="eyebrow">The catalogue</p>
-        <h1 id="cat-title">Solutions built with purpose. <em>More on the way.</em></h1>
+        <h1 id="cat-title">Tools that serve your intention. <em>More on the way.</em></h1>
         <p class="lead">
-          We build small, focused tools for everyday problems — the kind we keep running into ourselves. Each one starts
-          with a real friction and ships only when it is calm, useful and honest about its limits.
+          We build software that helps you use your machine on purpose — to do the work you chose, not the work the feed
+          chose for you. Each solution starts with a real friction and ships only when it is calm, useful and honest about
+          its limits.
         </p>
         <div class="cat-hero__meta">
           <span class="pill pill--teal"><span class="pill__dot"></span> 01 available now</span>
@@ -129,8 +130,8 @@ const buildCriteria = [
           <p class="cat-feature__desc">{INTENZONE.summary}</p>
 
           <ul class="cat-feature__points">
-            <li><Icon name="check" size={17} /> Intention-first sessions, zones and clear policies</li>
-            <li><Icon name="check" size={17} /> Earn credits for focused work and spend them on leisure</li>
+            <li><Icon name="check" size={17} /> Intention-first sessions, zones and clear rules</li>
+            <li><Icon name="check" size={17} /> Distractions stay blocked until you pay with focus coins</li>
             <li><Icon name="check" size={17} /> Local-first analysis with no account and no telemetry</li>
           </ul>
 
@@ -165,19 +166,20 @@ const buildCriteria = [
         eyebrow="On the workbench"
         center
         id="workbench-title"
-        lead="We would rather ship one tool that earns its place than announce five that never arrive. When the next solution is ready, it will show up here."
+        lead="We would rather ship one tool that earns its place than announce five that never arrive. The next step is bigger: a system that remembers your projects, priorities and where you left off."
       >
-        More solutions are <em>taking shape.</em>
+        The bigger picture is <em>taking shape.</em>
       </SectionHeading>
 
       <div class="workbench__grid">
         <article class="workbench__card" data-reveal>
           <span class="workbench__icon"><Icon name="sparkles" size={22} /></span>
           <p class="workbench__status"><span class="workbench__pulse"></span> In the workshop</p>
-          <h3>The next Bubble of Thoughts tool</h3>
+          <h3>A machine that remembers where you left off</h3>
           <p>
-            We are shaping the next solution now. It will join the catalogue only when it is ready to be used — not
-            before. No countdown timers, no hype.
+            We are working toward a system that proactively serves your intention — remembering your projects, priorities
+            and state, helping you continue, and keeping distractions at arm’s length. It will join the catalogue only when
+            it is ready to be used — not before. No countdown timers, no hype.
           </p>
         </article>
 
@@ -202,8 +204,8 @@ const buildCriteria = [
           <p class="workbench__status">Your idea could be next</p>
           <h3>What should we solve?</h3>
           <p>
-            Tell us about a daily friction you wish software handled better. The best suggestions are specific, small and
-            annoyingly persistent.
+            Tell us what pulls you away from your work, or what would help you pick up where you left off. The best
+            suggestions are specific, small and annoyingly persistent.
           </p>
           <a class="link-arrow" href={withBase('/contact/?topic=suggest')}>Suggest a solution</a>
         </article>

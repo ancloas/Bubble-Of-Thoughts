@@ -7,7 +7,7 @@ import { SITE, canonicalUrl, withBase } from '../lib/site';
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 const pageTitle = 'About — the people and principles behind Bubble of Thoughts';
 const pageDescription =
-  'Bubble of Thoughts began in 2023 as a blog about everyday problems. Today it is a small independent software studio in India, building calm, honest tools like IntenZone.';
+  'Bubble of Thoughts is a small independent software studio building tools that serve your intention instead of stealing it — starting with IntenZone for Windows.';
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -26,9 +26,9 @@ const aboutJsonLd = {
 
 const principles = [
   {
-    icon: 'leaf',
-    title: 'Calm is a feature',
-    text: 'We design for the moment you stop using the app and get on with your day. No infinite feeds, no guilt loops, no red badges begging to be clicked.',
+    icon: 'compass',
+    title: 'Your intention comes first',
+    text: 'A computer should remember what you are trying to do — your projects, priorities and where you left off — and help you continue. Not pull you into a feed.',
   },
   {
     icon: 'shield',
@@ -36,9 +36,9 @@ const principles = [
     text: 'Local storage first. No accounts unless a product truly needs them. No telemetry dressed up as “improving your experience”.',
   },
   {
-    icon: 'compass',
-    title: 'Honest about limits',
-    text: 'Every tool can do some things and not others. We put the limits in the product page and the legal documents, not in a footnote.',
+    icon: 'leaf',
+    title: 'Calm is a feature',
+    text: 'We design for the moment you stop using the app and get on with your day. No infinite feeds, no guilt loops, no red badges begging to be clicked.',
   },
   {
     icon: 'sparkles',
@@ -78,9 +78,9 @@ const buildSteps = [
     <div class="container about-hero__inner">
       <div data-reveal>
         <p class="eyebrow">About Bubble of Thoughts</p>
-        <h1 id="about-title">A small studio with a simple belief: <em>software should leave you better off.</em></h1>
+        <h1 id="about-title">A small studio with a simple belief: <em>your machine should serve your intention.</em></h1>
         <p class="lead">
-          We build calm, focused tools for everyday problems — and we try to be unusually straightforward about how they
+          We build tools that help you use your computer on purpose — and try to be unusually straightforward about how they
           work, what they cost and where their limits are.
         </p>
       </div>
@@ -97,15 +97,22 @@ const buildSteps = [
     <div class="container story__grid">
       <div class="story__copy" data-reveal>
         <p class="eyebrow">Our story</p>
-        <h2 id="story-title">From a blog about everyday problems <em>to tools that help with them.</em></h2>
+        <h2 id="story-title">From a blog about everyday problems <em>to tools that serve your intention.</em></h2>
         <p>
           Bubble of Thoughts began in 2023 as a place to think in public: small essays and stick-figure notes about
           everyday life, work, focus and the things that quietly get in the way.
         </p>
         <p>
           Over time, some of those problems looked less like something to write about and more like something to build.
-          Focus was the first. IntenZone started as a simple question — what if the app that helps you concentrate also
-          made sure your breaks felt earned, not stolen?
+          Attention came first. Our machines are extraordinary tools, but they are also collections of programs and files —
+          and the loudest ones are engineered to tug at our reward pathways. Open a laptop to work and the next hour can
+          disappear into a feed.
+        </p>
+        <p>
+          IntenZone is our first answer: a Windows-native app that blocks the distractions and makes focus pay. The larger
+          goal is a system that proactively serves the user — remembering projects, priorities and where you left off,
+          helping you continue while keeping you on track. A future where the machine serves your intention, not takes you
+          away from it.
         </p>
         <p>
           Today Bubble of Thoughts is a small independent software studio. The blog’s habit of explaining things plainly
@@ -121,9 +128,9 @@ const buildSteps = [
         </div>
         <blockquote>
           <p>
-            “I started Bubble of Thoughts to share what I learn and figure things out in public. Building IntenZone
-            reminded me that the most useful software is the kind that helps you get on with your life. That is what this
-            studio is for.”
+            “I started Bubble of Thoughts to share what I learn and figure things out in public. The more I build, the
+            clearer it gets: our attention is being designed away from us. I want to make machines that serve our
+            intentions instead — and IntenZone is the first step.”
           </p>
         </blockquote>
         <div class="founder-card__person">

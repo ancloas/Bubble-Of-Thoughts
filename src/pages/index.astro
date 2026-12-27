@@ -16,7 +16,7 @@ const trustRows = [
   {
     icon: 'shield',
     title: 'Your data stays on your device',
-    text: 'IntenZone keeps your zones, intentions, credits and history in one folder on your PC. No account and no cloud sync.',
+    text: 'IntenZone keeps your zones, intentions, focus coins and history in one folder on your PC. No account and no cloud sync.',
     linkLabel: 'Read the Privacy Notice',
     href: withBase(LEGAL_LINKS.intenzonePrivacy.href),
   },
@@ -52,9 +52,9 @@ const trustRows = [
 
 const manifesto = [
   {
-    icon: 'leaf',
-    title: 'Calm by default',
-    text: 'No infinite feeds and no dark patterns. We design for the moment you close the app and get on with your day.',
+    icon: 'compass',
+    title: 'Serving your intention',
+    text: 'A computer should remember what you are trying to do — your projects, priorities and where you left off — and help you continue. Not pull you into a feed.',
   },
   {
     icon: 'eye-off',
@@ -62,15 +62,15 @@ const manifesto = [
     text: 'We prefer local storage, no accounts and no telemetry. When something has to leave your device, we say so in plain words.',
   },
   {
-    icon: 'compass',
-    title: 'Honest about limits',
-    text: 'We tell you what a tool can and cannot do — including when it is not a parental control, a security boundary or a cure-all.',
+    icon: 'leaf',
+    title: 'Calm by design',
+    text: 'We design for the moment you close the app and get back to your life. No infinite feeds, no dark patterns, no tricks that treat your attention as inventory.',
   },
 ];
 ---
 
 <Layout
-  title="Bubble of Thoughts Solutions — Thoughtful software for everyday problems"
+  title="Bubble of Thoughts — Your machine, on your side"
   description={SITE.description}
   path="/"
 >
@@ -82,11 +82,11 @@ const manifesto = [
     <div class="container hero__grid">
       <div class="hero__copy" data-reveal>
         <p class="eyebrow">Bubble of Thoughts Solutions</p>
-        <h1 id="hero-title">We turn everyday problems into <em>thoughtful software.</em></h1>
+        <h1 id="hero-title">Your machine should serve your intention. <em>Not steal it.</em></h1>
         <p class="lead hero__lead">
-          Small, focused tools that respect your attention, your data and your time. Our first release is
-          <strong>IntenZone</strong> — a Windows app built for students and anyone with deep work to do: focus, earn credits,
-          and enjoy leisure without the guilt.
+          Bubble of Thoughts builds tools that help you use your computer on purpose. Our first release is
+          <strong>IntenZone</strong> — a Windows-native focus app that turns your reward pathway into an ally: distractions are
+          blocked while you work, and entertainment unlocks only with focus coins you earn.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href={withBase('/solutions/intenzone/#download')}>
@@ -121,8 +121,8 @@ const manifesto = [
       <div class="manifesto__head" data-reveal>
         <p class="eyebrow eyebrow--light">Why we build</p>
         <h2 id="manifesto-title">
-          Most software wants more of your attention.
-          <em>We’d rather give yours back.</em>
+          Most software pulls you away from your intention.
+          <em>We build software that serves it.</em>
         </h2>
       </div>
 
@@ -177,7 +177,7 @@ const manifesto = [
           </div>
           <div class="product-feature__float product-feature__float--one" aria-hidden="true">
             <span class="product-feature__float-icon"><Icon name="coins" size={18} /></span>
-            <span><strong>+1 credit</strong><small>per focused minute</small></span>
+            <span><strong>+1 focus coin</strong><small>per focused minute</small></span>
           </div>
           <div class="product-feature__float product-feature__float--two" aria-hidden="true">
             <span class="product-feature__float-icon product-feature__float-icon--amber"><Icon name="eye-off" size={18} /></span>
@@ -204,9 +204,9 @@ const manifesto = [
           <p class="product-feature__desc">{INTENZONE.summary}</p>
 
           <ul class="product-feature__points">
-            <li><Icon name="check" size={17} /> Intention-first sessions with zones and clear policies</li>
-            <li><Icon name="check" size={17} /> A calm HUD with live focus and credit progress</li>
-            <li><Icon name="check" size={17} /> Guilt-free leisure paid for with credits you earned</li>
+            <li><Icon name="check" size={17} /> Intention-first sessions with zones and clear rules</li>
+            <li><Icon name="check" size={17} /> Distracting sites and apps blocked while you focus</li>
+            <li><Icon name="check" size={17} /> Entertainment unlocked only with focus coins you earn</li>
             <li><Icon name="check" size={17} /> Local-first insights — no account, no telemetry</li>
           </ul>
 
@@ -235,10 +235,10 @@ const manifesto = [
           <p class="next-card__badge"><span class="next-card__pulse"></span> On the workbench</p>
           <h3>More solutions are taking shape.</h3>
           <p>
-            The catalogue is built to grow. New tools will appear here as they are ready — with the same care and the same
-            plain-spoken privacy.
+            Next, we are working toward a system that remembers your projects, priorities and where you left off — and helps
+            you continue while keeping distractions out of the way. New tools will appear here as they are ready.
           </p>
-          <a class="link-arrow" href={withBase('/solutions/')}>See what’s in the catalogue</a>
+          <a class="link-arrow" href={withBase('/solutions/')}>See what we’re working toward</a>
         </article>
 
         <article class="next-card next-card--amber" data-reveal style="--reveal-delay: 90ms">
@@ -262,9 +262,9 @@ const manifesto = [
         eyebrow="Inside IntenZone"
         center
         id="loop-title"
-        lead="No surveillance. No shame spirals. Just a simple bargain with yourself: name the work, hold the line, earn the break."
+        lead="Your apps and feeds are engineered to tug at your reward pathway. IntenZone flips the loop: the work you choose earns focus coins, and the distractions you chose cost them."
       >
-        A fair bargain <em>with yourself.</em>
+        Distractions have a price. <em>Focus pays it.</em>
       </SectionHeading>
 
       <ol class="loop__grid">
@@ -355,8 +355,9 @@ const manifesto = [
           <p class="eyebrow">Behind the bubbles</p>
           <h2 id="about-title">Started as a blog. <em>Now a small software studio.</em></h2>
           <p>
-            Bubble of Thoughts began in 2023 as a place to think in public about everyday problems. Today we turn some of
-            those problems into tools — starting with IntenZone. The belief is the same: share what we learn, build useful
+            Bubble of Thoughts began in 2023 as a place to think in public about everyday problems. Today we build tools that
+            help people use their machines on purpose — starting with IntenZone, and working toward a system that remembers
+            your projects, priorities and where you left off. The belief is the same: share what we learn, build useful
             things, and figure it out in the open.
           </p>
           <div class="about-band__foot">

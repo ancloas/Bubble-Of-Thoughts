@@ -169,7 +169,7 @@ test.describe('Navigation and catalogue', () => {
     await expect(label).toHaveText('Focus HUD');
     await showcase.getByRole('button', { name: 'Show Leisure' }).click();
     await expect(label).toHaveText('Leisure');
-    await expect(showcase.locator('[data-hero-caption]')).toHaveText('Spend credits on a real break.');
+    await expect(showcase.locator('[data-hero-caption]')).toHaveText('Spend focus coins on a real break.');
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('data-playing', 'false');
@@ -266,7 +266,7 @@ test.describe('IntenZone product page', () => {
 
     const stage = gallery.locator('.gallery__caption');
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('01');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Stay with the work.');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('See where your attention goes.');
 
     await gallery.locator('.gallery__stage').getByRole('button', { name: 'Next screen' }).click();
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('02');
@@ -287,7 +287,7 @@ test.describe('IntenZone product page', () => {
 
     await gallery.getByRole('tab', { name: /Leisure:/ }).click();
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('04');
-    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Spend credits on a real break.');
+    await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Spend focus coins on a real break.');
     await expect(gallery.getByRole('tab', { name: /Leisure:/ })).toHaveAttribute('aria-selected', 'true');
 
     await gallery.getByRole('tab', { name: /Leisure:/ }).press('ArrowRight');
@@ -315,7 +315,7 @@ test.describe('IntenZone product page', () => {
 
     await gallery.getByRole('button', { name: 'Open larger view' }).click();
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-gallery-title]')).toHaveText('Stay with the work.');
+    await expect(dialog.locator('[data-gallery-title]')).toHaveText('See where your attention goes.');
     await expect(dialog.locator('.gallery-dialog__image.is-active')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
 

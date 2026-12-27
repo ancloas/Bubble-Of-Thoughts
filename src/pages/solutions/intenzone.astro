@@ -20,7 +20,7 @@ import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
 
 const pageTitle = 'IntenZone 1.0.1 — Focus, earn, unlock';
 const pageDescription =
-  'Download IntenZone 1.0.1 for Windows 10 and 11. An intent-based focus app that blocks distractions, earns you credits for focused work, and unlocks guilt-free leisure. Free for personal use.';
+  'Download IntenZone 1.0.1 for Windows 10 and 11. A Windows-native focus app that blocks distracting sites and apps, rewards intentional work with focus coins, and lets you pay for entertainment with them. Free for personal use.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
 
 const site = Astro.site ?? new URL(SITE.defaultUrl);
@@ -91,7 +91,7 @@ const softwareJsonLd = {
           </div>
         </div>
 
-        <p class="product-hero__tagline">Focus with intention. <em>Earn your breaks.</em></p>
+        <p class="product-hero__tagline">Focus on what matters. <em>Earn your entertainment.</em></p>
         <p class="lead product-hero__lead">{INTENZONE.shortDescription}</p>
 
         <div class="product-hero__actions">
@@ -176,7 +176,7 @@ const softwareJsonLd = {
 
       <p class="demo__note">
         <Icon name="info" size={16} />
-        Screens show a sample student profile with demo data. Your own zones, credits and history stay on your device.
+        Screens show a sample student profile with demo data. Your own zones, focus coins and history stay on your device.
       </p>
     </div>
   </section>
@@ -258,11 +258,11 @@ const softwareJsonLd = {
   <section class="section steps" id="how-it-works" aria-labelledby="steps-title">
     <div class="container">
       <SectionHeading
-        eyebrow="How it works"
+        eyebrow="How the loop works"
         id="steps-title"
-        lead="IntenZone is built around one loop. It should feel like a fair trade, not a punishment."
+        lead="IntenZone puts your reward pathway on your side. Staying with your work earns focus coins; drifting costs you the entertainment those coins unlock."
       >
-        A fair bargain <em>with yourself.</em>
+        Distractions have a price. <em>Focus pays it.</em>
       </SectionHeading>
 
       <ol class="steps__grid">
@@ -279,12 +279,12 @@ const softwareJsonLd = {
 
       <div class="rates" data-reveal>
         <div class="rates__item">
-          <strong>1 credit</strong>
+          <strong>1 focus coin</strong>
           <span>earned per focused minute</span>
         </div>
         <div class="rates__item">
-          <strong>2 credits</strong>
-          <span>per minute of leisure</span>
+          <strong>2 focus coins</strong>
+          <span>per minute of entertainment</span>
         </div>
         <div class="rates__item">
           <strong>2 minutes</strong>
@@ -292,7 +292,7 @@ const softwareJsonLd = {
         </div>
         <p class="rates__note">
           <Icon name="info" size={16} />
-          Credits are stored locally, have no monetary value, and cannot be bought, sold or transferred.
+          Focus coins (shown as credits in the app) are stored locally, have no monetary value, and cannot be bought, sold or transferred.
         </p>
       </div>
     </div>
@@ -307,9 +307,9 @@ const softwareJsonLd = {
         eyebrow="What’s inside"
         id="features-title"
         center
-        lead="Everything you need to do focused work and enjoy a break without the fog — with nothing you have to fight against."
+        lead="Everything you need to stay with your work, earn your focus coins and enjoy a break you paid for with attention — with nothing you have to fight against."
       >
-        Small details. <em>Calm by default.</em>
+        Built for focus. <em>Calm by default.</em>
       </SectionHeading>
 
       <div class="features__grid">

@@ -25,6 +25,18 @@ The IntenZone download links point at the official GitHub release asset:
 - Installer: `Intenzone_v1.0.1.exe` (80,384,947 bytes)
 - SHA-256: `f62da6e9f006587af745fafdacad29cfcf86a9b6f0f001fc00d3c10cd5515198`
 
+## Messaging
+
+The copy is built around one belief, stated in the owner's words: **the machine should serve your intention, not take you away from it.**
+
+- **Brand line:** “Your machine, on your side.”
+- **The problem:** apps and websites are engineered to tug at our reward pathways. People open a laptop to work and lose the next hour to a feed; their systems are scattered piles of programs and files that do not remember what they were trying to do.
+- **The bigger vision:** a system that proactively serves the user — remembering projects, priorities and state, helping them continue where they left off, and keeping them focused so they can use their machine to enhance their capabilities.
+- **IntenZone one-liner:** a Windows-native focus app that blocks distracting websites and apps during a focus session, rewards intentional work with **focus coins** (one coin per focused minute), and lets you access entertainment only by paying for it with those coins (two coins per minute), after which blocking returns.
+- **Naming note:** the app's UI and legal documents call the currency “credits”; marketing copy calls them **focus coins** and notes once that the app shows them as credits.
+
+When editing copy, avoid “hold the line” / “holding the line” phrasing and avoid promising that IntenZone is a parental control or security boundary.
+
 ## Tech stack
 
 - **Astro 7** (static output, content collections for legal documents, `astro:assets` for responsive WebP screenshots)
