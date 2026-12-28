@@ -24,7 +24,7 @@ const pageTitle = 'IntenZone 1.0.1 — Work on what matters';
 const pageDescription =
   'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks distracting sites and apps so you can do what you intent to — and enjoy your entertainment as if you have earned it. Free for personal use.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
-const heroStill = INTENZONE_FEATURED_SCREEN;
+const recapStill = INTENZONE_SCREENS.find((screen) => screen.id === 'before') ?? INTENZONE_FEATURED_SCREEN;
 
 const site = Astro.site ?? new URL(SITE.defaultUrl);
 const softwareJsonLd = {
@@ -119,29 +119,27 @@ const softwareJsonLd = {
         </p>
       </div>
 
-      <div class="product-hero__visual" data-reveal style="--reveal-delay: 110ms">
+      <div class="product-hero__visual" id="story" data-reveal style="--reveal-delay: 110ms">
         <div class="tour-frame">
           <div class="tour-frame__top">
-            <span class="tour-frame__label"><Icon name="sparkles" size={13} /> Inside IntenZone</span>
-            <span class="tour-frame__time">v{INTENZONE.version} · demo profile Alex</span>
+            <span class="tour-frame__label"><Icon name="play" size={13} /> IntenZone story</span>
+            <span class="tour-frame__time">{INTENZONE.storyGifSeconds} seconds · loops automatically</span>
           </div>
           <div class="tour-frame__media">
-            <Image
-              src={heroStill.image}
-              alt={heroStill.alt}
-              widths={[640, 960, 1200]}
-              sizes="(max-width: 980px) 92vw, 620px"
+            <img
+              src={withBase(INTENZONE.storyGifPath)}
+              alt={INTENZONE.storyGifAlt}
+              width={INTENZONE.storyGifWidth}
+              height={INTENZONE.storyGifHeight}
               loading="eager"
               fetchpriority="high"
-              class="tour-frame__still"
+              decoding="async"
+              class="tour-frame__gif"
             />
           </div>
           <div class="tour-frame__bottom">
-            <span>A 25-minute study session, from intention to earned break.</span>
-            <a class="tour-frame__link" href="#before-after">
-              <Icon name="play" size={12} />
-              Watch the 68s story
-            </a>
+            <span>Exam tomorrow → The pull → Guarding → Focus → Earned break</span>
+            <span class="tour-frame__tag">Official story</span>
           </div>
         </div>
       </div>
@@ -232,29 +230,32 @@ const softwareJsonLd = {
       <div class="before-after__visual" data-reveal style="--reveal-delay: 100ms">
         <div class="ba-frame">
           <div class="ba-frame__top">
-            <span class="ba-frame__label"><Icon name="play" size={13} /> Story demo</span>
-            <span class="ba-frame__time">{INTENZONE.storyGifSeconds} seconds · loops</span>
+            <span class="ba-frame__label"><Icon name="play" size={13} /> Story recap</span>
+            <span class="ba-frame__time">Full story plays at the top ↑</span>
           </div>
           <div class="ba-frame__media">
-            <img
-              src={withBase(INTENZONE.storyGifPath)}
-              alt={INTENZONE.storyGifAlt}
-              width={INTENZONE.storyGifWidth}
-              height={INTENZONE.storyGifHeight}
+            <Image
+              src={recapStill.image}
+              alt={recapStill.alt}
+              widths={[640, 960, 1200]}
+              sizes="(max-width: 900px) 94vw, 640px"
               loading="lazy"
-              decoding="async"
-              class="ba-frame__gif"
+              class="ba-frame__still"
             />
           </div>
           <div class="ba-frame__bottom">
             <span>Before → Guarding → Focus → Earned break</span>
-            <span class="ba-frame__tag">Official promo</span>
+            <a class="ba-frame__link" href="#story">
+              <Icon name="arrow-up-right" size={13} />
+              Watch at the top
+            </a>
           </div>
         </div>
         <p class="before-after__note">
           <Icon name="info" size={15} />
-          Official story demo with demo profile Alex. IntenZone’s screens and block page are real; the distracting feeds and
-          mock browser are illustrative, and the numbers are sample data.
+          The {INTENZONE.storyGifSeconds}-second story loops automatically at the top of this page with demo profile Alex.
+          IntenZone’s screens and block page are real; the distracting feeds and mock browser are illustrative, and the
+          numbers are sample data.
         </p>
       </div>
     </div>
@@ -812,7 +813,7 @@ const softwareJsonLd = {
     background: var(--evergreen-900);
   }
 
-  .tour-frame__still {
+  .tour-frame__gif {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
@@ -824,30 +825,6 @@ const softwareJsonLd = {
     padding-top: 0.7rem;
     padding-bottom: 0.25rem;
     font-size: 0.7rem;
-  }
-
-  .tour-frame__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex: none;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--teal-200);
-    border-radius: 999px;
-    background: var(--teal-50);
-    color: var(--teal-800);
-    font-size: 0.68rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
-  }
-
-  .tour-frame__link:hover {
-    border-color: var(--teal-400);
-    background: var(--teal-100);
-    transform: translateY(-1px);
   }
 
   .tour-frame__tag {
@@ -1111,11 +1088,35 @@ const softwareJsonLd = {
     background: var(--evergreen-900);
   }
 
-  .ba-frame__gif {
+  .ba-frame__still {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+
+  .ba-frame__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--teal-200);
+    border-radius: 999px;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .ba-frame__link:hover {
+    border-color: var(--teal-400);
+    background: var(--teal-100);
+    transform: translateY(-1px);
   }
 
   .ba-frame__bottom {
@@ -2136,10 +2137,6 @@ const softwareJsonLd = {
       display: none;
     }
 
-    .tour-frame__link {
-      margin-left: auto;
-    }
-
     .tour-frame__time {
       font-size: 0.68rem;
     }
@@ -2182,7 +2179,16 @@ const softwareJsonLd = {
     }
 
     .ba-frame__bottom {
+      padding-top: 0.55rem;
+      font-size: 0.66rem;
+    }
+
+    .ba-frame__bottom > span:first-child {
       display: none;
+    }
+
+    .ba-frame__link {
+      margin-left: auto;
     }
   }
 

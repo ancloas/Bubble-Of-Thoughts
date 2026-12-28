@@ -256,10 +256,22 @@ test.describe('IntenZone product page', () => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
 
     await expect(page.getByRole('heading', { level: 1, name: 'IntenZone' })).toBeVisible();
-    await expect(page.getByRole('img', { name: /IntenZone Focus HUD showing 25:08/ })).toBeVisible();
-    await expect(page.locator('.tour-frame__still')).toHaveCount(1);
-    await expect(page.locator('.tour-frame__still')).toHaveAttribute('src', /07-in-focus/);
-    await expect(page.getByRole('link', { name: /Watch the 68s story/ })).toHaveAttribute('href', '#before-after');
+
+    // The story GIF sits at the top of the product page and loads eagerly so it
+    // starts looping as soon as the page opens.
+    const story = page.locator('.product-hero .tour-frame__gif');
+    await expect(story).toHaveCount(1);
+    await expect(story).toHaveAttribute('src', /\/demos\/intenzone-story-v3\.gif$/);
+    await expect(story).toHaveAttribute('width', '1200');
+    await expect(story).toHaveAttribute('height', '675');
+    await expect(story).toHaveAttribute('loading', 'eager');
+    await expect(page.locator('.tour-frame__top')).toContainText('IntenZone story');
+    await expect(page.locator('.tour-frame__top')).toContainText('68 seconds · loops automatically');
+    await expect
+      .poll(async () => story.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
+        timeout: 15000,
+      })
+      .toBe(true);
 
     const downloadLinks = page.locator('a[href*="Intenzone_v1.0.1.exe"]');
     expect(await downloadLinks.count()).toBeGreaterThanOrEqual(3);
@@ -277,8 +289,20 @@ test.describe('IntenZone product page', () => {
     expect(downloadHref).toBe(DOWNLOAD_URL);
   });
 
-  test('before & after section shows the official IntenZone story GIF', async ({ page }) => {
+  test('story GIF plays at the top in a loop and the before & after section recaps it', async ({ page }) => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
+
+    // Only one copy of the 6.8 MB story GIF is embedded, at the top of the page.
+    const storyGif = page.locator('img[src*="intenzone-story-v3.gif"]');
+    await expect(storyGif).toHaveCount(1);
+    await expect(page.locator('.product-hero .tour-frame__gif')).toHaveCount(1);
+    await expect(storyGif).toHaveAttribute('alt', /IntenZone story demo/);
+    await expect
+      .poll(async () => storyGif.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
+        timeout: 15000,
+      })
+      .toBe(true);
+
     const section = page.locator('#before-after');
     await section.scrollIntoViewIfNeeded();
 
@@ -288,21 +312,14 @@ test.describe('IntenZone product page', () => {
     await expect(section).toContainText('After the work · earned leisure');
     await expect(section).toContainText('youtube.com is blocked');
     await expect(section).toContainText('Exam tomorrow. 9:00 PM.');
+    await expect(section).toContainText('The 68-second story loops automatically at the top of this page');
 
-    const gif = section.locator('img[src*="intenzone-story-v3.gif"]');
-    await expect(gif).toHaveCount(1);
-    await expect(gif).toHaveAttribute('src', /\/demos\/intenzone-story-v3\.gif$/);
-    await expect(gif).toHaveAttribute('alt', /IntenZone story demo/);
-    await expect(gif).toHaveAttribute('width', '1200');
-    await expect(gif).toHaveAttribute('height', '675');
-    await expect
-      .poll(async () => gif.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
-        timeout: 15000,
-      })
-      .toBe(true);
-
-    // The section identifies the supplied promo asset and its demo profile.
-    await expect(section).toContainText('Official story demo with demo profile Alex');
+    // The recap uses a still, not a second autoplaying copy of the GIF.
+    const recap = section.locator('img.ba-frame__still');
+    await expect(recap).toHaveCount(1);
+    await expect(recap).toHaveAttribute('alt', /Before IntenZone: a YouTube-style feed/);
+    await expect(section.locator('img[src*=".gif"]')).toHaveCount(0);
+    await expect(section.getByRole('link', { name: /Watch at the top/ })).toHaveAttribute('href', '#story');
   });
 
   test('demo gallery browses the 11 official stills with buttons, thumbnails and keyboard', async ({ page }) => {
