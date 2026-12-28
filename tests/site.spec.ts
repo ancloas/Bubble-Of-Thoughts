@@ -536,11 +536,25 @@ test.describe('Legal pages', () => {
     }
   });
 
-  test('privacy notice explains the local certificate and update traffic', async ({ page }) => {
+  test('public legal pages explain what users need without exposing internal infrastructure', async ({ page }) => {
+    const privateTerms = /127\.5\.5\.5|onrender\.com|check_update|Ed25519|HTTPS POST|every 6 hours|8 seconds|PowerShell helper|hidden recovery helper|IntenZoneDnsRepair|server\.crt/i;
+
     await page.goto('/legal/privacy/', { waitUntil: 'networkidle' });
-    await expect(page.locator('.prose')).toContainText('IntenzoneCA');
-    await expect(page.locator('.prose')).toContainText('autoupdate-server-intenzone.onrender.com');
-    await expect(page.locator('.prose')).toContainText('127.5.5.5');
+    const privacy = page.locator('.prose');
+    await expect(privacy).toContainText('IntenzoneCA');
+    await expect(privacy).toContainText('Update checks');
+    await expect(privacy).toContainText('bubbleofthoughts@proton.me');
+    await expect(privacy).not.toContainText(privateTerms);
     await expect(page.getByRole('navigation', { name: 'Legal documents' })).toBeVisible();
+
+    await page.goto('/legal/eula/', { waitUntil: 'networkidle' });
+    const eula = page.locator('.prose');
+    await expect(eula).toContainText('IntenzoneCA');
+    await expect(eula).toContainText('Network settings');
+    await expect(eula).not.toContainText(privateTerms);
+    await expect(eula).not.toContainText(/Task Scheduler (entry|task) named/i);
+
+    await page.goto('/legal/', { waitUntil: 'networkidle' });
+    await expect(page.locator('main')).toContainText('without the technical setup detail');
   });
 });

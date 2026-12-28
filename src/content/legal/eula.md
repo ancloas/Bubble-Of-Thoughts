@@ -33,39 +33,39 @@ f) use the Software to build a similar or competing product or service.
 
 ## 3. Intellectual property
 
-Intenzone, including its source code, design, algorithms, gamification system, credit mechanism, user interface, graphics and underlying concepts, remains the exclusive intellectual property of Bubble Of Thoughts.
+Intenzone, including its source code, design, algorithms, gamification system, focus-coin mechanism, user interface, graphics and underlying concepts, remains the exclusive intellectual property of Bubble Of Thoughts.
 
 Nothing in this Agreement transfers any intellectual property rights to you. You acquire only the limited right to use the Software as stated here.
 
 ## 4. System-level behaviour — please read
 
-This section describes what the Software does to the device it runs on. It is not buried in a general disclaimer, because these behaviours are the whole point of the product and you are entitled to know about them before you install it.
+This section describes what the Software does on the device it runs on. These behaviours are central to how IntenZone works, and you should know about them before you install it.
 
-a) Administrator privileges. The Software requires and requests elevated (administrator) rights on Windows in order to change system network settings. It cannot enforce anything without them.
+a) Administrator privileges. The Software requires administrator rights on Windows to apply its blocking and change network settings on your PC. It cannot block distractions without them.
 
-b) Domain Name System changes. While the Software is running, it directs your machine's DNS resolution through a local resolver operated by the Software. This affects all applications on the device, not only web browsers. The Software is considered running even when its window is hidden in the system tray and when it was started automatically at sign-in.
+b) Network settings. While the Software is running, it manages how your PC resolves website addresses so that the sites you chose to block cannot open. This affects all apps on the device, not only web browsers. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. On a normal quit, it restores your original DNS settings.
 
-c) Local root certificate authority. The Software generates a private root certificate authority and installs it into the Windows trusted root store so that blocked pages can be redirected to a local page. This means the Software is technically capable of intercepting any local HTTPS traffic. It is designed only to redirect domains you have chosen to block, and it performs no interception, logging or analysis of traffic to any other domain.
+c) Local certificate. The Software installs a local certificate called "IntenzoneCA" so that blocked websites show a clear IntenZone page instead of a browser error. The certificate is generated on your PC and is used only for that purpose. It does not allow the Licensor to see or collect your browsing. You can remove it at any time as described in section 4(g).
 
-d) Background running, system tray and cleanup. Closing the main window with the X button hides the window to the Windows notification area (system tray); it does not quit the Software. While hidden, the Software keeps running in the background, including its local DNS resolver, blocking, and local activity recording described in the Privacy Notice. To actually stop the Software, use "Quit IntenZone" from the tray menu (or decline the first-run consent screen). On a normal quit, the Software restores your original DNS configuration. While it is running, it also keeps your original DNS server configured as a secondary server so that ordinary internet access remains available if the process is terminated involuntarily. While the Software is running, it also starts a hidden recovery helper process and creates a temporary per-user Windows Task Scheduler logon task named "IntenZoneDnsRepair". If the Software is terminated involuntarily (for example, by Task Manager, a power loss or a system crash), the helper restores stale DNS after an unexpected exit, or the repair task restores it at the next sign-in; the repair task is normally removed on a clean quit.
+d) Background running and recovery. Closing the main window with the X button hides the Software to the Windows notification area (system tray); it does not quit the Software. To stop it, use "Quit IntenZone" from the tray menu. If the Software closes unexpectedly — for example, after a crash or power loss — a small built-in recovery helper restores your original network settings when it next runs. On a normal quit, your original DNS settings are restored.
 
-e) Auto-start at sign-in. The Software can optionally start automatically when you sign in to Windows. This is off by default and is enabled only through the "Start IntenZone at sign-in" toggle in the app. When enabled, the Software creates a per-user Windows Task Scheduler logon task named "IntenZone" and starts with elevated privileges at sign-in. Turning the toggle off deletes that task. You can also remove the "IntenZone" task directly in Windows Task Scheduler.
+e) Auto-start at sign-in. The Software can optionally start automatically when you sign in to Windows. This is off by default and is turned on only through the "Start IntenZone at sign-in" toggle in the app. Turning the toggle off removes the auto-start entry.
 
-f) Updates and network access. After you accept these documents, the Software periodically checks for updates by sending its current version over HTTPS to its update service at https://autoupdate-server-intenzone.onrender.com/check_update. The response contains version metadata, a signed manifest and release notes, which are shown to you before any update is installed. If you choose to update, the Software downloads the update executable from the official GitHub release host, verifies its digital signature and SHA-256 hash, and runs a local PowerShell helper that replaces the executable in place once the app exits. The update check sends only the current version; it does not send your name, activity history, zones, intentions or other personal data. Like any HTTPS request, the update service and GitHub receive your IP address and standard request metadata. See the Privacy Notice for details. No update is installed without your action.
+f) Updates. The Software periodically checks whether a newer version is available. The check sends only the app's current version; it does not send your name, activity history, zones, intentions or other personal data. If you choose to update, the update is downloaded from the official GitHub release and verified before it is installed. As with any internet request, the update service and GitHub receive standard connection information such as your IP address. No update is installed without your action. See the Privacy Notice for details.
 
-g) Uninstalling. Removing the Software does not automatically remove the local root certificate from the Windows trusted root store or enabled Task Scheduler entries. See the documentation for how to remove the certificate named "IntenzoneCA" and any remaining "IntenZone" or "IntenZoneDnsRepair" task.
+g) Uninstalling. Removing the Software does not automatically remove the local IntenzoneCA certificate or any auto-start entry. The Privacy Notice explains how to remove both.
 
 ## 5. Privacy
 
-Intenzone operates primarily on your local machine. It does not collect or store telemetry or analytics and does not transmit your personal data to external servers. The only outbound network activity is the update check and optional update download described in section 4(f) and the Privacy Notice; the update check sends only the current app version. See the Privacy Notice for the full description.
+IntenZone runs on your local machine. It does not collect or store telemetry or analytics and does not send your personal data to us. The only internet connections are the update check and optional update download described in section 4(f) and the Privacy Notice; the update check sends only the current app version. See the Privacy Notice for the full description.
 
-All data — focus sessions, credit balance, zones, blocked domains, onboarding preferences and activity history — is stored locally at:
+All data — focus sessions, focus-coin balance (shown as credits in the app), zones, blocked domains, onboarding preferences and activity history — is stored locally at:
 
 ```text
 C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\
 ```
 
-You may delete that folder at any time to remove all application data. If you enabled auto-start, also turn it off in the app (or delete the "IntenZone" task in Task Scheduler), and remove the "IntenzoneCA" certificate if desired.
+You may delete that folder at any time to remove all application data. If you enabled auto-start, also turn it off in the app, and remove the "IntenzoneCA" certificate if desired.
 
 The Software will not introduce a new category of off-device data transmission without updating this Agreement and the Privacy Notice and asking for your acceptance where required.
 
@@ -83,7 +83,7 @@ THE LICENSOR'S TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFT
 
 ## 8. Termination
 
-This licence is effective until terminated. It terminates automatically if you fail to comply with any term of this Agreement. On termination you must destroy all copies of the Software in your possession, and you should remove the local root certificate described in section 4(c) and any auto-start task described in section 4(e).
+This licence is effective until terminated. It terminates automatically if you fail to comply with any term of this Agreement. On termination you must destroy all copies of the Software in your possession, and you should remove the local certificate and any auto-start entry described in section 4.
 
 ## 9. Governing law
 
@@ -96,5 +96,4 @@ This Agreement, together with the Terms and Conditions and the Privacy Notice, i
 ## Version history
 
 - **v1.0** · 2026-11-09 — First published version.
-
-- **v1.1** · 2026-12-25 — Disclose background/tray running, optional auto-start at sign-in, update checks and in-place updates, the original-DNS secondary safety fallback, and the temporary DNS recovery helper/task.
+- **v1.1** · 2026-12-25 — Clarified background running, optional auto-start, update checks and network-settings recovery.

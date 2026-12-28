@@ -268,7 +268,7 @@ export const INTENZONE_TRUST_POINTS = [
   {
     icon: 'lock',
     title: 'Verified updates',
-    text: 'Signed manifest and SHA-256 checked before install.',
+    text: 'Every update is verified before it installs.',
   },
 ];
 
@@ -277,8 +277,8 @@ export const INTENZONE_WHATS_NEW = [
     title: 'Security',
     icon: 'shield',
     items: [
-      'Updates are verified with a signed release manifest and SHA-256 fingerprint before installation.',
-      'Privileged DNS, certificate and update state moved to admin-only storage, with a backed-up certificate authority rotation.',
+      'Updates are verified before they are installed.',
+      'Under-the-hood hardening to keep IntenZone’s system changes protected.',
     ],
   },
   {
@@ -318,7 +318,7 @@ export const INTENZONE_INSTALL_NOTES = [
   {
     icon: 'key',
     title: 'Administrator access is required',
-    text: 'IntenZone needs elevated rights to run its local DNS resolver and redirect blocked pages. Use it on a device you own or are authorised to manage.',
+    text: 'IntenZone needs administrator rights to apply its blocking and change network settings on your PC. Use it on a device you own or are authorised to manage.',
   },
   {
     icon: 'shield',
@@ -332,8 +332,8 @@ export const INTENZONE_INSTALL_NOTES = [
   },
   {
     icon: 'refresh',
-    title: 'No Git or OpenSSL needed',
-    text: 'Certificates are generated with the bundled cryptography library. If you used an older release that asked for Git, you no longer need it.',
+    title: 'No extra tools needed',
+    text: 'IntenZone 1.0.1 handles setup on its own. You do not need Git, OpenSSL or anything else installed first.',
   },
   {
     icon: 'trash',
@@ -352,8 +352,8 @@ export const INTENZONE_FAQS = [
     a: 'No. IntenZone records the domain or app that holds the foreground, plus how long it held it, in a local folder on your PC. It never sends that history to us. There is no telemetry or analytics. The only outbound traffic is an update check that sends the current app version, and an optional download from GitHub if you choose to update.',
   },
   {
-    q: 'Why does IntenZone need Administrator access and change DNS?',
-    a: 'Blocking is enforced through a local DNS resolver, which needs administrator rights and a change to your network adapter’s DNS settings. IntenZone also installs a private local root certificate called IntenzoneCA so blocked pages can show a local redirect page. EULA section 4 and the Privacy Notice explain exactly what changes and how to undo it.',
+    q: 'Why does IntenZone need Administrator access and change my network settings?',
+    a: 'IntenZone applies its blocking through your PC’s network settings, which requires administrator rights while it is running. It also installs a local certificate called IntenzoneCA so blocked sites show a clear IntenZone screen instead of a browser error. Both changes are reversible; the EULA and Privacy Notice explain how to undo them.',
   },
   {
     q: 'Will it work on macOS, Linux or my phone?',
@@ -373,29 +373,29 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'How do I uninstall IntenZone completely?',
-    a: 'Quit IntenZone from the tray menu. Delete Intenzone_v1.0.1.exe and the folder C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\. Remove the IntenzoneCA certificate from Trusted Root Certification Authorities, turn off any IntenZone scheduled task, and set IPv4 and IPv6 DNS back to automatic. Full steps are in the Privacy Notice and README.',
+    a: 'Quit IntenZone from the tray menu. Delete Intenzone_v1.0.1.exe and the folder C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\. Remove the IntenzoneCA certificate from Trusted Root Certification Authorities, turn off any IntenZone auto-start entry, and set IPv4 and IPv6 DNS back to automatic. Full steps are in the Privacy Notice.',
   },
 ];
 
 export const INTENZONE_SYSTEM_CHANGES = [
   {
     icon: 'globe',
-    title: 'A local DNS resolver',
-    text: 'While IntenZone runs, DNS resolution goes through a resolver on your own machine. This affects all apps on the device, not just browsers.',
+    title: 'Network settings while IntenZone runs',
+    text: 'While IntenZone is running, it manages website access on your PC so the sites you chose to block cannot open. This applies to apps across the device, not only your browser. On a normal quit, your original DNS settings are restored.',
   },
   {
     icon: 'lock',
-    title: 'A local root certificate',
-    text: 'IntenzoneCA is generated on your PC and added to the Windows trusted root store so blocked pages can show a local page without a browser warning.',
+    title: 'A local certificate (IntenzoneCA)',
+    text: 'IntenZone installs a certificate generated on your PC so blocked sites show a clear IntenZone page instead of a browser error. It is used only for that purpose, and you can remove it at any time — the Privacy Notice shows how.',
   },
   {
     icon: 'key',
-    title: 'Administrator privileges',
-    text: 'Elevated rights are required to change network settings. IntenZone cannot enforce blocking without them.',
+    title: 'Administrator access while it runs',
+    text: 'Windows administrator rights are required to apply these settings. IntenZone cannot block distractions without them.',
   },
   {
     icon: 'refresh',
     title: 'Optional auto-start and recovery',
-    text: '“Start IntenZone at sign-in” is off by default. A temporary DNS repair task helps restore your original DNS after a crash or power loss.',
+    text: '“Start IntenZone at sign-in” is off by default. If IntenZone closes unexpectedly, a built-in helper restores your original network settings when it next runs.',
   },
 ];
