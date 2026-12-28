@@ -568,9 +568,9 @@ test.describe('Legal pages', () => {
   test('all IntenZone documents are reachable and show version metadata', async ({ page }) => {
     await page.goto('/legal/', { waitUntil: 'networkidle' });
     for (const [name, version] of [
-      ['End User License Agreement', '1.2'],
-      ['Terms and Conditions', '1.2'],
-      ['Privacy Notice', '1.3'],
+      ['End User License Agreement', '1.3'],
+      ['Terms and Conditions', '1.3'],
+      ['Privacy Notice', '1.4'],
     ] as const) {
       const card = page.locator('.legal-card', { hasText: name }).first();
       await expect(card).toContainText(`Version ${version}`);
@@ -587,7 +587,7 @@ test.describe('Legal pages', () => {
 
     await page.goto('/legal/privacy/', { waitUntil: 'networkidle' });
     const privacy = page.locator('.prose');
-    await expect(privacy).toContainText('IntenzoneCA');
+    await expect(privacy).toContainText('Local proxy');
     await expect(privacy).toContainText('Update checks');
     await expect(privacy).toContainText('Anonymous usage statistics');
     await expect(privacy).toContainText('bubbleofthoughts@proton.me');
@@ -596,8 +596,8 @@ test.describe('Legal pages', () => {
 
     await page.goto('/legal/eula/', { waitUntil: 'networkidle' });
     const eula = page.locator('.prose');
-    await expect(eula).toContainText('IntenzoneCA');
-    await expect(eula).toContainText('Network settings');
+    await expect(eula).toContainText('System proxy changes');
+    await expect(eula).toContainText('No TLS interception');
     await expect(eula).not.toContainText(privateTerms);
     await expect(eula).not.toContainText(/Task Scheduler (entry|task) named/i);
 

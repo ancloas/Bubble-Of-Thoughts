@@ -3,8 +3,8 @@ title: "IntenZone Privacy Notice"
 shortTitle: "Privacy Notice"
 description: "What IntenZone stores on your device, what anonymous usage statistics it sends, and when it connects to the internet."
 product: "IntenZone"
-version: "1.3"
-effective: "2026-12-28"
+version: "1.4"
+effective: "2026-12-29"
 order: 3
 ---
 ## Short version
@@ -29,9 +29,9 @@ C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\
 - an activity log: the domain of the page in the foreground window, or the name of the foreground application, together with how long it held the foreground. This is recorded whether or not a session is running, and whether the window is visible or hidden in the system tray — see section 2;
 - the version of each legal document you accepted, and when you accepted it;
 - a random installation ID and a small local queue of unsent anonymous usage events (see section 3);
-- app files needed for local blocking, logs, and update files.
+- app files needed for local blocking, including a temporary backup of your original proxy settings while blocking is active, logs, and update files.
 
-If you turn on "Start IntenZone at sign-in", Windows remembers that choice so IntenZone can start when you sign in. Turning the toggle off removes it. If IntenZone closes unexpectedly, a small built-in recovery helper restores your original network settings when it next runs.
+If you turn on "Start IntenZone at sign-in", Windows remembers that choice so IntenZone can start when you sign in. Turning the toggle off removes it. If IntenZone closes unexpectedly, a small built-in recovery helper restores your original proxy settings when it next runs.
 
 None of your personal user data (name, intentions, zones, activity history, covers or settings) leaves your device. There is no sync, no cloud backup and no account system. Only the anonymous usage events described in section 3 leave your device.
 
@@ -49,9 +49,13 @@ What changed in version 1.2: clarified that recording continues while the window
 
 What changed in version 1.3: added optional anonymous usage statistics (default on, switchable off during onboarding and in Profile → Privacy). No personal data, intentions, zones, domains or browsing history are included.
 
+What changed in version 1.4: replaced the local DNS/certificate redirect setup with a loopback filtering proxy that uses the Windows per-user system proxy, asks permission before replacing an existing proxy, and restores it on close.
+
 ## 3. When IntenZone connects to the internet
 
 IntenZone does not send your personal data, activity history, zones, intentions or focus history to us. It has no advertising and no third-party analytics.
+
+**Local proxy.** While blocking is active, IntenZone runs a local HTTP/HTTPS filtering proxy bound only to 127.0.0.1 and temporarily points your Windows per-user system proxy at it. The proxy checks only the destination hostname against your block list and either rejects the connection or passes allowed traffic through unchanged. It does not decrypt TLS, inspect page content, or keep a browsing log. It does not change your adapter DNS settings and does not ask you to turn off browser Secure DNS. If you already have a system proxy or automatic configuration (PAC), IntenZone asks your permission first, saves your settings, and restores them exactly when it closes. If you decline, your settings are left untouched and website blocking is unavailable.
 
 **Update checks.** IntenZone periodically checks whether a newer version is available. That check sends only the app's current version to the update service. If you choose to update, the update is downloaded from the official GitHub release and verified before it is installed. No update is installed without your action.
 
@@ -59,20 +63,17 @@ IntenZone does not send your personal data, activity history, zones, intentions 
 
 As with any internet request, the update service, GitHub and the telemetry host receive standard connection information such as your IP address. They do not receive your name, activity history, zones, intentions or other personal data. None of this traffic is used for advertising or profiling.
 
-## 4. The local certificate
+## 4. No certificate interception
 
-To show a clear IntenZone page when a site is blocked — instead of a browser error — IntenZone installs a local certificate called "IntenzoneCA" on your PC. This is a real change to your system's trust settings, and you should know about it:
+This version of IntenZone does not generate or install a root certificate and does not decrypt HTTPS traffic. The local proxy reads only the destination hostname so it can apply your block list; allowed connections stay encrypted end to end.
 
-- it is generated on your PC; its private key never leaves your device;
-- it is used only to show IntenZone's block page for the sites you chose to block;
-- it does not let us see your browsing, because no browsing traffic is sent to us;
-- you can remove it at any time: open "Manage computer certificates" → Trusted Root Certification Authorities → Certificates, and delete "IntenzoneCA".
+If an older version installed a local certificate called "IntenzoneCA", this version removes only that certificate during upgrade. You can also check or remove it manually under "Manage computer certificates" → Trusted Root Certification Authorities → Certificates.
 
 ## 5. Data you can delete
 
 You can clear the activity log from the Analysis screen, without leaving the app: the button under the activity list deletes the recorded domains and durations for the period currently on screen. It cannot be undone, and no copy is kept. Your focus coins, intentions and session records are not touched by it.
 
-Deleting the AppData folder named in section 1 removes everything IntenZone has stored there, permanently, including the records the Analysis screen keeps. It does not remove the IntenzoneCA certificate from the Windows trusted root store or any IntenZone auto-start entry; remove those separately as described in sections 1 and 4. There is no copy anywhere else, and therefore no backup. If you want to keep your history, copy the folder before deleting it.
+Deleting the AppData folder named in section 1 removes everything IntenZone has stored there, permanently, including the records the Analysis screen keeps. It does not remove any IntenZone auto-start or temporary proxy-recovery entry; remove those separately as described in section 1. There is no copy anywhere else, and therefore no backup. If you want to keep your history, copy the folder before deleting it.
 
 ## 6. Children
 
@@ -93,3 +94,4 @@ Email: bubbleofthoughts@proton.me
 - **v1.1** · 2026-11-19 — Activity log extended to record foreground domains and applications outside sessions too.
 - **v1.2** · 2026-12-25 — Clarified background and sign-in recording, listed onboarding preferences and app files, and described update checks.
 - **v1.3** · 2026-12-28 — Added minimal anonymous usage statistics (default on, switchable off in onboarding and Profile → Privacy).
+- **v1.4** · 2026-12-29 — Replaced DNS/certificate redirect blocking with a loopback filtering proxy and temporary per-user system proxy settings, with permission and exact restore.

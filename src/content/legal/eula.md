@@ -3,8 +3,8 @@ title: "IntenZone End User License Agreement (EULA)"
 shortTitle: "End User License Agreement"
 description: "The licence terms for installing and using IntenZone, including the system-level changes it makes."
 product: "IntenZone"
-version: "1.2"
-effective: "2026-12-28"
+version: "1.3"
+effective: "2026-12-29"
 order: 1
 ---
 PLEASE READ THIS AGREEMENT CAREFULLY BEFORE USING INTENZONE.
@@ -41,19 +41,19 @@ Nothing in this Agreement transfers any intellectual property rights to you. You
 
 This section describes what the Software does on the device it runs on. These behaviours are central to how IntenZone works, and you should know about them before you install it.
 
-a) Administrator privileges. The Software requires administrator rights on Windows to apply its blocking and change network settings on your PC. It cannot block distractions without them.
+a) Administrator privileges. The Software requires administrator rights on Windows for system-level blocking preparation, legacy cleanup and update staging. It cannot block distractions without them.
 
-b) Network settings. While the Software is running, it manages how your PC resolves website addresses so that the sites you chose to block cannot open. This affects all apps on the device, not only web browsers. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. On a normal quit, it restores your original network settings.
+b) System proxy changes. While blocking is active, the Software runs a local HTTP/HTTPS filtering proxy bound to loopback (127.0.0.1) and temporarily sets your Windows per-user system proxy to that local address. This affects applications that use the Windows system proxy, including major web browsers. It does not change your adapter DNS settings and does not ask you to turn off browser Secure DNS. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. If you already have an active system proxy or automatic configuration (PAC), the Software asks your permission first, saves your original settings, and restores them exactly when it closes. If you decline, your settings are left untouched and website blocking is unavailable.
 
-c) Local certificate. The Software installs a local certificate called "IntenzoneCA" so that blocked websites show a clear IntenZone page instead of a browser error. The certificate is generated on your PC and is used only for that purpose. It does not allow the Licensor to see or collect your browsing. You can remove it at any time as described in section 4(g).
+c) No TLS interception. The Software does not install a local certificate and does not decrypt HTTPS traffic. The local proxy reads only the destination hostname to apply your block list; allowed connections stay encrypted. If an older version installed an "IntenzoneCA" certificate, this version removes only that certificate during upgrade.
 
-d) Background running and recovery. Closing the main window with the X button hides the Software to the Windows notification area (system tray); it does not quit the Software. To stop it, use "Quit IntenZone" from the tray menu. If the Software closes unexpectedly — for example, after a crash or power loss — a small built-in recovery helper restores your original network settings when it next runs. On a normal quit, your original network settings are restored.
+d) Background running and recovery. Closing the main window with the X button hides the Software to the Windows notification area (system tray); it does not quit the Software. To stop it, use "Quit IntenZone" from the tray menu. If the Software closes unexpectedly — for example, after a crash or power loss — a small built-in recovery helper restores your original proxy settings when it next runs. On a normal quit, your original proxy settings are restored before the local proxy stops. Settings changed by you or a VPN while the Software runs are not overwritten.
 
 e) Auto-start at sign-in. The Software can optionally start automatically when you sign in to Windows. This is off by default and is turned on only through the "Start IntenZone at sign-in" toggle in the app. Turning the toggle off removes the auto-start entry.
 
 f) Updates. The Software periodically checks whether a newer version is available. The check sends only the app's current version; it does not send your name, activity history, zones, intentions or other personal data. If you choose to update, the update is downloaded from the official GitHub release and verified before it is installed. As with any internet request, the update service and GitHub receive standard connection information such as your IP address. No update is installed without your action. See the Privacy Notice for details.
 
-g) Uninstalling. Removing the Software does not automatically remove the local IntenzoneCA certificate or any auto-start entry. The Privacy Notice explains how to remove both.
+g) Uninstalling. Removing the Software does not automatically remove any auto-start or temporary proxy-recovery entry. The Privacy Notice explains how to remove them and any legacy IntenzoneCA certificate from an older version.
 
 ## 5. Privacy
 
@@ -65,7 +65,7 @@ All data — focus sessions, focus-coin balance (shown as credits in the app), z
 C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\
 ```
 
-You may delete that folder at any time to remove all application data. If you enabled auto-start, also turn it off in the app, and remove the "IntenzoneCA" certificate if desired.
+You may delete that folder at any time to remove all application data. If you enabled auto-start, also turn it off in the app, and remove any legacy "IntenzoneCA" certificate if an older version installed one.
 
 The Software will not introduce a new category of off-device data transmission without updating this Agreement and the Privacy Notice and asking for your acceptance where required.
 
@@ -83,7 +83,7 @@ THE LICENSOR'S TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFT
 
 ## 8. Termination
 
-This licence is effective until terminated. It terminates automatically if you fail to comply with any term of this Agreement. On termination you must destroy all copies of the Software in your possession, and you should remove the local certificate and any auto-start entry described in section 4.
+This licence is effective until terminated. It terminates automatically if you fail to comply with any term of this Agreement. On termination you must destroy all copies of the Software in your possession, and you should remove any auto-start or temporary proxy-recovery entry described in section 4 and any legacy local certificate from an older version.
 
 ## 9. Governing law
 
@@ -98,3 +98,4 @@ This Agreement, together with the Terms and Conditions and the Privacy Notice, i
 - **v1.0** · 2026-11-09 — First published version.
 - **v1.1** · 2026-12-25 — Clarified background running, optional auto-start, update checks and network-settings recovery.
 - **v1.2** · 2026-12-28 — Disclosed minimal anonymous usage statistics, default on and switchable off during onboarding or in Profile → Privacy.
+- **v1.3** · 2026-12-29 — Replaced DNS/certificate changes with a loopback filtering proxy using the Windows per-user system proxy, including permission and exact restore for existing proxies.

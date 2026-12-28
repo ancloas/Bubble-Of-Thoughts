@@ -3,8 +3,8 @@ title: "IntenZone Terms and Conditions of Use"
 shortTitle: "Terms and Conditions"
 description: "The rules for using IntenZone, including eligibility, responsibilities and the credit system."
 product: "IntenZone"
-version: "1.2"
-effective: "2026-12-28"
+version: "1.3"
+effective: "2026-12-29"
 order: 2
 ---
 These Terms and Conditions supplement the End User License Agreement (EULA). Where the two documents differ, the EULA governs the use of the software and these Terms govern your conduct as a user.
@@ -33,7 +33,7 @@ a) You are responsible for keeping your own administrator credentials secure. On
 
 b) You are responsible for the accuracy of the configuration you create.
 
-c) Where you install Intenzone on a shared or managed device, it is your responsibility to ensure you have the authority to make the system-level changes described in EULA section 4, including any optional auto-start task you enable.
+c) Where you install Intenzone on a shared or managed device, it is your responsibility to ensure you have the authority to make the system-level changes described in EULA section 4, including temporary per-user system proxy changes and any optional auto-start task you enable.
 
 d) You agree not to use Intenzone to interfere with any device or network you are not authorised to modify.
 
@@ -87,3 +87,4 @@ The EULA, these Terms and the Privacy Notice together form the entire agreement 
 
 - **v1.1** · 2026-12-25 — Reference the disclosed update traffic and optional auto-start in the privacy and system-change sections.
 - **v1.2** · 2026-12-28 — Reference minimal anonymous usage statistics and the onboarding/Profile opt-out.
+- **v1.3** · 2026-12-29 — Reference temporary per-user system proxy changes and proxy-recovery entries in the system-change clauses.

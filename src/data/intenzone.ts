@@ -307,7 +307,7 @@ export const INTENZONE_WHATS_NEW = [
     icon: 'eye-off',
     items: [
       'No changes to how your data is stored or what is collected.',
-      'The Privacy Notice (v1.2) and EULA (v1.1) explain update checks, background running and the local certificate in plain language.',
+      'The Privacy Notice (v1.4) and EULA (v1.3) explain update checks, background running and the temporary local proxy in plain language.',
     ],
   },
 ];
@@ -321,7 +321,7 @@ export const INTENZONE_INSTALL_NOTES = [
   {
     icon: 'key',
     title: 'Administrator access is required',
-    text: 'IntenZone needs administrator rights to apply its blocking and change network settings on your PC. Use it on a device you own or are authorised to manage.',
+    text: 'IntenZone needs administrator rights for system-level preparation, legacy cleanup and update staging. While blocking is active, it temporarily uses the per-user Windows system proxy and restores your original proxy settings when it closes. Use it on a device you own or are authorised to manage.',
   },
   {
     icon: 'shield',
@@ -340,8 +340,8 @@ export const INTENZONE_INSTALL_NOTES = [
   },
   {
     icon: 'trash',
-    title: 'Uninstall is manual — and documented',
-    text: 'Quit IntenZone, delete the app and its local data folder, remove the IntenzoneCA certificate, and reset your network settings to automatic. The Privacy Notice walks through each step.',
+    title: 'Uninstall is manual - and documented',
+    text: 'Quit IntenZone, delete the app and its local data folder, and remove any IntenZone auto-start or temporary proxy-recovery entry. The Privacy Notice walks through each step.',
   },
 ];
 
@@ -355,8 +355,8 @@ export const INTENZONE_FAQS = [
     a: 'No. IntenZone records the domain or app that holds the foreground, plus how long it held it, in a local folder on your PC. It never sends that history to us. There is no advertising and no third-party analytics. By default IntenZone sends minimal anonymous usage statistics (a random install ID, app version, active days, focus session start/end and explicit tray quits), which you can switch off during onboarding or in Profile → Privacy. The only other outbound traffic is an update check that sends the current app version, and an optional download from GitHub if you choose to update.',
   },
   {
-    q: 'Why does IntenZone need Administrator access and change my network settings?',
-    a: 'IntenZone applies its blocking through your PC’s network settings, which requires administrator rights while it is running. It also installs a local certificate called IntenzoneCA so blocked sites show a clear IntenZone screen instead of a browser error. Both changes are reversible; the EULA and Privacy Notice explain how to undo them.',
+    q: 'Why does IntenZone need Administrator access and change my system proxy?',
+    a: 'While blocking is active, IntenZone runs a local filtering proxy on 127.0.0.1 and temporarily points the Windows per-user system proxy at it. It does not change adapter DNS settings, does not ask you to turn off browser Secure DNS, and does not decrypt HTTPS traffic. If you already have a system proxy or PAC, it asks permission and restores your exact settings when it closes.',
   },
   {
     q: 'Will it work on macOS, Linux or my phone?',
@@ -376,20 +376,20 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'How do I uninstall IntenZone completely?',
-    a: 'Quit IntenZone from the tray menu. Delete the app and its local data folder, remove the IntenzoneCA certificate, turn off any IntenZone auto-start entry, and reset your network settings to automatic. Full steps are in the Privacy Notice.',
+    a: 'Quit IntenZone from the tray menu. Delete the app and its local data folder, turn off any IntenZone auto-start entry, and remove any temporary IntenZone proxy-recovery entry. If an older version installed the IntenzoneCA certificate, remove that too. Full steps are in the Privacy Notice.',
   },
 ];
 
 export const INTENZONE_SYSTEM_CHANGES = [
   {
     icon: 'globe',
-    title: 'Network settings while IntenZone runs',
-    text: 'While IntenZone is running, it manages website access on your PC so the sites you chose to block cannot open. This applies to apps across the device, not only your browser. On a normal quit, your original network settings are restored.',
+    title: 'Temporary system proxy while IntenZone runs',
+    text: 'While blocking is active, IntenZone runs a local filtering proxy on 127.0.0.1 and temporarily sets the Windows per-user system proxy to it. It checks destination hostnames against your block list and tunnels allowed sites without decrypting HTTPS. Your original proxy settings are restored when IntenZone closes.',
   },
   {
     icon: 'lock',
-    title: 'A local certificate (IntenzoneCA)',
-    text: 'IntenZone installs a certificate generated on your PC so blocked sites show a clear IntenZone page instead of a browser error. It is used only for that purpose, and you can remove it at any time — the Privacy Notice shows how.',
+    title: 'No certificate interception',
+    text: 'IntenZone does not install a root certificate or decrypt HTTPS traffic. Browser Secure DNS stays enabled. Blocked HTTPS sites show the browser error page.',
   },
   {
     icon: 'key',
@@ -399,6 +399,6 @@ export const INTENZONE_SYSTEM_CHANGES = [
   {
     icon: 'refresh',
     title: 'Optional auto-start and recovery',
-    text: '“Start IntenZone at sign-in” is off by default. If IntenZone closes unexpectedly, a built-in helper restores your original network settings when it next runs.',
+    text: '“Start IntenZone at sign-in” is off by default. If IntenZone closes unexpectedly, a built-in helper restores your original proxy settings when it next runs.',
   },
 ];
