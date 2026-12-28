@@ -3,8 +3,8 @@ title: "IntenZone Terms and Conditions of Use"
 shortTitle: "Terms and Conditions"
 description: "The rules for using IntenZone, including eligibility, responsibilities and the credit system."
 product: "IntenZone"
-version: "1.1"
-effective: "2026-12-25"
+version: "1.2"
+effective: "2026-12-28"
 order: 2
 ---
 These Terms and Conditions supplement the End User License Agreement (EULA). Where the two documents differ, the EULA governs the use of the software and these Terms govern your conduct as a user.
@@ -57,7 +57,7 @@ c) Updates are offered at your choice. When you choose to install one, the Softw
 
 ## 7. Privacy
 
-The Software operates locally and includes no telemetry, advertising, or analytics. Its only outbound network activity is the update check and optional update download described in EULA section 4(f) and the Privacy Notice; the update check sends only the current app version. See EULA section 5 and the Privacy Notice. Any future feature that would transmit personal data off your device will be opt-in, described plainly, and disabled unless you turn it on.
+The Software operates locally and includes no advertising and no third-party analytics. By default it sends minimal anonymous usage statistics described in EULA section 5 and the Privacy Notice; you can switch this off during onboarding or at any time in Profile → Privacy. Its only other outbound network activity is the update check and optional update download described in EULA section 4(f); the update check sends only the current app version. See EULA section 5 and the Privacy Notice. Any future feature that would transmit personal data off your device will be opt-in, described plainly, and disabled unless you turn it on.
 
 ## 8. The credit system
 
@@ -86,3 +86,4 @@ The EULA, these Terms and the Privacy Notice together form the entire agreement 
 - **v1.0** · 2026-11-09 — First published version.
 
 - **v1.1** · 2026-12-25 — Reference the disclosed update traffic and optional auto-start in the privacy and system-change sections.
+- **v1.2** · 2026-12-28 — Reference minimal anonymous usage statistics and the onboarding/Profile opt-out.

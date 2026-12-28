@@ -3,8 +3,8 @@ title: "IntenZone End User License Agreement (EULA)"
 shortTitle: "End User License Agreement"
 description: "The licence terms for installing and using IntenZone, including the system-level changes it makes."
 product: "IntenZone"
-version: "1.1"
-effective: "2026-12-25"
+version: "1.2"
+effective: "2026-12-28"
 order: 1
 ---
 PLEASE READ THIS AGREEMENT CAREFULLY BEFORE USING INTENZONE.
@@ -43,11 +43,11 @@ This section describes what the Software does on the device it runs on. These be
 
 a) Administrator privileges. The Software requires administrator rights on Windows to apply its blocking and change network settings on your PC. It cannot block distractions without them.
 
-b) Network settings. While the Software is running, it manages how your PC resolves website addresses so that the sites you chose to block cannot open. This affects all apps on the device, not only web browsers. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. On a normal quit, it restores your original DNS settings.
+b) Network settings. While the Software is running, it manages how your PC resolves website addresses so that the sites you chose to block cannot open. This affects all apps on the device, not only web browsers. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. On a normal quit, it restores your original network settings.
 
 c) Local certificate. The Software installs a local certificate called "IntenzoneCA" so that blocked websites show a clear IntenZone page instead of a browser error. The certificate is generated on your PC and is used only for that purpose. It does not allow the Licensor to see or collect your browsing. You can remove it at any time as described in section 4(g).
 
-d) Background running and recovery. Closing the main window with the X button hides the Software to the Windows notification area (system tray); it does not quit the Software. To stop it, use "Quit IntenZone" from the tray menu. If the Software closes unexpectedly — for example, after a crash or power loss — a small built-in recovery helper restores your original network settings when it next runs. On a normal quit, your original DNS settings are restored.
+d) Background running and recovery. Closing the main window with the X button hides the Software to the Windows notification area (system tray); it does not quit the Software. To stop it, use "Quit IntenZone" from the tray menu. If the Software closes unexpectedly — for example, after a crash or power loss — a small built-in recovery helper restores your original network settings when it next runs. On a normal quit, your original network settings are restored.
 
 e) Auto-start at sign-in. The Software can optionally start automatically when you sign in to Windows. This is off by default and is turned on only through the "Start IntenZone at sign-in" toggle in the app. Turning the toggle off removes the auto-start entry.
 
@@ -57,7 +57,7 @@ g) Uninstalling. Removing the Software does not automatically remove the local I
 
 ## 5. Privacy
 
-IntenZone runs on your local machine. It does not collect or store telemetry or analytics and does not send your personal data to us. The only internet connections are the update check and optional update download described in section 4(f) and the Privacy Notice; the update check sends only the current app version. See the Privacy Notice for the full description.
+IntenZone runs on your local machine and does not collect or sell your personal data. By default it sends minimal anonymous usage statistics described in the Privacy Notice: a random installation ID, app version, install and daily-active events, focus session start/end with duration and end reason, and explicit system-tray quit count. No names, intentions, zones, blocked or allowed domains, browsing history, window titles or hardware identifiers are included. You can switch this off during onboarding or at any time in Profile → Privacy. The only other internet connections are the update check and optional update download described in section 4(f) and the Privacy Notice; the update check sends only the current app version. See the Privacy Notice for the full description.
 
 All data — focus sessions, focus-coin balance (shown as credits in the app), zones, blocked domains, onboarding preferences and activity history — is stored locally at:
 
@@ -97,3 +97,4 @@ This Agreement, together with the Terms and Conditions and the Privacy Notice, i
 
 - **v1.0** · 2026-11-09 — First published version.
 - **v1.1** · 2026-12-25 — Clarified background running, optional auto-start, update checks and network-settings recovery.
+- **v1.2** · 2026-12-28 — Disclosed minimal anonymous usage statistics, default on and switchable off during onboarding or in Profile → Privacy.

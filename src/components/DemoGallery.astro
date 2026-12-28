@@ -31,8 +31,9 @@ const total = String(screens.length).padStart(2, '0');
             <Image
               src={screen.image}
               alt={screen.alt}
-              widths={[640, 960, 1280]}
-              sizes="(max-width: 900px) 94vw, 1060px"
+              widths={[640, 960, 1280, 1600, 1920]}
+              sizes="(max-width: 900px) 94vw, 1120px"
+              quality={92}
               loading="eager"
               class="gallery__image"
             />
@@ -80,11 +81,12 @@ const total = String(screens.length).padStart(2, '0');
           aria-label={`${screen.label}: ${screen.caption}`}
         >
           <span class="gallery__thumb-frame">
-            <img
-              src={screen.image.src}
+            <Image
+              src={screen.image}
               alt=""
-              width={screen.image.width}
-              height={screen.image.height}
+              widths={[240, 360, 480]}
+              sizes="(max-width: 700px) 150px, 190px"
+              quality={88}
               loading="lazy"
               decoding="async"
             />
@@ -280,7 +282,7 @@ const total = String(screens.length).padStart(2, '0');
 
   .gallery__stage {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background:
       radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
@@ -291,7 +293,7 @@ const total = String(screens.length).padStart(2, '0');
     position: absolute;
     inset: 0;
     margin: 0;
-    padding: clamp(0.5rem, 1.4vw, 1rem);
+    padding: clamp(0.35rem, 0.9vw, 0.65rem);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -487,7 +489,7 @@ const total = String(screens.length).padStart(2, '0');
 
   .gallery__thumb-frame {
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: calc(var(--radius-sm) - 5px);
     background: #edf3f1;

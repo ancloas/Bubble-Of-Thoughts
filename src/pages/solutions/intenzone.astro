@@ -43,8 +43,8 @@ const softwareJsonLd = {
   dateModified: INTENZONE.releaseUpdated,
   license: canonicalUrl(withBase(LEGAL_LINKS.intenzoneEula.href), site),
   privacyPolicy: canonicalUrl(withBase(LEGAL_LINKS.intenzonePrivacy.href), site),
-  image: canonicalUrl(INTENZONE.storyGifPath, site),
-  screenshot: canonicalUrl(INTENZONE.storyGifPath, site),
+  image: canonicalUrl(INTENZONE.storyWebpPath, site),
+  screenshot: canonicalUrl(INTENZONE.storyWebpPath, site),
   featureList: INTENZONE_FEATURES.map((feature) => feature.title),
   offers: {
     '@type': 'Offer',
@@ -123,19 +123,28 @@ const softwareJsonLd = {
         <div class="tour-frame">
           <div class="tour-frame__top">
             <span class="tour-frame__label"><Icon name="play" size={13} /> IntenZone story</span>
-            <span class="tour-frame__time">{INTENZONE.storyGifSeconds} seconds · loops automatically</span>
+            <span class="tour-frame__meta">
+              <span class="tour-frame__time">{INTENZONE.storyGifSeconds} seconds · loops automatically</span>
+              <button type="button" class="tour-frame__expand" data-story-expand aria-label="Open story larger">
+                <Icon name="expand" size={13} />
+                Expand
+              </button>
+            </span>
           </div>
           <div class="tour-frame__media">
-            <img
-              src={withBase(INTENZONE.storyGifPath)}
-              alt={INTENZONE.storyGifAlt}
-              width={INTENZONE.storyGifWidth}
-              height={INTENZONE.storyGifHeight}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              class="tour-frame__gif"
-            />
+            <picture class="tour-frame__picture">
+              <source srcset={withBase(INTENZONE.storyWebpPath)} type="image/webp" />
+              <img
+                src={withBase(INTENZONE.storyGifPath)}
+                alt={INTENZONE.storyGifAlt}
+                width={INTENZONE.storyWebpWidth}
+                height={INTENZONE.storyWebpHeight}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="tour-frame__gif"
+              />
+            </picture>
           </div>
           <div class="tour-frame__bottom">
             <span>Exam tomorrow → The pull → Guarding → Focus → Earned break</span>
@@ -145,6 +154,32 @@ const softwareJsonLd = {
       </div>
     </div>
   </section>
+
+  <dialog class="story-dialog" data-story-dialog aria-label="IntenZone story larger view">
+    <div class="story-dialog__inner">
+      <div class="story-dialog__top">
+        <span class="story-dialog__title"><Icon name="play" size={14} /> IntenZone story</span>
+        <button type="button" class="story-dialog__close" data-story-close aria-label="Close larger story view">
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+      <div class="story-dialog__stage">
+        <img
+          src={withBase(INTENZONE.storyWebpPath)}
+          alt={INTENZONE.storyGifAlt}
+          width={INTENZONE.storyWebpWidth}
+          height={INTENZONE.storyWebpHeight}
+          loading="lazy"
+          decoding="async"
+          class="story-dialog__media"
+        />
+      </div>
+      <div class="story-dialog__bar">
+        <strong>IntenZone story</strong>
+        <span>{INTENZONE.storyGifSeconds} seconds · loops automatically · demo profile Alex</span>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ======================================================================
        Trust strip
@@ -237,8 +272,9 @@ const softwareJsonLd = {
             <Image
               src={recapStill.image}
               alt={recapStill.alt}
-              widths={[640, 960, 1200]}
+              widths={[640, 960, 1280, 1600, 1920]}
               sizes="(max-width: 900px) 94vw, 640px"
+              quality={92}
               loading="lazy"
               class="ba-frame__still"
             />
@@ -465,7 +501,7 @@ const softwareJsonLd = {
 
           <p class="verify-card__hint">
             The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows{' '}
-            <code>sha256:f62da6…5515198</code>.
+            <code>sha256:{INTENZONE.sha256.slice(0, 6)}…{INTENZONE.sha256.slice(-8)}</code>.
           </p>
 
           <div class="verify-card__notice">
@@ -631,6 +667,38 @@ const softwareJsonLd = {
       } catch {
         if (label) label.textContent = 'Select and copy';
       }
+    });
+  }
+</script>
+
+<script>
+  const storyDialog = document.querySelector<HTMLDialogElement>('[data-story-dialog]');
+  const storyExpand = document.querySelector<HTMLButtonElement>('[data-story-expand]');
+  const storyClose = document.querySelector<HTMLButtonElement>('[data-story-close]');
+
+  if (storyDialog && storyExpand) {
+    const openStory = () => {
+      if (typeof storyDialog.showModal !== 'function') return;
+      storyDialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    };
+
+    const closeStory = () => storyDialog.close();
+
+    storyExpand.addEventListener('click', openStory);
+    storyClose?.addEventListener('click', closeStory);
+
+    storyDialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      storyExpand.focus();
+    });
+
+    storyDialog.addEventListener('click', (event) => {
+      if (event.target === storyDialog) closeStory();
+    });
+
+    storyDialog.querySelector('.story-dialog__stage')?.addEventListener('click', (event) => {
+      if (event.target === event.currentTarget) closeStory();
     });
   }
 </script>
@@ -810,6 +878,36 @@ const softwareJsonLd = {
     color: var(--muted-soft);
   }
 
+  .tour-frame__meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem 0.65rem;
+  }
+
+  .tour-frame__expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    min-height: 28px;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--teal-200);
+    border-radius: 999px;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-size: 0.67rem;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  .tour-frame__expand:hover {
+    border-color: var(--teal-400);
+    background: var(--teal-100);
+    transform: translateY(-1px);
+  }
+
   .tour-frame__media {
     overflow: hidden;
     border: 1px solid var(--line);
@@ -817,11 +915,120 @@ const softwareJsonLd = {
     background: var(--evergreen-900);
   }
 
+  .tour-frame__picture {
+    display: block;
+  }
+
   .tour-frame__gif {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+
+  /* Larger story viewer */
+  .story-dialog {
+    width: min(1480px, 95vw);
+    max-width: none;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    background: #0d1a19;
+    color: var(--ink-on-dark);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .story-dialog::backdrop {
+    background: rgba(6, 14, 13, 0.78);
+    backdrop-filter: blur(7px);
+  }
+
+  .story-dialog__inner {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: 94vh;
+  }
+
+  .story-dialog__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.85rem 0.7rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .story-dialog__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-on-dark-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .story-dialog__title :global(svg) {
+    color: var(--amber-400);
+  }
+
+  .story-dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ink-on-dark);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .story-dialog__close:hover {
+    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .story-dialog__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0.6rem;
+    background: #0a1514;
+  }
+
+  .story-dialog__media {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(94vh - 7.5rem);
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  .story-dialog__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    padding: 0.8rem 1.15rem 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--ink-on-dark-soft);
+    font-size: 0.82rem;
+  }
+
+  .story-dialog__bar strong {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 560;
   }
 
   .tour-frame__bottom {

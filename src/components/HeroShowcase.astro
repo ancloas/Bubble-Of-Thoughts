@@ -48,8 +48,9 @@ const first = HERO_SCREENS[0];
             <Image
               src={screen.image}
               alt={screen.alt}
-              widths={[480, 720, 960]}
-              sizes="(max-width: 980px) 92vw, 560px"
+              widths={[480, 720, 960, 1280, 1600, 1920]}
+              sizes="(max-width: 900px) 94vw, 560px"
+              quality={92}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchpriority={index === 0 ? 'high' : 'low'}
               class="showcase__img"
@@ -338,7 +339,7 @@ const first = HERO_SCREENS[0];
 
   .showcase__stage {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: calc(var(--radius-lg) - 10px);

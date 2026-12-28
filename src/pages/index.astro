@@ -22,8 +22,8 @@ const trustRows = [
   },
   {
     icon: 'eye-off',
-    title: 'No telemetry. Ever.',
-    text: 'No analytics, no crash reports and no advertising IDs. The update check sends only the app version.',
+    title: 'Anonymous by default.',
+    text: 'Minimal anonymous usage statistics only — no names, intentions, sites or personal data. Switch them off during onboarding or in Profile.',
     linkLabel: 'What leaves your device',
     href: withBase(LEGAL_LINKS.intenzonePrivacy.href),
   },
@@ -171,8 +171,9 @@ const manifesto = [
             <Image
               src={featured.image}
               alt={featured.alt}
-              widths={[480, 720, 960]}
-              sizes="(max-width: 980px) 92vw, 520px"
+              widths={[480, 720, 960, 1280, 1600, 1920]}
+              sizes="(max-width: 900px) 94vw, 520px"
+              quality={92}
               class="product-feature__img"
             />
           </div>
@@ -182,7 +183,7 @@ const manifesto = [
           </div>
           <div class="product-feature__float product-feature__float--two" aria-hidden="true">
             <span class="product-feature__float-icon product-feature__float-icon--amber"><Icon name="eye-off" size={18} /></span>
-            <span><strong>No telemetry</strong><small>local-first by design</small></span>
+            <span><strong>Anonymous by default</strong><small>opt out in onboarding or Profile</small></span>
           </div>
         </div>
 
@@ -208,7 +209,7 @@ const manifesto = [
             <li><Icon name="check" size={17} /> Intention-first sessions with zones and clear rules</li>
             <li><Icon name="check" size={17} /> Distracting sites and apps blocked while you focus</li>
             <li><Icon name="check" size={17} /> Entertainment unlocked only with focus coins you earn</li>
-            <li><Icon name="check" size={17} /> Local-first insights — no account, no telemetry</li>
+            <li><Icon name="check" size={17} /> Local-first insights - no account, anonymous stats optional</li>
           </ul>
 
           <div class="product-feature__meta">

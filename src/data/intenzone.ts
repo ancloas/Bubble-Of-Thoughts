@@ -48,10 +48,13 @@ export const INTENZONE = {
   shortDescription:
     'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks the distracting sites and apps you choose, so you can do what you intent to — and enjoy your entertainment as if you have earned it. Because you did.',
   storyGifPath: '/demos/intenzone-story-v3.gif',
+  storyWebpPath: '/demos/intenzone-story-v3.webp',
   storyGifAlt:
     'IntenZone story demo with demo profile Alex: exam tomorrow at 9 AM, a YouTube tab pulls Alex away for two hours and forty-seven minutes; with IntenZone guarding, youtube.com is blocked with no free pause; a 25-minute study session earns 25 credits; leisure costs 30 credits for 15 minutes; YouTube opens deliberately and re-blocks when the timer ends.',
   storyGifWidth: 1200,
   storyGifHeight: 675,
+  storyWebpWidth: 1600,
+  storyWebpHeight: 900,
   storyGifSeconds: 68,
   markPath: '/brand/intenzone-mark.svg',
   markPngPath: '/brand/intenzone-mark.png',
@@ -245,7 +248,7 @@ export const INTENZONE_FEATURES = [
   {
     icon: 'shield',
     title: 'Local-first by design',
-    text: 'No account, no cloud sync and no telemetry. Your zones, intentions, focus coins and history live in one folder on your PC.',
+    text: 'No account and no cloud sync. Your zones, intentions, focus coins and history live in one folder on your PC.',
   },
 ];
 
@@ -262,8 +265,8 @@ export const INTENZONE_TRUST_POINTS = [
   },
   {
     icon: 'eye-off',
-    title: 'No telemetry',
-    text: 'No analytics, no crash reports, no ad IDs.',
+    title: 'Anonymous by default',
+    text: 'Minimal usage stats only — no names, intentions, sites or personal data. Off anytime.',
   },
   {
     icon: 'lock',
@@ -278,7 +281,7 @@ export const INTENZONE_WHATS_NEW = [
     icon: 'shield',
     items: [
       'Updates are verified before they are installed.',
-      'Under-the-hood hardening to keep IntenZone’s system changes protected.',
+      'Security hardening under the hood.',
     ],
   },
   {
@@ -333,12 +336,12 @@ export const INTENZONE_INSTALL_NOTES = [
   {
     icon: 'refresh',
     title: 'No extra tools needed',
-    text: 'IntenZone 1.0.1 handles setup on its own. You do not need Git, OpenSSL or anything else installed first.',
+    text: 'IntenZone 1.0.1 handles setup on its own. Nothing else needs to be installed first.',
   },
   {
     icon: 'trash',
     title: 'Uninstall is manual — and documented',
-    text: 'Quit IntenZone, delete the app and its AppData folder, remove the IntenzoneCA certificate, and reset your DNS to automatic. The Privacy Notice walks through each step.',
+    text: 'Quit IntenZone, delete the app and its local data folder, remove the IntenzoneCA certificate, and reset your network settings to automatic. The Privacy Notice walks through each step.',
   },
 ];
 
@@ -349,7 +352,7 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'Does IntenZone see my browsing history?',
-    a: 'No. IntenZone records the domain or app that holds the foreground, plus how long it held it, in a local folder on your PC. It never sends that history to us. There is no telemetry or analytics. The only outbound traffic is an update check that sends the current app version, and an optional download from GitHub if you choose to update.',
+    a: 'No. IntenZone records the domain or app that holds the foreground, plus how long it held it, in a local folder on your PC. It never sends that history to us. There is no advertising and no third-party analytics. By default IntenZone sends minimal anonymous usage statistics (a random install ID, app version, active days, focus session start/end and explicit tray quits), which you can switch off during onboarding or in Profile → Privacy. The only other outbound traffic is an update check that sends the current app version, and an optional download from GitHub if you choose to update.',
   },
   {
     q: 'Why does IntenZone need Administrator access and change my network settings?',
@@ -373,7 +376,7 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'How do I uninstall IntenZone completely?',
-    a: 'Quit IntenZone from the tray menu. Delete Intenzone_v1.0.1.exe and the folder C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone\\. Remove the IntenzoneCA certificate from Trusted Root Certification Authorities, turn off any IntenZone auto-start entry, and set IPv4 and IPv6 DNS back to automatic. Full steps are in the Privacy Notice.',
+    a: 'Quit IntenZone from the tray menu. Delete the app and its local data folder, remove the IntenzoneCA certificate, turn off any IntenZone auto-start entry, and reset your network settings to automatic. Full steps are in the Privacy Notice.',
   },
 ];
 
@@ -381,7 +384,7 @@ export const INTENZONE_SYSTEM_CHANGES = [
   {
     icon: 'globe',
     title: 'Network settings while IntenZone runs',
-    text: 'While IntenZone is running, it manages website access on your PC so the sites you chose to block cannot open. This applies to apps across the device, not only your browser. On a normal quit, your original DNS settings are restored.',
+    text: 'While IntenZone is running, it manages website access on your PC so the sites you chose to block cannot open. This applies to apps across the device, not only your browser. On a normal quit, your original network settings are restored.',
   },
   {
     icon: 'lock',

@@ -286,16 +286,22 @@ test.describe('IntenZone product page', () => {
     const story = page.locator('.product-hero .tour-frame__gif');
     await expect(story).toHaveCount(1);
     await expect(story).toHaveAttribute('src', /\/demos\/intenzone-story-v3\.gif$/);
-    await expect(story).toHaveAttribute('width', '1200');
-    await expect(story).toHaveAttribute('height', '675');
+    await expect(page.locator('.tour-frame__picture source')).toHaveAttribute(
+      'srcset',
+      /\/demos\/intenzone-story-v3\.webp$/,
+    );
+    await expect(story).toHaveAttribute('width', '1600');
+    await expect(story).toHaveAttribute('height', '900');
     await expect(story).toHaveAttribute('loading', 'eager');
     await expect(page.locator('.tour-frame__top')).toContainText('IntenZone story');
     await expect(page.locator('.tour-frame__top')).toContainText('68 seconds · loops automatically');
+    await expect(page.getByRole('button', { name: 'Open story larger' })).toBeVisible();
     await expect
       .poll(async () => story.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
         timeout: 15000,
       })
       .toBe(true);
+    expect(await story.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1600);
 
     const downloadLinks = page.locator('a[href*="Intenzone_v1.0.1.exe"]');
     expect(await downloadLinks.count()).toBeGreaterThanOrEqual(3);
@@ -316,7 +322,8 @@ test.describe('IntenZone product page', () => {
   test('story GIF plays at the top in a loop and the before & after section recaps it', async ({ page }) => {
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
 
-    // Only one copy of the 6.8 MB story GIF is embedded, at the top of the page.
+    // Only one copy of the story visual is embedded in the page, at the top:
+    // a 1600×900 full-colour WebP source with the official GIF as fallback.
     const storyGif = page.locator('img[src*="intenzone-story-v3.gif"]');
     await expect(storyGif).toHaveCount(1);
     await expect(page.locator('.product-hero .tour-frame__gif')).toHaveCount(1);
@@ -326,6 +333,20 @@ test.describe('IntenZone product page', () => {
         timeout: 15000,
       })
       .toBe(true);
+    expect(await storyGif.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1600);
+
+    // The story can be opened in a larger viewer without leaving the page.
+    await page.getByRole('button', { name: 'Open story larger' }).click();
+    const storyDialog = page.locator('[data-story-dialog]');
+    await expect(storyDialog).toBeVisible();
+    const bigStory = storyDialog.locator('.story-dialog__media');
+    await expect
+      .poll(async () => bigStory.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), {
+        timeout: 15000,
+      })
+      .toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(storyDialog).toBeHidden();
 
     const section = page.locator('#before-after');
     await section.scrollIntoViewIfNeeded();
@@ -393,6 +414,7 @@ test.describe('IntenZone product page', () => {
     await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Set the rules once.');
     const activeImage = gallery.locator('.gallery__slide.is-active img');
     await expect(activeImage).toHaveCount(1);
+    await expect(activeImage).toHaveAttribute('srcset', /1920w/);
     await expect
       .poll(async () => activeImage.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0))
       .toBe(true);
@@ -546,9 +568,9 @@ test.describe('Legal pages', () => {
   test('all IntenZone documents are reachable and show version metadata', async ({ page }) => {
     await page.goto('/legal/', { waitUntil: 'networkidle' });
     for (const [name, version] of [
-      ['End User License Agreement', '1.1'],
-      ['Terms and Conditions', '1.1'],
-      ['Privacy Notice', '1.2'],
+      ['End User License Agreement', '1.2'],
+      ['Terms and Conditions', '1.2'],
+      ['Privacy Notice', '1.3'],
     ] as const) {
       const card = page.locator('.legal-card', { hasText: name }).first();
       await expect(card).toContainText(`Version ${version}`);
@@ -567,6 +589,7 @@ test.describe('Legal pages', () => {
     const privacy = page.locator('.prose');
     await expect(privacy).toContainText('IntenzoneCA');
     await expect(privacy).toContainText('Update checks');
+    await expect(privacy).toContainText('Anonymous usage statistics');
     await expect(privacy).toContainText('bubbleofthoughts@proton.me');
     await expect(privacy).not.toContainText(privateTerms);
     await expect(page.getByRole('navigation', { name: 'Legal documents' })).toBeVisible();
@@ -579,6 +602,14 @@ test.describe('Legal pages', () => {
     await expect(eula).not.toContainText(/Task Scheduler (entry|task) named/i);
 
     await page.goto('/legal/', { waitUntil: 'networkidle' });
-    await expect(page.locator('main')).toContainText('without the technical setup detail');
+    await expect(page.locator('main')).toContainText('These public copies cover the same terms shown inside the app.');
+    await expect(page.locator('main')).not.toContainText('technical setup detail');
+
+    // Product-page copy should stay user-facing: no local paths, old setup
+    // tooling names or stale checksum fragments.
+    await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
+    const product = page.locator('main');
+    await expect(product).not.toContainText(/AppData|Git, OpenSSL|f62da6|Task Scheduler/i);
+    await expect(product).toContainText(`sha256:${SHA256.slice(0, 6)}…${SHA256.slice(-8)}`);
   });
 });

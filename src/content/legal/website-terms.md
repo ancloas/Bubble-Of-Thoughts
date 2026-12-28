@@ -24,7 +24,7 @@ You agree not to misuse this website, attempt to disrupt it, scrape it in a way 
 
 ## Third-party links
 
-We link to services such as GitHub, LinkedIn and X. Those services are not under our control and have their own terms and privacy policies.
+We link to services such as GitHub and LinkedIn. Those services are not under our control and have their own terms and privacy policies.
 
 ## No warranty
 
