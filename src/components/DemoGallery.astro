@@ -160,6 +160,25 @@ const total = String(screens.length).padStart(2, '0');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let index = 0;
+    const thumbScroller = thumbs[0]?.parentElement ?? null;
+
+    // Keep the active thumbnail visible WITHOUT scrollIntoView: that call can
+    // scroll the whole page down to the thumbnail strip, hiding the stage image
+    // the visitor just asked to see. Only the thumbnail scroller may move, and
+    // only when it actually overflows horizontally (the mobile filmstrip).
+    const revealThumb = (thumb: HTMLButtonElement) => {
+      if (!thumbScroller) return;
+      if (thumbScroller.scrollWidth <= thumbScroller.clientWidth + 1) return;
+      const scrollerRect = thumbScroller.getBoundingClientRect();
+      const thumbRect = thumb.getBoundingClientRect();
+      const delta =
+        thumbRect.left + thumbRect.width / 2 - (scrollerRect.left + scrollerRect.width / 2);
+      if (Math.abs(delta) < 2) return;
+      thumbScroller.scrollBy({
+        left: delta,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    };
 
     const show = (next: number, options: { scrollThumb?: boolean } = {}) => {
       index = (next + slides.length) % slides.length;
@@ -179,13 +198,7 @@ const total = String(screens.length).padStart(2, '0');
         thumb.classList.toggle('is-active', on);
         thumb.setAttribute('aria-selected', String(on));
         thumb.tabIndex = on ? 0 : -1;
-        if (on && options.scrollThumb) {
-          thumb.scrollIntoView({
-            behavior: reducedMotion ? 'auto' : 'smooth',
-            block: 'nearest',
-            inline: 'center',
-          });
-        }
+        if (on && options.scrollThumb) revealThumb(thumb);
       });
 
       const activeSlide = slides[index];

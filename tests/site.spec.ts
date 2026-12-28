@@ -336,10 +336,25 @@ test.describe('IntenZone product page', () => {
     await expect(gallery.locator('.gallery__slide img')).toHaveCount(11);
 
     // Previous from the first slide wraps to the end card, Next wraps back.
+    // Navigating must never scroll the page away from the stage image (the
+    // thumbnail strip may only scroll inside itself on mobile).
+    await page.evaluate(() => {
+      const stageEl = document.querySelector('.gallery__stage');
+      if (stageEl) {
+        window.scrollTo({ top: stageEl.getBoundingClientRect().top + window.scrollY - 88, behavior: 'instant' });
+      }
+    });
+    await page.waitForTimeout(450);
+    const scrollBefore = await page.evaluate(() => window.scrollY);
     await stagePrev.click();
+    await page.waitForTimeout(350);
+    const scrollAfter = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(scrollAfter - scrollBefore)).toBeLessThan(2);
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('11');
     await expect(stage.locator('[data-gallery-title]').first()).toHaveText('Your evening, on purpose.');
     await stageNext.click();
+    await page.waitForTimeout(350);
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - scrollBefore)).toBeLessThan(2);
     await expect(stage.locator('[data-gallery-current]').first()).toHaveText('01');
 
     await stageNext.click();
