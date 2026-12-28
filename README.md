@@ -29,7 +29,7 @@ The IntenZone download links point at the official GitHub release asset:
 
 The copy is built around the owner's underlying ideology: **Bubble of Thoughts is where solutions to the most painful problems in our lives come from. We think. Then we build.**
 
-- **Who we are:** **Bubble of Thoughts is a technology company building solutions to painful problems.** Keep site copy focused on what we are doing and building now. Do not add company history, “started as a blog” backstory, founding dates or founder-story copy.
+- **Who we are:** **Bubble of Thoughts is a technology company building solutions to painful problems.** Keep site copy focused on what we are doing and building now. Do not add company history, “started as a blog” backstory, origin dates, personal names or leadership profiles.
 - **Brand line:** “Your machine, on your side.”
 - **The belief:** the machine should serve your intention, not take you away from it. Apps and websites are engineered to tug at our reward pathways; people open a laptop to work and lose the next hour to a feed.
 - **The bigger vision:** a system that proactively serves the user — remembering projects, priorities and state, helping them continue where they left off, and keeping them focused so they can use their machine to enhance their capabilities tenfold.
@@ -174,7 +174,7 @@ With `CUSTOM_DOMAIN` set, the workflow builds with `SITE_URL=https://bubbleoftho
 
 - No invented social proof: there are no fake testimonials, user counts, ratings or "as seen in" logos on the site. If you add real ones later, make sure they are verifiable.
 - Trust copy is aligned with IntenZone 1.0.1's actual behaviour: local data, no telemetry, update checks send only the app version, signed manifest + SHA-256 verification for updates, administrator rights + local DNS + local root certificate (`IntenzoneCA`), and the explicit "not parental control / not a security boundary" limits. The installer is not Authenticode code-signed, and the download section says so along with the SmartScreen guidance.
-- Keep the site focused on what Bubble of Thoughts is doing and building now. `/about/` and the home about band describe the current mission, product direction, principles and process in `src/pages/about.astro` and `src/pages/index.astro`. Do not add a company history, founding story, blog backstory or founder narrative.
+- Keep the site focused on what Bubble of Thoughts is doing and building now. `/about/` and the home about band describe the current mission, product direction, principles and process in `src/pages/about.astro` and `src/pages/index.astro`. Do not add a company history, origin story, blog backstory, personal names or leadership profiles.
 
 ## License
 

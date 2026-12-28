@@ -14,12 +14,6 @@ export const SITE = {
       handle: 'Bubble of Thoughts',
       icon: 'linkedin',
     },
-    {
-      label: 'X',
-      href: 'https://x.com/AnugrahGup430',
-      handle: '@AnugrahGup430',
-      icon: 'x',
-    },
   ],
 } as const;
 

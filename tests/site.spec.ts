@@ -220,8 +220,8 @@ test.describe('Navigation and catalogue', () => {
     await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
   });
 
-  test('about and home describe what we are building now, with no company backstory', async ({ page }) => {
-    const backstory = /started as a blog|began in 2023|from a blog|our story|founder|founding|independent studio|software studio/i;
+  test('about and home describe what we are building now, with no personal backstory', async ({ page }) => {
+    const backstory = /started as a blog|began in 2023|from a blog|our story|found(?:er|ing|ed)|independent studio|software studio/i;
 
     await page.goto('/about/', { waitUntil: 'networkidle' });
     const about = page.locator('main');
@@ -230,8 +230,7 @@ test.describe('Navigation and catalogue', () => {
     await expect(about).toContainText('IntenZone is available now');
     await expect(about).not.toContainText(backstory);
     const aboutJsonLd = await page.locator('script[type="application/ld+json"]').allInnerTexts();
-    expect(aboutJsonLd.join('\n')).not.toContain('foundingDate');
-    expect(aboutJsonLd.join('\n')).not.toContain('founder');
+    expect(aboutJsonLd.join('\n')).not.toMatch(/found(?:er|ing)/i);
 
     await page.goto('/', { waitUntil: 'networkidle' });
     const home = page.locator('main');
@@ -239,6 +238,7 @@ test.describe('Navigation and catalogue', () => {
     await expect(home.locator('.about-band')).toContainText('Bubble of Thoughts is a technology company building solutions to painful problems.');
     await expect(home).not.toContainText(backstory);
     await expect(page.locator('.site-footer')).not.toContainText(backstory);
+    await expect(page.locator('body')).not.toContainText(/x\.com\//i);
   });
 
   test('contact email and social links reflect the current channels', async ({ page }) => {
@@ -247,13 +247,15 @@ test.describe('Navigation and catalogue', () => {
     const socials = await page.locator('.contact-method__socials a').evaluateAll((links) =>
       links.map((link) => link.textContent?.trim()),
     );
-    expect(socials).toEqual(['LinkedIn', 'X']);
+    expect(socials).toEqual(['LinkedIn']);
     await expect(page.locator('a[href*="instagram.com"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="x.com"]')).toHaveCount(0);
     await expect(page.locator('a[href="https://github.com/ancloas"]')).toHaveCount(0);
 
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('.site-header a[href="https://github.com/ancloas"]')).toHaveCount(0);
-    await expect(page.locator('.site-footer__socials a')).toHaveCount(2);
+    await expect(page.locator('.site-footer__socials a')).toHaveCount(1);
+    await expect(page.locator('a[href*="x.com"]')).toHaveCount(0);
     await expect(page.locator('.site-footer__email')).toHaveAttribute('href', 'mailto:bubbleofthoughts@proton.me');
 
     await page.goto('/solutions/intenzone/', { waitUntil: 'networkidle' });
