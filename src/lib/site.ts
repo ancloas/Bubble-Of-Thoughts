@@ -3,7 +3,7 @@ export const SITE = {
   legalName: 'Bubble of Thoughts Solutions',
   tagline: 'Your machine, on your side.',
   description:
-    'Bubble of Thoughts builds tools for the problems that hurt most. Meet IntenZone, a Windows-native focus app that blocks the distractions so you can do what you intent to — and enjoy your entertainment as if you have earned it.',
+    'Bubble of Thoughts is a technology company building solutions to painful problems. Meet IntenZone, a Windows-native focus app that blocks the distractions so you can do what you intent to — and enjoy your entertainment as if you have earned it.',
   defaultUrl: 'https://bubbleofthoughts.com',
   email: 'bubbleofthoughts@proton.me',
   locale: 'en_IN',

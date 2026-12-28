@@ -206,7 +206,8 @@ test.describe('Navigation and catalogue', () => {
   test('home and IntenZone lead with the brand belief and the new tagline', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('#hero-title')).toHaveText('Your machine should serve your intention. Not steal it.');
-    await expect(page.locator('.hero__lead')).toContainText('Our first release is IntenZone');
+    await expect(page.locator('.hero__lead')).toContainText('Bubble of Thoughts is a technology company building solutions to painful problems.');
+    await expect(page.locator('.hero__lead')).toContainText('IntenZone is available now');
     await expect(page.locator('.hero__lead')).not.toContainText('isIntenZone');
     await expect(page.locator('.manifesto__head h2')).toContainText('We think. Then we build.');
     await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
@@ -217,6 +218,27 @@ test.describe('Navigation and catalogue', () => {
     await expect(tagline).toContainText('Work on what matters.');
     await expect(tagline).toContainText('Enjoy as if you have earned it.');
     await expect(page.locator('body')).not.toContainText(/hold(s|ing)? the line/i);
+  });
+
+  test('about and home describe what we are building now, with no company backstory', async ({ page }) => {
+    const backstory = /started as a blog|began in 2023|from a blog|our story|founder|founding|independent studio|software studio/i;
+
+    await page.goto('/about/', { waitUntil: 'networkidle' });
+    const about = page.locator('main');
+    await expect(about).toContainText('We are a technology company building solutions to painful problems.');
+    await expect(about).toContainText('What we are building');
+    await expect(about).toContainText('IntenZone is available now');
+    await expect(about).not.toContainText(backstory);
+    const aboutJsonLd = await page.locator('script[type="application/ld+json"]').allInnerTexts();
+    expect(aboutJsonLd.join('\n')).not.toContain('foundingDate');
+    expect(aboutJsonLd.join('\n')).not.toContain('founder');
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const home = page.locator('main');
+    await expect(home.locator('.about-band')).toContainText('A technology company built around');
+    await expect(home.locator('.about-band')).toContainText('Bubble of Thoughts is a technology company building solutions to painful problems.');
+    await expect(home).not.toContainText(backstory);
+    await expect(page.locator('.site-footer')).not.toContainText(backstory);
   });
 
   test('contact email and social links reflect the current channels', async ({ page }) => {
