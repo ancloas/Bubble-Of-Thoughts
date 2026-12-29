@@ -320,8 +320,8 @@ export const INTENZONE_INSTALL_NOTES = [
   },
   {
     icon: 'key',
-    title: 'Administrator access is required',
-    text: 'IntenZone needs administrator rights for system-level preparation, legacy cleanup and update staging. While blocking is active, it temporarily uses the per-user Windows system proxy and restores your original proxy settings when it closes. Use it on a device you own or are authorised to manage.',
+    title: 'No administrator rights for normal use',
+    text: 'IntenZone runs with normal user rights and temporarily uses the per-user Windows system proxy while blocking. It does not request elevation for auto-start, recovery or updates. One-time cleanup of DNS or certificate state left by an older version may need an explicit administrator migration. Use it on a device you own or are authorised to manage.',
   },
   {
     icon: 'shield',
@@ -355,8 +355,8 @@ export const INTENZONE_FAQS = [
     a: 'No. IntenZone records the domain or app that holds the foreground, plus how long it held it, in a local folder on your PC. It never sends that history to us. There is no advertising and no third-party analytics. By default IntenZone sends minimal anonymous usage statistics (a random install ID, app version, active days, focus session start/end and explicit tray quits), which you can switch off during onboarding or in Profile → Privacy. The only other outbound traffic is an update check that sends the current app version, and an optional download from GitHub if you choose to update.',
   },
   {
-    q: 'Why does IntenZone need Administrator access and change my system proxy?',
-    a: 'While blocking is active, IntenZone runs a local filtering proxy on 127.0.0.1 and temporarily points the Windows per-user system proxy at it. It does not change adapter DNS settings, does not ask you to turn off browser Secure DNS, and does not decrypt HTTPS traffic. If you already have a system proxy or PAC, it asks permission and restores your exact settings when it closes.',
+    q: 'Why does IntenZone change my system proxy?',
+    a: 'While blocking is active, IntenZone runs a local filtering proxy on 127.0.0.1 and temporarily points the Windows per-user system proxy at it. This needs normal user rights, not administrator rights. It does not change adapter DNS settings, does not ask you to turn off browser Secure DNS, and does not decrypt HTTPS traffic. If you already have a system proxy or PAC, it asks permission and restores your exact settings when it closes.',
   },
   {
     q: 'Will it work on macOS, Linux or my phone?',
@@ -393,8 +393,8 @@ export const INTENZONE_SYSTEM_CHANGES = [
   },
   {
     icon: 'key',
-    title: 'Administrator access while it runs',
-    text: 'Windows administrator rights are required to apply these settings. IntenZone cannot block distractions without them.',
+    title: 'Normal user rights',
+    text: 'IntenZone does not need administrator rights for normal blocking, proxy recovery, auto-start or updates. It does not bypass UAC or elevate itself. One-time cleanup of old DNS/certificate state may require an explicit administrator migration.',
   },
   {
     icon: 'refresh',

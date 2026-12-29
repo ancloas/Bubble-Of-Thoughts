@@ -41,7 +41,7 @@ Nothing in this Agreement transfers any intellectual property rights to you. You
 
 This section describes what the Software does on the device it runs on. These behaviours are central to how IntenZone works, and you should know about them before you install it.
 
-a) Administrator privileges. The Software requires administrator rights on Windows for system-level blocking preparation, legacy cleanup and update staging. It cannot block distractions without them.
+a) Administrator privileges. Normal blocking runs with the interactive user's rights and does not request elevation. It needs no administrator rights for the local filtering proxy, per-user system proxy changes, auto-start, recovery or per-user updates. One-time cleanup of DNS or certificate state left by an older version may require administrator rights as a separate explicit migration step.
 
 b) System proxy changes. While blocking is active, the Software runs a local HTTP/HTTPS filtering proxy bound to loopback (127.0.0.1) and temporarily sets your Windows per-user system proxy to that local address. This affects applications that use the Windows system proxy, including major web browsers. It does not change your adapter DNS settings and does not ask you to turn off browser Secure DNS. The Software keeps running when its window is hidden in the system tray, including when it was started at sign-in. If you already have an active system proxy or automatic configuration (PAC), the Software asks your permission first, saves your original settings, and restores them exactly when it closes. If you decline, your settings are left untouched and website blocking is unavailable.
 
