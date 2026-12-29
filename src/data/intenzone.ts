@@ -30,17 +30,17 @@ export const INTENZONE = {
   taglineThird: 'Enjoy as if you have earned it.',
   status: 'Available now',
   version: '1.0.1',
-  releaseUpdated: '2026-12-28',
+  releaseUpdated: '2026-12-29',
   platform: 'Windows 10 & 11',
   platformShort: 'Windows 10 & 11 (64-bit)',
   size: '≈ 77 MB',
-  sizeBytes: 80_397_252,
+  sizeBytes: 80_472_014,
   price: 'Free for personal use',
   downloadUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
-  sha256: 'f6de66cb7e66bfcac397c9e64dc0b87a7d214ff12e13f5685997d11a80b930a4',
+  sha256: '346a2cc955b880497efdb7a66f71754f058cbba1ea2949e465ab044154c272db',
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:

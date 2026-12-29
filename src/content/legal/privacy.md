@@ -3,7 +3,7 @@ title: "IntenZone Privacy Notice"
 shortTitle: "Privacy Notice"
 description: "What IntenZone stores on your device, what anonymous usage statistics it sends, and when it connects to the internet."
 product: "IntenZone"
-version: "1.4"
+version: "1.5"
 effective: "2026-12-29"
 order: 3
 ---
@@ -51,17 +51,19 @@ What changed in version 1.3: added optional anonymous usage statistics (default 
 
 What changed in version 1.4: replaced the local DNS/certificate redirect setup with a loopback filtering proxy that uses the Windows per-user system proxy, asks permission before replacing an existing proxy, and restores it on close.
 
+What changed in version 1.5: removed specific service URLs and hosting identifiers from the public notice and described the update and telemetry recipients by category. The data flows and the limited data sent are unchanged.
+
 ## 3. When IntenZone connects to the internet
 
 IntenZone does not send your personal data, activity history, zones, intentions or focus history to us. It has no advertising and no third-party analytics.
 
 **Local proxy.** While blocking is active, IntenZone runs a local HTTP/HTTPS filtering proxy bound only to 127.0.0.1 and temporarily points your Windows per-user system proxy at it. The proxy checks only the destination hostname against your block list and either rejects the connection or passes allowed traffic through unchanged. It does not decrypt TLS, inspect page content, or keep a browsing log. It does not change your adapter DNS settings and does not ask you to turn off browser Secure DNS. If you already have a system proxy or automatic configuration (PAC), IntenZone asks your permission first, saves your settings, and restores them exactly when it closes. If you decline, your settings are left untouched and website blocking is unavailable.
 
-**Update checks.** IntenZone periodically checks whether a newer version is available. That check sends only the app's current version to the update service. If you choose to update, the update is downloaded from the official GitHub release and verified before it is installed. No update is installed without your action.
+**Update checks.** IntenZone periodically checks whether a newer version is available. That check sends only the app's current version to the update service. If you choose to update, the update is downloaded from the official release host and verified before it is installed. No update is installed without your action.
 
-**Anonymous usage statistics.** After onboarding, unless you switch off "Anonymous usage statistics" during onboarding or later in Profile → Privacy, IntenZone sends small batched HTTPS requests to its telemetry service hosted on Google Cloud. The only data sent is a random installation ID generated on your device, the app version, the event type and timing (install once, daily active at most once per local day, focus session start/end with focused duration and end reason, and explicit system-tray Quit), and the local calendar date for daily active. No names, intentions, zone names, domains, window titles, file paths, hardware identifiers or IP addresses are included in these events or stored in the telemetry database. The service disables access logging; Google Cloud receives standard connection information such as your IP address to deliver the request, as with any internet request. Turning the toggle off stops telemetry and clears unsent queued events; you can turn it on again later.
+**Anonymous usage statistics.** After onboarding, unless you switch off "Anonymous usage statistics" during onboarding or later in Profile → Privacy, IntenZone sends small batched HTTPS requests to its telemetry service, operated through a third-party cloud hosting provider. The only data sent is a random installation ID generated on your device, the app version, the event type and timing (install once, daily active at most once per local day, focus session start/end with focused duration and end reason, and explicit system-tray Quit), and the local calendar date for daily active. No names, intentions, zone names, domains, window titles, file paths, hardware identifiers or IP addresses are included in these events or stored in the telemetry database. The service disables access logging; the cloud hosting provider receives standard connection information such as your IP address to deliver the request, as with any internet request. Turning the toggle off stops telemetry and clears unsent queued events; you can turn it on again later.
 
-As with any internet request, the update service, GitHub and the telemetry host receive standard connection information such as your IP address. They do not receive your name, activity history, zones, intentions or other personal data. None of this traffic is used for advertising or profiling.
+As with any internet request, the update service, its cloud hosting provider, the release host and the telemetry host receive standard connection information such as your IP address. They do not receive your name, activity history, zones, intentions or other personal data. None of this traffic is used for advertising or profiling.
 
 ## 4. No certificate interception
 
@@ -95,3 +97,4 @@ Email: bubbleofthoughts@proton.me
 - **v1.2** · 2026-12-25 — Clarified background and sign-in recording, listed onboarding preferences and app files, and described update checks.
 - **v1.3** · 2026-12-28 — Added minimal anonymous usage statistics (default on, switchable off in onboarding and Profile → Privacy).
 - **v1.4** · 2026-12-29 — Replaced DNS/certificate redirect blocking with a loopback filtering proxy and temporary per-user system proxy settings, with permission and exact restore.
+- **v1.5** · 2026-12-29 — Removed specific service URLs and hosting identifiers from the public notice; described recipients by category.

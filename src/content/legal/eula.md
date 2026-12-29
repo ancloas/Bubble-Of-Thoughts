@@ -3,13 +3,13 @@ title: "IntenZone End User License Agreement (EULA)"
 shortTitle: "End User License Agreement"
 description: "The licence terms for installing and using IntenZone, including the system-level changes it makes."
 product: "IntenZone"
-version: "1.3"
+version: "1.4"
 effective: "2026-12-29"
 order: 1
 ---
 PLEASE READ THIS AGREEMENT CAREFULLY BEFORE USING INTENZONE.
 
-By selecting "I accept", you agree to be bound by this Agreement. If you do not agree, do not accept and do not use this software.
+By accepting these documents, you agree to be bound by this Agreement. If you do not agree, do not accept and do not use this software.
 
 ## 1. Grant of license
 
@@ -51,7 +51,7 @@ d) Background running and recovery. Closing the main window with the X button hi
 
 e) Auto-start at sign-in. The Software can optionally start automatically when you sign in to Windows. This is off by default and is turned on only through the "Start IntenZone at sign-in" toggle in the app. Turning the toggle off removes the auto-start entry.
 
-f) Updates. The Software periodically checks whether a newer version is available. The check sends only the app's current version; it does not send your name, activity history, zones, intentions or other personal data. If you choose to update, the update is downloaded from the official GitHub release and verified before it is installed. As with any internet request, the update service and GitHub receive standard connection information such as your IP address. No update is installed without your action. See the Privacy Notice for details.
+f) Updates. The Software periodically checks whether a newer version is available. The check sends only the app's current version; it does not send your name, activity history, zones, intentions or other personal data. If you choose to update, the update is downloaded from the official release host and verified before it is installed. As with any internet request, the update service, its cloud hosting provider and the release host receive standard connection information such as your IP address. No update is installed without your action. See the Privacy Notice for details.
 
 g) Uninstalling. Removing the Software does not automatically remove any auto-start or temporary proxy-recovery entry. The Privacy Notice explains how to remove them and any legacy IntenzoneCA certificate from an older version.
 
@@ -99,3 +99,4 @@ This Agreement, together with the Terms and Conditions and the Privacy Notice, i
 - **v1.1** · 2026-12-25 — Clarified background running, optional auto-start, update checks and network-settings recovery.
 - **v1.2** · 2026-12-28 — Disclosed minimal anonymous usage statistics, default on and switchable off during onboarding or in Profile → Privacy.
 - **v1.3** · 2026-12-29 — Replaced DNS/certificate changes with a loopback filtering proxy using the Windows per-user system proxy, including permission and exact restore for existing proxies.
+- **v1.4** · 2026-12-29 — Removed the published update endpoint and hosting/release host identifiers; described the installed update helper accurately.
