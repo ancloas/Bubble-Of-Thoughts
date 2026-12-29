@@ -34,13 +34,13 @@ export const INTENZONE = {
   platform: 'Windows 10 & 11',
   platformShort: 'Windows 10 & 11 (64-bit)',
   size: '≈ 77 MB',
-  sizeBytes: 80_472_014,
+  sizeBytes: 80_493_040,
   price: 'Free for personal use',
   downloadUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
-  sha256: '346a2cc955b880497efdb7a66f71754f058cbba1ea2949e465ab044154c272db',
+  sha256: 'e2a360de668745b3b8d6c0a7b323cd021ed988f8525d76a6af1405c7468b8cdf',
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:
