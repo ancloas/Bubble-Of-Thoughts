@@ -3,8 +3,8 @@ title: "Website Privacy Policy"
 shortTitle: "Website Privacy"
 description: "How bubbleofthoughts.com handles the limited information you choose to send us."
 product: "Website"
-version: "1.1"
-effective: "2026-12-28"
+version: "1.2"
+effective: "2027-01-01"
 order: 4
 ---
 
@@ -20,7 +20,7 @@ Our email is handled by Proton Mail. Messages stay in our mailbox for as long as
 
 ## Product downloads
 
-IntenZone downloads are served by GitHub. When you click a download link, GitHub receives standard request information such as your IP address and browser details under GitHub's own privacy statement. IntenZone itself is a desktop app: its Privacy Notice explains what it stores locally and the limited update check it performs.
+IntenZone downloads are served by GitHub. When you click a download link, GitHub receives standard request information such as your IP address and browser details under GitHub's own privacy statement. To display the live total download count on the IntenZone download page, your browser may also make a read-only request to GitHub's public Releases API. IntenZone itself is a desktop app: its Privacy Notice explains what it stores locally, its update checks and its optional anonymous usage statistics.
 
 ## Hosting
 

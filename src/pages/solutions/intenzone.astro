@@ -20,7 +20,7 @@ import {
 import { LEGAL_LINKS } from '../../data/legal-links';
 import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
 
-const pageTitle = 'IntenZone 1.0.1 — Work on what matters';
+const pageTitle = 'IntenZone 1.0.1 — Website Blocker & Focus App for Windows';
 const pageDescription =
   'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks distracting sites and apps so you can do what you intent to — and enjoy your entertainment as if you have earned it. Free for personal use.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
@@ -39,7 +39,7 @@ const softwareJsonLd = {
   downloadUrl: INTENZONE.downloadUrl,
   installUrl: INTENZONE.releasePageUrl,
   releaseNotes: INTENZONE.releasePageUrl,
-  fileSize: '76.7 MB',
+  fileSize: '76.8 MB',
   dateModified: INTENZONE.releaseUpdated,
   license: canonicalUrl(withBase(LEGAL_LINKS.intenzoneEula.href), site),
   privacyPolicy: canonicalUrl(withBase(LEGAL_LINKS.intenzonePrivacy.href), site),
@@ -445,7 +445,14 @@ const softwareJsonLd = {
               aria-hidden="true"
             />
             <div>
-              <span class="pill pill--teal pill--pulse"><span class="pill__dot"></span> Current release</span>
+              <div class="download-card__badges">
+                <span class="pill pill--teal pill--pulse"><span class="pill__dot"></span> Current release</span>
+                <span class="download-stat" data-download-count hidden aria-live="polite">
+                  <Icon name="download" size={13} />
+                  <strong data-download-number></strong>
+                  <span data-download-label>downloads</span>
+                </span>
+              </div>
               <h3>{INTENZONE.name} v{INTENZONE.version}</h3>
               <p>{INTENZONE.taglineLong}</p>
             </div>
@@ -457,7 +464,7 @@ const softwareJsonLd = {
             <div><dt>Size</dt><dd>{INTENZONE.size} <small>({INTENZONE.sizeBytes.toLocaleString('en-US')} bytes)</small></dd></div>
             <div><dt>Build updated</dt><dd>{updatedLabel}</dd></div>
             <div><dt>Price</dt><dd>{INTENZONE.price}</dd></div>
-            <div><dt>Licence</dt><dd>EULA v1.1</dd></div>
+            <div><dt>Licence</dt><dd>EULA v1.4</dd></div>
           </dl>
 
           <a class="btn btn--primary btn--lg btn--block download-card__button" href={INTENZONE.downloadUrl} download>
@@ -700,6 +707,69 @@ const softwareJsonLd = {
     storyDialog.querySelector('.story-dialog__stage')?.addEventListener('click', (event) => {
       if (event.target === event.currentTarget) closeStory();
     });
+  }
+</script>
+
+<script>
+  const statEl = document.querySelector<HTMLElement>('[data-download-count]');
+  const numberEl = statEl?.querySelector<HTMLElement>('[data-download-number]');
+  const labelEl = statEl?.querySelector<HTMLElement>('[data-download-label]');
+
+  if (statEl && numberEl) {
+    const CACHE_KEY = 'bot_intenzone_downloads_v1';
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const API_URL = 'https://api.github.com/repos/ancloas/IntenZone-Release/releases';
+
+    const showCount = (count: number) => {
+      if (!Number.isFinite(count) || count <= 0) return;
+      numberEl.textContent = new Intl.NumberFormat('en-US').format(count);
+      if (labelEl) labelEl.textContent = count === 1 ? 'download' : 'downloads';
+      statEl.hidden = false;
+      requestAnimationFrame(() => statEl.classList.add('is-visible'));
+    };
+
+    const readCache = (): number | null => {
+      try {
+        const raw = window.sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as { count?: number; ts?: number };
+        if (typeof parsed.count !== 'number' || typeof parsed.ts !== 'number') return null;
+        if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+        return parsed.count;
+      } catch {
+        return null;
+      }
+    };
+
+    const writeCache = (count: number) => {
+      try {
+        window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ count, ts: Date.now() }));
+      } catch {
+        // Ignore storage failures in private browsing.
+      }
+    };
+
+    const cached = readCache();
+    if (cached !== null) {
+      showCount(cached);
+    } else {
+      fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
+          const total = releases.reduce((sum: number, rel: { assets?: Array<{ download_count?: number }> }) => {
+            const assets = Array.isArray(rel?.assets) ? rel.assets : [];
+            return sum + assets.reduce((a: number, asset) => a + (Number(asset?.download_count) || 0), 0);
+          }, 0);
+          if (total > 0) {
+            writeCache(total);
+            showCount(total);
+          }
+        })
+        .catch(() => {
+          // Stay hidden when offline or rate-limited.
+        });
+    }
   }
 </script>
 
@@ -1683,6 +1753,42 @@ const softwareJsonLd = {
     width: 64px;
     height: 64px;
     flex: none;
+  }
+
+  .download-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .download-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--amber-200);
+    border-radius: 999px;
+    background: var(--amber-50);
+    color: #82570e;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  }
+
+  .download-stat.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .download-stat strong {
+    font-weight: 800;
+    color: #6b4709;
   }
 
   .download-card__head h3 {

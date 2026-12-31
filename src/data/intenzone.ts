@@ -30,17 +30,17 @@ export const INTENZONE = {
   taglineThird: 'Enjoy as if you have earned it.',
   status: 'Available now',
   version: '1.0.1',
-  releaseUpdated: '2026-12-29',
+  releaseUpdated: '2027-01-01',
   platform: 'Windows 10 & 11',
   platformShort: 'Windows 10 & 11 (64-bit)',
-  size: '≈ 77 MB',
-  sizeBytes: 80_493_040,
+  size: '≈ 76.8 MB',
+  sizeBytes: 80_547_283,
   price: 'Free for personal use',
   downloadUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
-  sha256: 'e2a360de668745b3b8d6c0a7b323cd021ed988f8525d76a6af1405c7468b8cdf',
+  sha256: '243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a',
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:
@@ -76,7 +76,7 @@ export const INTENZONE_SCREENS: IntenzoneScreen[] = [
     label: 'Guarding',
     caption: 'You did not come here on purpose.',
     description:
-      'With IntenZone guarding, autopilot hits a wall you built yourself. The calm block page reads: "youtube.com is blocked. You did not come here on purpose." No free pause.',
+      'With IntenZone guarding, autopilot hits a wall you built yourself. When youtube.com is blocked, IntenZone shows a brief local "Website blocked" card alongside the browser error page — no free pause. (Screenshot shows the classic story frame.)',
     alt: 'IntenZone blocked page reading "youtube.com is blocked. You did not come here on purpose." with "The wall holds - no free pause" beside it.',
     image: s02Guarding,
   },
@@ -209,7 +209,7 @@ export const INTENZONE_BEFORE_AFTER = [
     label: 'After IntenZone · guarding',
     icon: 'shield',
     title: 'The old habit hits a wall you built.',
-    text: 'With IntenZone guarding, the same autopilot click lands on a calm block page: youtube.com is blocked. You didn’t come here on purpose. No free pause.',
+    text: 'With IntenZone guarding, the same autopilot click stops right away: youtube.com is blocked. A brief local card reminds you why — no free pause.',
   },
   {
     label: 'After the work · earned leisure',
@@ -306,8 +306,8 @@ export const INTENZONE_WHATS_NEW = [
     title: 'Privacy',
     icon: 'eye-off',
     items: [
-      'No changes to how your data is stored or what is collected.',
-      'The Privacy Notice (v1.4) and EULA (v1.3) explain update checks, background running and the temporary local proxy in plain language.',
+      'Personal data, intentions, zones and activity history stay local on your PC.',
+      'The Privacy Notice (v1.5), EULA (v1.4) and Terms (v1.3) explain update checks, optional anonymous usage statistics, background running and the temporary local proxy in plain language.',
     ],
   },
 ];

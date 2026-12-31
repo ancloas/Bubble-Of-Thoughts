@@ -62,7 +62,7 @@ IntenZone runs on your local machine and does not collect or sell your personal 
 All data — focus sessions, focus-coin balance (shown as credits in the app), zones, blocked domains, onboarding preferences and activity history — is stored locally at:
 
 ```text
-C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone_proxy\\
+C:\Users\<YourName>\AppData\Local\BubbleOfThoughts\Intenzone_proxy\
 ```
 
 You may delete that folder at any time to remove all application data. If you enabled auto-start, also turn it off in the app, and remove any legacy "IntenzoneCA" certificate if an older version installed one.

@@ -16,7 +16,7 @@ IntenZone runs on your own device. It has no accounts, no advertising and no thi
 All of the following are stored on your own machine, in a single folder:
 
 ```text
-C:\\Users\\<YourName>\\AppData\\Local\\BubbleOfThoughts\\Intenzone_proxy\\
+C:\Users\<YourName>\AppData\Local\BubbleOfThoughts\Intenzone_proxy\
 ```
 
 - your name, if you choose to enter one, and the date you first ran the app;

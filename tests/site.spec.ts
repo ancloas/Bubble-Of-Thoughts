@@ -17,7 +17,7 @@ const PAGE_PATHS = [
 
 const DOWNLOAD_URL =
   'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe';
-const SHA256 = 'f6de66cb7e66bfcac397c9e64dc0b87a7d214ff12e13f5685997d11a80b930a4';
+const SHA256 = '243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a';
 
 async function collectPageIssues(page: Page, path: string) {
   const issues: string[] = [];
@@ -568,9 +568,9 @@ test.describe('Legal pages', () => {
   test('all IntenZone documents are reachable and show version metadata', async ({ page }) => {
     await page.goto('/legal/', { waitUntil: 'networkidle' });
     for (const [name, version] of [
-      ['End User License Agreement', '1.3'],
+      ['End User License Agreement', '1.4'],
       ['Terms and Conditions', '1.3'],
-      ['Privacy Notice', '1.4'],
+      ['Privacy Notice', '1.5'],
     ] as const) {
       const card = page.locator('.legal-card', { hasText: name }).first();
       await expect(card).toContainText(`Version ${version}`);
