@@ -1,0 +1,21 @@
+# Bubble of Thoughts Solutions
+
+> Your machine, on your side. Bubble of Thoughts is a technology company building solutions to painful everyday problems, starting with IntenZone for Windows.
+
+## Products
+
+- [IntenZone](https://bubbleofthoughts.com/solutions/intenzone/): Free, local-first website blocker and focus app for Windows 10 and 11 (64-bit). Current release: v1.0.1.
+  - Blocks distracting websites and apps across browsers using a loopback HTTP/HTTPS filtering proxy (no root certificate, no HTTPS decryption, no adapter DNS changes, no administrator rights required for normal use).
+  - Intention-first focus sessions with custom Zones, a focus HUD, and earned focus coins (1 coin per focused minute; leisure costs 2 coins per minute; blocking returns automatically after a 2-minute grace period).
+  - Local-first: no account, no cloud sync, no ads, no third-party analytics. Minimal anonymous usage statistics are enabled by default and can be turned off during onboarding or in Profile -> Privacy.
+  - Limits: self-imposed focus tool — not parental control, not a monitoring product, not a security boundary.
+  - Download: https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1
+
+## Key Pages
+
+- [Home](https://bubbleofthoughts.com/): Brand overview and featured solution.
+- [Solutions](https://bubbleofthoughts.com/solutions/): Product catalogue.
+- [IntenZone Product Page](https://bubbleofthoughts.com/solutions/intenzone/): Features, demo, download, SHA-256 verification, install notes, release notes, and FAQ.
+- [About](https://bubbleofthoughts.com/about/): Mission and principles.
+- [Contact](https://bubbleofthoughts.com/contact/): Feedback, bug reports, and solution ideas (`bubbleofthoughts@proton.me`).
+- [Legal Hub](https://bubbleofthoughts.com/legal/): IntenZone EULA (v1.4), Terms and Conditions (v1.3), Privacy Notice (v1.5), Website Privacy Policy, and Website Terms of Use.

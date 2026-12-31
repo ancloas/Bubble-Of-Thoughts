@@ -22,7 +22,7 @@ import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
 
 const pageTitle = 'IntenZone 1.0.1 — Website Blocker & Focus App for Windows';
 const pageDescription =
-  'You sit down to work, and an hour later you are still scrolling. IntenZone is a Windows-native focus app that blocks distracting sites and apps so you can do what you intent to — and enjoy your entertainment as if you have earned it. Free for personal use.';
+  'Block distracting websites and apps on Windows 10 & 11 with IntenZone — a free, local-first focus app and distraction blocker. Stay on what you intend to do, earn focus coins, and unlock entertainment only when you have earned it.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
 const recapStill = INTENZONE_SCREENS.find((screen) => screen.id === 'before') ?? INTENZONE_FEATURED_SCREEN;
 
@@ -31,10 +31,12 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: INTENZONE.name,
+  alternateName: 'Intenzone',
   softwareVersion: INTENZONE.version,
   operatingSystem: 'Windows 10, Windows 11',
   applicationCategory: 'ProductivityApplication',
-  applicationSubCategory: 'Focus and distraction blocking',
+  applicationSubCategory: 'Website blocker and focus application',
+  keywords: 'website blocker Windows, focus app Windows, distraction blocker, productivity app Windows 11, block websites Windows, Cold Turkey alternative, Freedom alternative',
   description: INTENZONE.summary,
   downloadUrl: INTENZONE.downloadUrl,
   installUrl: INTENZONE.releasePageUrl,
@@ -59,9 +61,22 @@ const softwareJsonLd = {
     url: canonicalUrl('/', site),
   },
 };
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: INTENZONE_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
-<Layout title={pageTitle} description={pageDescription} path="/solutions/intenzone/" jsonLd={softwareJsonLd}>
+<Layout title={pageTitle} description={pageDescription} path="/solutions/intenzone/" jsonLd={[softwareJsonLd, faqJsonLd]}>
   <nav class="container breadcrumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href={withBase('/')}>Home</a></li>
