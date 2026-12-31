@@ -48,9 +48,9 @@ const first = HERO_SCREENS[0];
             <Image
               src={screen.image}
               alt={screen.alt}
-              widths={[480, 720, 960, 1280, 1600, 1920]}
-              sizes="(max-width: 900px) 94vw, 560px"
-              quality={92}
+              widths={[960, 1280, 1600, 1920]}
+              sizes="(max-width: 900px) 100vw, 1000px"
+              quality={96}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchpriority={index === 0 ? 'high' : 'low'}
               class="showcase__img"

@@ -31,9 +31,9 @@ const total = String(screens.length).padStart(2, '0');
             <Image
               src={screen.image}
               alt={screen.alt}
-              widths={[640, 960, 1280, 1600, 1920]}
-              sizes="(max-width: 900px) 94vw, 1120px"
-              quality={92}
+              widths={[960, 1280, 1600, 1920]}
+              sizes="(max-width: 900px) 100vw, 1280px"
+              quality={96}
               loading="eager"
               class="gallery__image"
             />
@@ -86,7 +86,7 @@ const total = String(screens.length).padStart(2, '0');
               alt=""
               widths={[240, 360, 480]}
               sizes="(max-width: 700px) 150px, 190px"
-              quality={88}
+              quality={94}
               loading="lazy"
               decoding="async"
             />

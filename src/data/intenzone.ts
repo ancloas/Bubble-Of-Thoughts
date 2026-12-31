@@ -1,16 +1,16 @@
 import type { ImageMetadata } from 'astro';
 
-import s01Closed from '../assets/intenzone/01-closed.webp';
-import s02Guarding from '../assets/intenzone/02-guarding.webp';
-import s03Leisure from '../assets/intenzone/03-leisure.webp';
-import s04Unlocked from '../assets/intenzone/04-youtube-unlocked.webp';
-import s05StudyHome from '../assets/intenzone/05-study-home.webp';
-import s06StudyConfirm from '../assets/intenzone/06-study-confirm.webp';
-import s07InFocus from '../assets/intenzone/07-in-focus.webp';
-import s08Reward from '../assets/intenzone/08-reward.webp';
-import s09Zones from '../assets/intenzone/09-zones-final.webp';
-import s10Profile from '../assets/intenzone/10-profile-dark.webp';
-import s11EndCard from '../assets/intenzone/11-end-card.webp';
+import s01Closed from '../assets/intenzone/01-closed.png';
+import s02Guarding from '../assets/intenzone/02-guarding.png';
+import s03Leisure from '../assets/intenzone/03-leisure.png';
+import s04Unlocked from '../assets/intenzone/04-youtube-unlocked.png';
+import s05StudyHome from '../assets/intenzone/05-study-home.png';
+import s06StudyConfirm from '../assets/intenzone/06-study-confirm.png';
+import s07InFocus from '../assets/intenzone/07-in-focus.png';
+import s08Reward from '../assets/intenzone/08-reward.png';
+import s09Zones from '../assets/intenzone/09-zones-final.png';
+import s10Profile from '../assets/intenzone/10-profile-dark.png';
+import s11EndCard from '../assets/intenzone/11-end-card.png';
 
 export interface IntenzoneScreen {
   id: string;
@@ -58,7 +58,7 @@ export const INTENZONE = {
   storyGifSeconds: 68,
   markPath: '/brand/intenzone-mark.svg',
   markPngPath: '/brand/intenzone-mark.png',
-  wordmarkPath: '/brand/intenzone-wordmark.png',
+  wordmarkPath: '/brand/intenzone-wordmark.svg',
 } as const;
 
 export const INTENZONE_SCREENS: IntenzoneScreen[] = [
