@@ -16,8 +16,8 @@ const PAGE_PATHS = [
 ];
 
 const DOWNLOAD_URL =
-  'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe';
-const SHA256 = '243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a';
+  'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/Intenzone_v1.0.2.exe';
+const SHA256 = '55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675';
 
 async function collectPageIssues(page: Page, path: string) {
   const issues: string[] = [];
@@ -303,7 +303,7 @@ test.describe('IntenZone product page', () => {
       .toBe(true);
     expect(await story.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1600);
 
-    const downloadLinks = page.locator('a[href*="Intenzone_v1.0.1.exe"]');
+    const downloadLinks = page.locator('a[href*="Intenzone_v1.0.2.exe"]');
     expect(await downloadLinks.count()).toBeGreaterThanOrEqual(3);
     for (const link of await downloadLinks.all()) {
       await expect(link).toHaveAttribute('href', DOWNLOAD_URL);
@@ -311,7 +311,7 @@ test.describe('IntenZone product page', () => {
 
     await expect(page.getByRole('link', { name: 'GitHub release', exact: true })).toHaveAttribute(
       'href',
-      'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
+      'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2',
     );
 
     // The download URL in the page points at the real GitHub release asset.

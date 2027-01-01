@@ -20,7 +20,7 @@ import {
 import { LEGAL_LINKS } from '../../data/legal-links';
 import { SITE, canonicalUrl, formatDate, withBase } from '../../lib/site';
 
-const pageTitle = 'IntenZone 1.0.1 — Website Blocker & Focus App for Windows';
+const pageTitle = 'IntenZone 1.0.2 — Website Blocker & Focus App for Windows';
 const pageDescription =
   'Block distracting websites and apps on Windows 10 & 11 with IntenZone — a free, local-first focus app and distraction blocker. Stay on what you intend to do, earn focus coins, and unlock entertainment only when you have earned it.';
 const updatedLabel = formatDate(INTENZONE.releaseUpdated);
@@ -223,7 +223,7 @@ const faqJsonLd = {
       <SectionHeading
         eyebrow="Demo"
         id="demo-title"
-        lead="Official promo stills from IntenZone 1.0.1 with demo profile Alex: a 25-minute study session, guarding, leisure, zones and profile — every app screen is the real thing."
+        lead="Official promo stills from IntenZone with demo profile Alex: a 25-minute study session, guarding, leisure, zones and profile — every app screen is the real thing."
       >
         See it <em>in action.</em>
       </SectionHeading>
@@ -443,7 +443,7 @@ const faqJsonLd = {
       <SectionHeading
         eyebrow="Download"
         id="download-title"
-        lead="IntenZone 1.0.1 is free for personal, non-commercial use. Download only from this page or the official GitHub release, and check the fingerprint before you run it."
+        lead="IntenZone 1.0.2 is free for personal, non-commercial use. Download only from this page or the official GitHub release, and check the fingerprint before you run it."
       >
         Get IntenZone <em>for Windows.</em>
       </SectionHeading>
@@ -493,10 +493,12 @@ const faqJsonLd = {
               <Icon name="github" size={16} />
               GitHub release
             </a>
-            <a href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
-              <Icon name="shield" size={16} />
-              VirusTotal scan ({INTENZONE.virusTotalSummary})
-            </a>
+            {INTENZONE.virusTotalUrl && (
+              <a href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="shield" size={16} />
+                VirusTotal scan ({INTENZONE.virusTotalSummary})
+              </a>
+            )}
           </div>
         </article>
 
@@ -527,11 +529,16 @@ const faqJsonLd = {
 
           <p class="verify-card__hint">
             The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows{' '}
-            <code>sha256:{INTENZONE.sha256.slice(0, 6)}…{INTENZONE.sha256.slice(-8)}</code>.{' '}
-            <a class="link-inline" href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
-              VirusTotal scan
-            </a>
-            : 66/67 engines undetected (1 generic heuristic flag from Bkav Pro, common on unsigned PyInstaller builds).
+            <code>sha256:{INTENZONE.sha256.slice(0, 6)}…{INTENZONE.sha256.slice(-8)}</code>.
+            {INTENZONE.virusTotalUrl && (
+              <>
+                {' '}
+                <a class="link-inline" href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
+                  VirusTotal scan
+                </a>
+                : {INTENZONE.virusTotalSummary}.
+              </>
+            )}
           </p>
 
           <div class="verify-card__notice">
@@ -572,9 +579,9 @@ const faqJsonLd = {
         <SectionHeading
           eyebrow="Release notes"
           id="whats-new-title"
-          lead={`The current build is 1.0.1, updated ${updatedLabel}. Here is what changed.`}
+          lead={`The current build is 1.0.2, updated ${updatedLabel}. Here is what changed.`}
         >
-          What’s new in <em>1.0.1.</em>
+          What’s new in <em>1.0.2.</em>
         </SectionHeading>
       </div>
 
@@ -645,7 +652,7 @@ const faqJsonLd = {
       <div>
         <p class="eyebrow eyebrow--light">Ready when you are</p>
         <h2 id="product-cta-title">Give your attention <em>to what matters.</em></h2>
-        <p>Download IntenZone 1.0.1 for Windows, or send us a note if you have a question first.</p>
+        <p>Download IntenZone 1.0.2 for Windows, or send us a note if you have a question first.</p>
       </div>
       <div class="product-cta__actions">
         <a class="btn btn--amber btn--lg" href={INTENZONE.downloadUrl} download>

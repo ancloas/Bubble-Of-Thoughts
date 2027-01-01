@@ -29,22 +29,21 @@ export const INTENZONE = {
   taglineSecond: 'Work on what matters.',
   taglineThird: 'Enjoy as if you have earned it.',
   status: 'Available now',
-  version: '1.0.1',
+  version: '1.0.2',
   releaseUpdated: '2027-01-01',
   platform: 'Windows 10 & 11',
   platformShort: 'Windows 10 & 11 (64-bit)',
   size: '≈ 76.8 MB',
-  sizeBytes: 80_547_283,
+  sizeBytes: 80_521_242,
   price: 'Free for personal use',
   downloadUrl:
-    'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
+    'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/Intenzone_v1.0.2.exe',
   releasePageUrl:
-    'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
-  virusTotalUrl:
-    'https://www.virustotal.com/gui/file/243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a/detection',
-  virusTotalSummary: '66/67 engines clean',
-  sha256: '243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a',
-  fileName: 'Intenzone_v1.0.1.exe',
+    'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2',
+  virusTotalUrl: '' as string,
+  virusTotalSummary: 'Scan pending for v1.0.2',
+  sha256: '55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675',
+  fileName: 'Intenzone_v1.0.2.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:
     'You open your laptop to work — and an hour later you are still scrolling. IntenZone blocks the sites and apps that pull you away, so you can do what you intent to. Your focus earns the focus coins that pay for your entertainment: work on what matters, and enjoy the break as if you earned it — because you did.',
@@ -280,29 +279,29 @@ export const INTENZONE_TRUST_POINTS = [
 
 export const INTENZONE_WHATS_NEW = [
   {
-    title: 'Security',
-    icon: 'shield',
+    title: 'Startup & background',
+    icon: 'zap',
     items: [
-      'Updates are verified before they are installed.',
-      'Security hardening under the hood.',
+      'Start at sign-in now runs quietly in the background (with your global blocks active) and shows a bottom-right "Welcome back" card instead of opening over your screen.',
+      'Turning off Start at sign-in now succeeds cleanly even if an older elevated startup entry needs admin rights to delete.',
+      'IntenZone opens maximized by default and stays maximized when restored from the tray or a nudge.',
     ],
   },
   {
-    title: 'Performance & reliability',
-    icon: 'zap',
+    title: 'Reliability',
+    icon: 'shield',
     items: [
-      'Faster startup and a smoother focus timer.',
-      'Lighter background activity and more reliable session-end and shutdown cleanup.',
-      'Improved update download and retry handling.',
-      'Clearer bring-to-front behaviour for session nudges and toast controls.',
+      'Opening or using IntenZone itself always counts as focus during a session and never pauses credits or resets your streak.',
+      'Dismissing a blocked-site card with X suppresses repeat notices for that domain (and subdomain redirects) for 10 minutes, with fixed card and close-button alignment.',
     ],
   },
   {
     title: 'Design',
     icon: 'sparkles',
     items: [
-      'Redesigned Zones, Intentions, Global Blocks and Leisure screens with one calm, consistent layout.',
-      'New open-ring brand mark with an amber intent dot.',
+      'Wider 3-column rule layouts on Confirm Session and Zone Editor with tighter lists to reduce scrolling.',
+      'Vertically centered text and cursor across input fields, and a transparent logo mark without the dark background tile.',
+      'Removed blocked apps from the interface while keeping site blocking and rewarded apps/sites unchanged.',
     ],
   },
   {
@@ -339,7 +338,7 @@ export const INTENZONE_INSTALL_NOTES = [
   {
     icon: 'refresh',
     title: 'No extra tools needed',
-    text: 'IntenZone 1.0.1 handles setup on its own. Nothing else needs to be installed first.',
+    text: 'IntenZone 1.0.2 handles setup on its own. Nothing else needs to be installed first.',
   },
   {
     icon: 'trash',
@@ -351,7 +350,7 @@ export const INTENZONE_INSTALL_NOTES = [
 export const INTENZONE_FAQS = [
   {
     q: 'Is IntenZone really free?',
-    a: 'Yes. IntenZone 1.0.1 is free for personal, non-commercial use under the End User License Agreement. There is no account, subscription or advertising. Focus coins (called credits in the app) are a local engagement mechanic with no monetary value and cannot be bought.',
+    a: 'Yes. IntenZone 1.0.2 is free for personal, non-commercial use under the End User License Agreement. There is no account, subscription or advertising. Focus coins (called credits in the app) are a local engagement mechanic with no monetary value and cannot be bought.',
   },
   {
     q: 'Does IntenZone see my browsing history?',
@@ -363,7 +362,7 @@ export const INTENZONE_FAQS = [
   },
   {
     q: 'Will it work on macOS, Linux or my phone?',
-    a: 'No. IntenZone 1.0.1 is a Windows desktop app for Windows 10 and 11. Other platforms are not supported today.',
+    a: 'No. IntenZone 1.0.2 is a Windows desktop app for Windows 10 and 11. Other platforms are not supported today.',
   },
   {
     q: 'How do focus coins and leisure work?',

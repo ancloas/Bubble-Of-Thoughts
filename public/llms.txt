@@ -4,12 +4,12 @@
 
 ## Products
 
-- [IntenZone](https://bubbleofthoughts.com/solutions/intenzone/): Free, local-first website blocker and focus app for Windows 10 and 11 (64-bit). Current release: v1.0.1.
+- [IntenZone](https://bubbleofthoughts.com/solutions/intenzone/): Free, local-first website blocker and focus app for Windows 10 and 11 (64-bit). Current release: v1.0.2.
   - Blocks distracting websites and apps across browsers using a loopback HTTP/HTTPS filtering proxy (no root certificate, no HTTPS decryption, no adapter DNS changes, no administrator rights required for normal use).
   - Intention-first focus sessions with custom Zones, a focus HUD, and earned focus coins (1 coin per focused minute; leisure costs 2 coins per minute; blocking returns automatically after a 2-minute grace period).
   - Local-first: no account, no cloud sync, no ads, no third-party analytics. Minimal anonymous usage statistics are enabled by default and can be turned off during onboarding or in Profile -> Privacy.
   - Limits: self-imposed focus tool — not parental control, not a monitoring product, not a security boundary.
-  - Download: https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1
+  - Download: https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2
 
 ## Key Pages
 

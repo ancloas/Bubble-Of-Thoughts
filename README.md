@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build) as a fast, static site with no client-si
 | --- | --- |
 | `/` | Brand landing page: hero, why we build, the catalogue, the IntenZone focus loop, trust details, about band and contact form. |
 | `/solutions/` | The solution catalogue: IntenZone (available now) and a plain-spoken "on the workbench" section for what comes next. |
-| `/solutions/intenzone/` | Full IntenZone 1.0.1 product page: the official 68-second **IntenZone story auto-playing in a loop at the top** as a crisp 1600×900 animated WebP with the official GIF fallback and a larger viewer (exam tomorrow → the pull → IntenZone guarding → focus → credits → earned leisure), an 11-screen official stills gallery with lightbox, a text recap of the story, how it works, features, system-change disclosure, download + SHA-256 verification, install notes, release notes and FAQ. |
+| `/solutions/intenzone/` | Full IntenZone 1.0.2 product page: the official 68-second **IntenZone story auto-playing in a loop at the top** as a crisp 1600×900 animated WebP with the official GIF fallback and a larger viewer (exam tomorrow → the pull → IntenZone guarding → focus → credits → earned leisure), an 11-screen official stills gallery with lightbox, a text recap of the story, how it works, features, system-change disclosure, download + SHA-256 verification, install notes, release notes and FAQ. |
 | `/about/` | What Bubble of Thoughts is building, principles, how we build and what we will not do. |
 | `/contact/` | Contact page and message form with topic preselection (`?topic=suggest`, `?topic=feedback`, etc.). |
 | `/legal/` | Plain-language legal hub. |
@@ -21,9 +21,9 @@ Built with [Astro](https://astro.build) as a fast, static site with no client-si
 
 The IntenZone download links point at the official GitHub release asset:
 
-- Release page: <https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1>
-- Installer: `Intenzone_v1.0.1.exe` (80,547,283 bytes)
-- SHA-256: `243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a`
+- Release page: <https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2>
+- Installer: `Intenzone_v1.0.2.exe` (80,521,242 bytes)
+- SHA-256: `55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675`
 
 ## Messaging
 
@@ -173,7 +173,7 @@ With `CUSTOM_DOMAIN` set, the workflow builds with `SITE_URL=https://bubbleoftho
 ## Editorial notes
 
 - No invented social proof: there are no fake testimonials, user counts, ratings or "as seen in" logos on the site. If you add real ones later, make sure they are verifiable.
-- Trust copy is aligned with IntenZone 1.0.1's actual behaviour: local data, minimal anonymous usage statistics (default on, switchable off during onboarding or in Profile → Privacy), update checks that send only the app version, signed manifest + SHA-256 verification for updates, normal user rights with a temporary loopback HTTP/HTTPS filtering proxy (no adapter DNS changes and no local root certificate), and the explicit "not parental control / not a security boundary" limits. The installer is not Authenticode code-signed, and the download section says so along with the SmartScreen guidance.
+- Trust copy is aligned with IntenZone 1.0.2's actual behaviour: local data, minimal anonymous usage statistics (default on, switchable off during onboarding or in Profile → Privacy), update checks that send only the app version, signed manifest + SHA-256 verification for updates, normal user rights with a temporary loopback HTTP/HTTPS filtering proxy (no adapter DNS changes and no local root certificate), and the explicit "not parental control / not a security boundary" limits. The installer is not Authenticode code-signed, and the download section says so along with the SmartScreen guidance.
 - Keep the site focused on what Bubble of Thoughts is doing and building now. `/about/` and the home about band describe the current mission, product direction, principles and process in `src/pages/about.astro` and `src/pages/index.astro`. Do not add a company history, origin story, blog backstory, personal names or leadership profiles.
 - Keep public product copy user-facing. Do not expose update endpoints, local service addresses, polling timings, request/signing internals, helper-process or scheduled-task names, old setup tooling (`Git`, `OpenSSL`) or local storage paths on marketing pages. Keep necessary removal/security details in the legal documents, where users need them.
 
