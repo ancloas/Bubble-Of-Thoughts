@@ -16,7 +16,7 @@ const PAGE_PATHS = [
 ];
 
 const DOWNLOAD_URL =
-  'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/Intenzone_v1.0.2.exe';
+  'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/intenzone.exe';
 const SHA256 = '55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675';
 
 async function collectPageIssues(page: Page, path: string) {
@@ -303,7 +303,7 @@ test.describe('IntenZone product page', () => {
       .toBe(true);
     expect(await story.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1600);
 
-    const downloadLinks = page.locator('a[href*="Intenzone_v1.0.2.exe"]');
+    const downloadLinks = page.locator('a[href*="intenzone.exe"]');
     expect(await downloadLinks.count()).toBeGreaterThanOrEqual(3);
     for (const link of await downloadLinks.all()) {
       await expect(link).toHaveAttribute('href', DOWNLOAD_URL);

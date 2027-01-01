@@ -37,13 +37,13 @@ export const INTENZONE = {
   sizeBytes: 80_521_242,
   price: 'Free for personal use',
   downloadUrl:
-    'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/Intenzone_v1.0.2.exe',
+    'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.2/intenzone.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2',
   virusTotalUrl: '' as string,
   virusTotalSummary: 'Scan pending for v1.0.2',
   sha256: '55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675',
-  fileName: 'Intenzone_v1.0.2.exe',
+  fileName: 'intenzone.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',
   summary:
     'You open your laptop to work — and an hour later you are still scrolling. IntenZone blocks the sites and apps that pull you away, so you can do what you intent to. Your focus earns the focus coins that pay for your entertainment: work on what matters, and enjoy the break as if you earned it — because you did.',

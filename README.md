@@ -22,7 +22,7 @@ Built with [Astro](https://astro.build) as a fast, static site with no client-si
 The IntenZone download links point at the official GitHub release asset:
 
 - Release page: <https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.2>
-- Installer: `Intenzone_v1.0.2.exe` (80,521,242 bytes)
+- Installer: `intenzone.exe` (80,521,242 bytes)
 - SHA-256: `55c7c68a7558db99b343e4690a34be37e63aabe6fc0bbd4aecb313311b7bd675`
 
 ## Messaging
