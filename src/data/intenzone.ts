@@ -40,6 +40,9 @@ export const INTENZONE = {
     'https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe',
   releasePageUrl:
     'https://github.com/ancloas/IntenZone-Release/releases/tag/v1.0.1',
+  virusTotalUrl:
+    'https://www.virustotal.com/gui/file/243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a/detection',
+  virusTotalSummary: '66/67 engines clean',
   sha256: '243ee65c0edab7b9f6fc3d58ddfa06f60b6cc89d4ba93bc7d499c64585cc134a',
   fileName: 'Intenzone_v1.0.1.exe',
   taglineLong: 'Do what you intent to. Work on what matters. Enjoy as if you have earned it.',

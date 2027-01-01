@@ -493,6 +493,10 @@ const faqJsonLd = {
               <Icon name="github" size={16} />
               GitHub release
             </a>
+            <a href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="shield" size={16} />
+              VirusTotal scan ({INTENZONE.virusTotalSummary})
+            </a>
           </div>
         </article>
 
@@ -523,7 +527,11 @@ const faqJsonLd = {
 
           <p class="verify-card__hint">
             The result should match the fingerprint above, ignoring letter case. GitHub’s asset digest shows{' '}
-            <code>sha256:{INTENZONE.sha256.slice(0, 6)}…{INTENZONE.sha256.slice(-8)}</code>.
+            <code>sha256:{INTENZONE.sha256.slice(0, 6)}…{INTENZONE.sha256.slice(-8)}</code>.{' '}
+            <a class="link-inline" href={INTENZONE.virusTotalUrl} target="_blank" rel="noopener noreferrer">
+              VirusTotal scan
+            </a>
+            : 66/67 engines undetected (1 generic heuristic flag from Bkav Pro, common on unsigned PyInstaller builds).
           </p>
 
           <div class="verify-card__notice">
